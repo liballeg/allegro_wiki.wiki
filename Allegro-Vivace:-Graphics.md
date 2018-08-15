@@ -280,7 +280,7 @@ See the documentation for [`al_set_new_display_option()`](https://liballeg.org/a
 
 #### More control
 
-If you want to do much beyond the capabilities of the above routines - such as rendering gradients or textured shapes - you'll need to use the [low-level drawing routines](https://liballeg.org/a5docs/trunk/primitives.html#low-level-drawing-routines). They aren't as trivial to use for drawing filled shapes, because they're only capable of drawing points, lines and triangles - but (as you may know) you can make any shape from multiple triangles - [even circles](https://github.com/liballeg/allegro5/blob/bb0bec395a89a2e14e928a4c7a0699bbb3db2b92/addons/primitives/high_primitives.c#L741) in the world of CGI.
+If you want to do much beyond drawing single-color primitives - such as rendering gradients or textured shapes - you'll need to use the [low-level drawing routines](https://liballeg.org/a5docs/trunk/primitives.html#low-level-drawing-routines). They aren't always as trivial to use, because they're only capable of drawing points, lines and triangles - but (as you may know) you can make any shape from multiple triangles - [even circles](https://github.com/liballeg/allegro5/blob/bb0bec395a89a2e14e928a4c7a0699bbb3db2b92/addons/primitives/high_primitives.c#L741) in the world of CGI.
 
 [`al_draw_prim()`](https://liballeg.org/a5docs/trunk/primitives.html#al_draw_prim) allows you to do just that:
 
