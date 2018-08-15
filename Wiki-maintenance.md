@@ -1,8 +1,13 @@
+## Becoming a contributor
+
+If you'd like push access to the wiki (for adding images or anything else beyond editing pages on GitHub), request to join the [Friends of the wiki](https://github.com/orgs/liballeg/teams/friends-of-the-wiki) team or contact the Allegro developers via the [mailing lists](https://liballeg.org/maillist.html) or [[IRC channels]].
+
 ## Regular checks
 
 * Check for spelling errors by cloning the wiki and running it through `ispell` or similar. We write in US English ('color', 'initialize').
 * Check for broken links and images.
   * This currently isn't trivial, but writing a script to do it shouldn't be too hard (but keep in mind that some absent pages will erroneously return a 200, with "404" only in the page body)
+* Check that the below points apply to recently edited pages.
 
 ### Article format
 
