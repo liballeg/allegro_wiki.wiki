@@ -295,10 +295,7 @@ ALLEGRO_VERTEX v[] = {
 al_draw_prim(v, NULL, NULL, 0, 4, ALLEGRO_PRIM_TRIANGLE_STRIP);
 ```
 
-As you can see, this is a little more complex. It'll probably look familiar to those who've worked with 3D before - but if not, here's a briefing on what's going on:
-
-* We draw a [triangle strip](https://liballeg.org/a5docs/trunk/primitives.html#allegro_prim_type) to make up a square.
-* You might have noticed we've specified the vertices in a clockwise order; this because of [back-face culling](https://en.wikipedia.org/wiki/Back-face_culling).
+As you can see, this is a little more complex. It'll probably look familiar to those who've worked with 3D before - but if not, we're drawing a [triangle strip](https://liballeg.org/a5docs/trunk/primitives.html#allegro_prim_type) to make up a square.
 
 Here's what you should expect to see as a result:
 
