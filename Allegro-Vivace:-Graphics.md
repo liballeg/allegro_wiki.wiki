@@ -268,7 +268,7 @@ al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
 al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
 ```
 
-Try copying the above lines just prior to your call to `al_create_display()`. This will smooth the edges of primitives, but also any images you've drawn smaller or larger than their native size. (you'll see an example of the latter later on.)
+Try copying the above lines just prior to your call to [`al_create_display()`](https://liballeg.org/a5docs/trunk/display.html#al_create_display). This will smooth the edges of primitives, but also any images you've drawn smaller or larger than their native size. (you'll see an example of the latter later on.)
 
 *Most* graphics hardware these days will be fine with this - though there are some exceptions - for example, it's normally possible to force antialiasing on or off in your graphics driver settings).
 
