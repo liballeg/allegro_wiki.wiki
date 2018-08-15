@@ -99,7 +99,7 @@ If you're having problems installing, refer to the [[in-depth instructions|Insta
 
 Once you've installed Allegro, you can check that it compiles into a simple program.
 
-<img src="../img/helloworld/base.png" alt='Screenshot of a black window with "Hello world!" shown in white in the top-left corner'>
+<img src="img/helloworld/base.png" alt='Screenshot of a black window with "Hello world!" shown in white in the top-left corner'>
 
 The program will just display the above window and exit when any key is pressed.
 
