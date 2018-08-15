@@ -239,21 +239,40 @@ Then add these lines just above [`al_flip_display()`](https://liballeg.org/a5doc
 
 ```c
 al_draw_filled_triangle(35, 350, 85, 375, 35, 400, al_map_rgb_f(0, 1, 0));
-al_draw_rectangle(200, 300, 300, 380, al_map_rgb_f(0, 0, 1), 2);
-al_draw_filled_circle(500, 500, 15, al_map_rgb_f(1, 0, 1));
+al_draw_filled_rectangle(240, 260, 340, 340, al_map_rgba_f(0, 0, 0.5, 0.5));
+al_draw_circle(450, 370, 30, al_map_rgb_f(1, 0, 1), 2);
 al_draw_line(440, 110, 460, 210, al_map_rgb_f(1, 0, 0), 1);
 al_draw_line(500, 220, 570, 200, al_map_rgb_f(1, 1, 0), 1);
 ```
 
 Then compile and run:
 
-![Gotta go fast](https://dougthompson.co.uk/img/a5wiki/helloworld-prims.png)
+[[img/hello-04-prims.png]]
 
-> TODO - make rect solid, move over mysha; blending; discussion, "try this", note on antialiasing
+Some things to note about the above:
 
-Have a look at [the documentation](https://liballeg.org/a5docs/trunk/primitives.html#al_draw_line) for the primitives we've use above; there are yet more functions to use.
+* We're using a variant of `al_map_rgb()` called `al_map_rgb_f()`. This takes floating point values instead when specifying a color, on a scale of 0 to 1 rather than 255. Not necessarily as precise, but more readable.
+* The rectangle over Mysha is translucent! We've done this with `al_map_rgba_f()`, which takes an extra argument for [alpha](https://en.wikipedia.org/wiki/Alpha_compositing) (ie. opacity).
+
+Try moving things around and adding more primitives. Have a look at [the documentation](https://liballeg.org/a5docs/trunk/primitives.html#al_draw_line); there are yet more functions to use.
 
 > **Aside:** a common error to make with the primitives functions is forgetting to use the `filled` variants to draw solid shapes. You'll notice that the blue rectangle is just an outline; you'll also have to specify a line thickness in these cases. Here, we've used `2`.
+
+#### [Antialiasing](https://en.wikipedia.org/wiki/Spatial_anti-aliasing)
+
+What's that we hear you say? "It's not smooth enough"?
+
+```c
+al_set_new_display_option(ALLEGRO_SAMPLE_BUFFERS, 1, ALLEGRO_SUGGEST);
+al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
+al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
+```
+
+Try copying the above lines just prior to your call to `al_create_display()`. Most graphics hardware these days will begin antialiasing the primitives - with some exceptions (eg. it's possible to force it on or off in your graphics driver settings).
+
+[[img/hello-05-aa.png]]
+
+> TODO - discussion, "try this"
 
 #### More control
 
@@ -286,3 +305,7 @@ Beautiful. Phone the gallery, they'll buy it.
 ### Animation
 
 > TODO
+
+#### Blending
+
+> TODO use the overlap of things in the animation to demonstrate additive blending
