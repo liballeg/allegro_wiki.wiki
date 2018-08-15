@@ -286,10 +286,10 @@ If you want to do much beyond drawing single-color primitives - such as renderin
 
 ```c
 ALLEGRO_VERTEX v[] = {
-    { .x = 400, .y = 200, .z = 0, .color = al_map_rgb_f(1, 0, 0) },
-    { .x = 500, .y = 200, .z = 0, .color = al_map_rgb_f(0, 1, 0) },
-    { .x = 500, .y = 300, .z = 0, .color = al_map_rgb_f(0, 0, 1) },
-    { .x = 400, .y = 300, .z = 0, .color = al_map_rgb_f(1, 1, 0) },
+    { .x = 210, .y = 320, .z = 0, .color = al_map_rgb_f(1, 0, 0) },
+    { .x = 330, .y = 320, .z = 0, .color = al_map_rgb_f(0, 1, 0) },
+    { .x = 210, .y = 420, .z = 0, .color = al_map_rgb_f(0, 0, 1) },
+    { .x = 330, .y = 420, .z = 0, .color = al_map_rgb_f(1, 1, 0) },
 };
 
 al_draw_prim(v, NULL, NULL, 0, 4, ALLEGRO_PRIM_TRIANGLE_STRIP);
@@ -302,7 +302,7 @@ As you can see, this is a little more complex. It'll probably look familiar to t
 
 Here's what you should expect to see as a result:
 
-> TODO screenshot
+[[img/hello-06-prims-low.png]]
 
 Beautiful. Phone the gallery, they'll buy it.
 
