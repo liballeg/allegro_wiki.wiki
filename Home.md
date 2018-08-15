@@ -1,4 +1,4 @@
-<img src="https://www.allegro.cc/images/alex.png" alt="Allegro 5" align="right" width="180">
+<img src="img/logo.png" alt="Allegro 5" align="right" width="180">
 
 **Welcome to the Allegro 5 Wiki!**
 
