@@ -4,10 +4,12 @@
 * Check for broken links and images.
   * This currently isn't trivial, but writing a script to do it shouldn't be too hard (but keep in mind that some absent pages will erroneously return a 200, with "404" only in the page body)
 
+
 ### Writing style
 
 * The majority of articles should be on-topic and concise yet easy to read - though 'asides' and points of interest for readers can also be useful. Just ensure they're marked as such.
 * Seek to clarify ambiguities, especially in Vivace.
+* Don't add a heading for page titles; the wiki shows them automatically. Start at second-level headings: `##`
 * For Vivace only:
   * Things take a friendlier angle and are of a relaxed pace.
-  * The tutorial is very serialized, so if you're editing its early stages, keep an eye out for avalanches (ie. contradictions you've might have created later on).
+  * The tutorial is very serialized, so if you're editing its early stages, keep an eye out for contradictions you might've created later on.
