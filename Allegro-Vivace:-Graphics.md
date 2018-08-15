@@ -256,7 +256,7 @@ Some things to note about the above:
 
 Try moving things around and adding more primitives. Have a look at [the documentation](https://liballeg.org/a5docs/trunk/primitives.html) for the primitives; there are far more functions to use.
 
-> **Aside:** a common error to make with the primitives functions is forgetting to use the `filled` variants to draw solid shapes. You'll notice that the blue rectangle is just an outline; you'll also have to specify a line thickness in these cases. Here, we've used `2`.
+> **Aside:** a common error to make with the primitives functions is forgetting to use the `filled` variants to draw solid shapes. You'll notice that the circle is just an outline; you'll also have to specify a line thickness in these cases. Here, we've used `2`.
 
 #### [Antialiasing](https://en.wikipedia.org/wiki/Spatial_anti-aliasing)
 
