@@ -251,10 +251,10 @@ Then compile and run:
 
 Some things to note about the above:
 
-* We're using a variant of `al_map_rgb()` called `al_map_rgb_f()`. This takes floating point values instead when specifying a color, on a scale of 0 to 1 rather than 255. Not necessarily as precise, but more readable.
-* The rectangle over Mysha is translucent! We've done this with `al_map_rgba_f()`, which takes an extra argument for [alpha](https://en.wikipedia.org/wiki/Alpha_compositing) (ie. opacity).
+* We're using a variant of [`al_map_rgb()`](https://liballeg.org/a5docs/trunk/graphics.html#al_map_rgb) called [`al_map_rgb_f()`](https://liballeg.org/a5docs/trunk/graphics.html#al_map_rgb_f). This takes floating point values instead when specifying a color, on a scale of 0 to 1 rather than 255. Not necessarily as precise, but more readable.
+* The rectangle over Mysha is translucent! We've done this with [`al_map_rgba_f()`](https://liballeg.org/a5docs/trunk/graphics.html#al_map_rgba_f), which takes an extra argument for [alpha](https://en.wikipedia.org/wiki/Alpha_compositing) (ie. opacity).
 
-Try moving things around and adding more primitives. Have a look at [the documentation](https://liballeg.org/a5docs/trunk/primitives.html#al_draw_line); there are yet more functions to use.
+Try moving things around and adding more primitives. Have a look at [the documentation](https://liballeg.org/a5docs/trunk/primitives.html) for the primitives; there are far more functions to use.
 
 > **Aside:** a common error to make with the primitives functions is forgetting to use the `filled` variants to draw solid shapes. You'll notice that the blue rectangle is just an outline; you'll also have to specify a line thickness in these cases. Here, we've used `2`.
 
@@ -268,9 +268,9 @@ al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
 al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
 ```
 
-Try copying the above lines just prior to your call to `al_create_display()`. This will smooth the edges of primitives, but also any images you've drawn at a smaller or larger size than their native size.
+Try copying the above lines just prior to your call to `al_create_display()`. This will smooth the edges of primitives, but also any images you've drawn smaller or larger than their native size. (you'll see an example of the latter later on.)
 
-*Most* graphics hardware these days will be fine with this - though there are some exceptions (eg. it's possible to force antialiasing on or off in your graphics driver settings).
+*Most* graphics hardware these days will be fine with this - though there are some exceptions - for example, it's normally possible to force antialiasing on or off in your graphics driver settings).
 
 All being well, things should get smoother:
 
