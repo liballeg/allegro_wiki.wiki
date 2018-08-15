@@ -421,7 +421,20 @@ int main()
 
 Everything on the screen thus far has been static; let's change that.
 
-A common first-time project for games programmers is Pong. In anticipation of this, we're going to make all of the above objects bounce around the screen
+A common first-time project for games programmers is Pong. In anticipation of this, we're going to make all of the above objects bounce around the screen.
+
+To accomplish this, we'll need to store everything's position and velocity and update everything continually. Rather than going through the code patch-by-patch, we're just going to give you the whole thing and explain it later; there are a lot of changes to be made!
+
+So, compile and run the below:
+
+<details>
+<summary>View source</summary>
+
+```c
+
+```
+
+</details>
 
 > TODO
 
