@@ -305,7 +305,9 @@ Beautiful. Phone the gallery, they'll buy it.
 
 ### Animation
 
-> TODO
+> TODO: add "up til now" source
+
+> TODO everything else
 
 #### Blending
 
