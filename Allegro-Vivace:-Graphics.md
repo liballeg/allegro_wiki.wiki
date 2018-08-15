@@ -419,9 +419,11 @@ int main()
 
 ### Animation
 
-> TODO: add "up til now" source
+Everything on the screen thus far has been static; let's change that.
 
-> TODO everything else
+A common first-time project for games programmers is Pong. In anticipation of this, we're going to make all of the above objects bounce around the screen
+
+> TODO
 
 #### Blending
 
