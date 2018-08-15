@@ -210,7 +210,7 @@ So, we've added a helper function, `must_init()`, to make our initialization pha
 
 ### Drawing primitives
 
-In world of games development, simple lines, shapes and points are referred to as **primitives**.
+In world of graphics programming, simple lines, shapes and points are referred to as **primitives**.
 
 Allegro has an addon for these - so again, you'll need to include it. Append this to the list at the top of your code:
 
