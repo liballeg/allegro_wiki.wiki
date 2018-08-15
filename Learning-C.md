@@ -10,7 +10,7 @@ Teaching C/C++ is beyond the scope of this wiki; most of the concepts we discuss
 
 ### Aside: why does Allegro use C/C++?
 
-Allegro is a *low-level library*. There's no game engine or framework; it's up to you to write those!
+Compared to frameworks like Unity, Allegro is a *low-level library*. There's no game engine; it's up to you to write your own!
 
 Given the amount of power that Allegro's philosophy demands, it'd therefore be silly not to base Allegro on a powerful programming language. The language chosen was **C** - because of its ubiquity, portability, relative simplicity, and of course its [high power level](http://www.simplysyndicated.com/wp-content/uploads/2011/12/Over9000.jpg) in that it provides uninhibited access to memory and hardware.
 
