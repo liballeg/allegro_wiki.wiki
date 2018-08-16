@@ -32,7 +32,7 @@ Otherwise, select "Something else" below.
 </details>
 
 <details>
-<summary>macOS</summary>
+<summary>OSX</summary>
 
 #### Install with [Homebrew](https://brew.sh/)
 
