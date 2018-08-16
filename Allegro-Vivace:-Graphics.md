@@ -425,7 +425,7 @@ A common first-time project for games programmers is Pong. In anticipation of th
 
 To accomplish this, we'll need to store everything's position and velocity and update everything continually. Rather than going through the code patch-by-patch, we're just going to give you the whole thing and explain it later; there are a lot of changes to be made!
 
-So, compile and run the below:
+So, compile and run the below. For bonus points, spot the differences.
 
 <details>
 <summary>View source</summary>
