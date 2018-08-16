@@ -624,8 +624,6 @@ int main()
 
 </details>
 
-<script src="https://gist.github.com/snoopdouglas/506aa8b5917a771b3344cfb2aa091f93.js"></script>
-
 > TODO
 
 #### Blending
