@@ -72,10 +72,13 @@ Or, just [[install from within Visual Studio|Allegro in Visual Studio#using-nuge
 <br>Using Allegro for mobile apps is a bit trickier. We recommend building a desktop program first.
 
 See the [Maven repository](https://github.com/liballeg/android).
+
 </details>
 
 <details>
 <summary>iOS</summary>
+
+<br>Using Allegro for mobile apps is a bit trickier. We recommend building a desktop program first.
 
 See the [iOS README](https://github.com/liballeg/allegro5/blob/master/README_iphone.txt).
 
