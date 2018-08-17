@@ -739,7 +739,7 @@ However, you want to try changing it, don't you?
 * You'll notice that every object drifts out of the screen slightly before it bounces off the bottom and right edges.
   * Figure out why this is.
   * Correct it, if you can be bothered. (Hint: each object will need its own care and attention!)
-* Try making the objects translucent, then playing around with [blending](https://liballeg.org/a5docs/trunk/graphics.html#al_set_blender). In particular, try *additive* blending - objects will light each other up:
+* Try [making the objects translucent](https://liballeg.org/a5docs/trunk/graphics.html#al_map_rgba_f), then playing around with [blending](https://liballeg.org/a5docs/trunk/graphics.html#al_set_blender). In particular, try *additive* blending - objects will light each other up:
   
   ```c
   al_set_blender(ALLEGRO_ADD, ALLEGRO_ONE, ALLEGRO_ONE);
