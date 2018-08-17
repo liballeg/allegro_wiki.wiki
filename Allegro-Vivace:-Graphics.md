@@ -6,7 +6,7 @@ It's time to make our program output something that doesn't make you want to scr
 
 In other words, we're going put something more interesting on the screen. Meet Mysha:
 
-![Mysha](https://dougthompson.co.uk/img/a5wiki/mysha.png)
+[[img/mysha.png]]
 
 If you've had a look through Allegro's [example programs](https://github.com/liballeg/allegro5/tree/master/examples), you may already be familiar.
 
@@ -81,7 +81,7 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_image-5 --lib
 
 Now compile and run the program. There's Mysha!
 
-![Mysha isn't here.](https://dougthompson.co.uk/img/a5wiki/helloworld-big.png)
+[[img/hello-02-big.png]]
 
 Psyche - you've only loaded her. You must now render her! Update your render code by adding a call to [`al_draw_bitmap()`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_bitmap) above [`al_flip_display()`](https://liballeg.org/a5docs/trunk/display.html#al_flip_display):
 
@@ -96,7 +96,7 @@ al_flip_display();
 
 Then compile and run again. Mysha should grace you with her presence.
 
-![Blessed be the mouse.](https://dougthompson.co.uk/img/a5wiki/helloworld-mysha.png)
+[[img/hello-03-mysha.png]]
 
 Try:
 
@@ -740,7 +740,7 @@ However, you want to try changing it, don't you?
   * Figure out why this is.
   * Correct it, if you can be bothered. (Hint: each object will need its own care and attention!)
 * Try [making the objects translucent](https://liballeg.org/a5docs/trunk/graphics.html#al_map_rgba_f), then playing around with [blending](https://liballeg.org/a5docs/trunk/graphics.html#al_set_blender). In particular, try *additive* blending - objects will light each other up:
-  
+
   ```c
   al_set_blender(ALLEGRO_ADD, ALLEGRO_ONE, ALLEGRO_ONE);
   ```
