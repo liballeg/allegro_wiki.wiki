@@ -624,7 +624,49 @@ int main()
 
 </details>
 
-#### Introducing some actual game logic
+#### Initialization
+
+```c
+enum BOUNCER_TYPE {
+    BT_HELLO = 0,
+    BT_MYSHA,
+    BT_TRIANGLE,
+    BT_RECTANGLE_1,
+    BT_RECTANGLE_2,
+    BT_CIRCLE,
+    BT_LINE1,
+    BT_LINE2,
+    BT_N
+};
+
+typedef struct BOUNCER
+{
+    float x, y;
+    float dx, dy;
+    int type;
+} BOUNCER;
+```
+
+First order of the day is to define all of the things we're animating; we do this with the `BOUNCER_TYPE` enumeration. Then, as everything's bouncing around in exactly the same way, we define each thing as a `BOUNCER`.
+
+```c
+BOUNCER obj[BT_N];
+for(int i = 0; i < BT_N; i++)
+{
+    BOUNCER* this = &(obj[i]);
+    this->x = rand() % 640;
+    this->y = rand() % 480;
+    this->dx = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
+    this->dy = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
+    this->type = i;
+}
+```
+
+Later on, before the main loop starts, every `BOUNCER` is given a random position on the screen and a random velocity (`dx`, `dy`) between `-4` and `+4`.
+
+`type` is set incrementally, so we get one of every `BOUNCER_TYPE`.
+
+#### Some actual game logic
 
 Up until now, we haven't had to make anything change between frames. You'll notice that lots of things are moving around now though! So, we've finally removed:
 
@@ -632,7 +674,7 @@ Up until now, we haven't had to make anything change between frames. You'll noti
 // game logic goes here
 ```
 
-...and in its place, some actual game logic:
+...and in its place:
 
 ```c
 for(int i = 0; i < BT_N; i++)
@@ -664,8 +706,45 @@ for(int i = 0; i < BT_N; i++)
 }
 ```
 
-> TODO
+If you've spent your life wondering how to make things bounce off the edges of the screen, today's your lucky day.
 
-#### Blending
+For each `BOUNCER`, we change their `x` and `y` coordinates by adding each dimension's respective velocity (`dx`, `dy`) to them. This means the velocities we set up earlier - between `-4` and `+4` - are the number of pixels they'll move every frame.
 
-> TODO use the overlap of things in the animation to demonstrate additive blending
+However, we also need to consider what happens if each object is about to go off screen. If it's bumped into the left or right, we *invert* `dx` so that it immediately starts travelling in the other direction. We then make sure that the object isn't out-of-bounds any more by putting it back within-bounds by the amount it came out - so if `x == -2`, it becomes `x == 2`.
+
+#### Updating the render code
+
+The render code has gotten considerably bigger, so we won't put the whole thing here. Instead, we'll just consider the example of the "hello world" text:
+
+```c
+for(int i = 0; i < BT_N; i++)
+{
+    BOUNCER* this = &(obj[i]);
+    switch(this->type)
+    {
+        case BT_HELLO:
+            al_draw_text(font, al_map_rgb(255, 255, 255), this->x, this->y, 0, "Hello world!");
+            break;
+
+...
+```
+
+We've had to take into account that everything we render is now a moving object. So, once again, we're looping through all of the `BOUNCER`s and deciding how to draw each as it comes up - depending on its `type`.
+
+The call to [`al_draw_text()`](https://liballeg.org/a5docs/trunk/font.html#al_draw_text) itself is pretty similar to what it was before - but you'll notice the inclusion of `this->x` and `this->y`. As these values get updated on every frame (as we saw earlier), the text appears to move. Exactly the same thing applies to all the other objects on the screen. Animation: sorted.
+
+However, you want to try changing it, don't you?
+
+* Make it so there are *two* of every bouncing object we've defined.
+* You'll notice that every object drifts out of the screen slightly before it bounces off the bottom and right edges.
+  * Figure out why this is.
+  * Correct it, if you can be bothered. (Hint: each object will need its own care and attention!)
+* Try making the objects translucent, then playing around with [blending](https://liballeg.org/a5docs/trunk/graphics.html#al_set_blender). In particular:
+  
+  ```c
+  al_set_blender(ALLEGRO_ADD, ALLEGRO_ONE, ALLEGRO_ONE);
+  ```
+
+That's graphics done for now. Well done for enduring this; we've covered a lot of stuff. Luckily for us all, the next section won't be nearly as long - but regardless, it's pretty damn important.
+
+[[Input ▶|Allegro Vivace: Input]]
