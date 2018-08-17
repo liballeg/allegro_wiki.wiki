@@ -710,7 +710,7 @@ If you've spent your life wondering how to make things bounce off the edges of t
 
 For each `BOUNCER`, we change their `x` and `y` coordinates by adding each dimension's respective velocity (`dx`, `dy`) to them. This means the velocities we set up earlier - between `-4` and `+4` - are the number of pixels they'll move every frame.
 
-However, we also need to consider what happens if each object is about to go off screen. If it's bumped into the left or right, we *invert* `dx` so that it immediately starts travelling in the other direction. We then make sure that the object isn't out-of-bounds any more by putting it back within-bounds by the amount it came out - so if `x == -2`, it becomes `x == 2`.
+However, we also need to consider what happens if each object is about to go off screen. If it's bumped into the left or right, we *invert* `dx` so that it immediately starts travelling in the other direction; vice versa for `dy` for the top or bottom. We then make sure that the object isn't out-of-bounds any more by putting it back within-bounds by the amount it came out - so if `x == -2`, it becomes `x == 2`.
 
 #### Updating the render code
 
