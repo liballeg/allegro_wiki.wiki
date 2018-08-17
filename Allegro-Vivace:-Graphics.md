@@ -425,7 +425,7 @@ A common first-time project for games programmers is Pong. In anticipation of th
 
 To accomplish this, we'll need to store everything's position and velocity and update everything continually. Rather than going through the code patch-by-patch, we're just going to give you the whole thing and explain it later; there are a lot of changes to be made!
 
-So, compile and run the below. For bonus points, spot the differences.
+So, compile and run the below. For bonus points, spot the differences first.
 
 <details>
 <summary>View source</summary>
@@ -623,6 +623,46 @@ int main()
 ```
 
 </details>
+
+#### Introducing some actual game logic
+
+Up until now, we haven't had to make anything change between frames. You'll notice that lots of things are moving around now though! So, we've finally removed:
+
+```c
+// game logic goes here
+```
+
+...and in its place, some actual game logic:
+
+```c
+for(int i = 0; i < BT_N; i++)
+{
+    BOUNCER* this = &(obj[i]);
+    this->x += this->dx;
+    this->y += this->dy;
+
+    if(this->x < 0)
+    {
+        this->x  *= -1;
+        this->dx *= -1;
+    }
+    if(this->x > 640)
+    {
+        this->x -= (this->x - 640);
+        this->dx *= -1;
+    }
+    if(this->y < 0)
+    {
+        this->y  *= -1;
+        this->dy *= -1;
+    }
+    if(this->y > 480)
+    {
+        this->x -= (this->y - 480);
+        this->dy *= -1;
+    }
+}
+```
 
 > TODO
 
