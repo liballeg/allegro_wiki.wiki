@@ -1,4 +1,4 @@
-> **Incomplete:** We're now up to halfway through 'Graphics'. There's also a (rather pre-emptive) epilogue lifted from the rather wordy intro to the old wiki's Vivace. -dthompson
+> **Incomplete:** We're now up to 'Input'. -dthompson
 
 ### Contents
 
