@@ -69,6 +69,7 @@ Or, just [[install from within Visual Studio|Allegro in Visual Studio#using-nuge
 
 <details>
 <summary>Android</summary>
+
 <br>Using Allegro for mobile apps is a bit trickier. We recommend building a desktop program first.
 
 See the [Maven repository](https://github.com/liballeg/android).
