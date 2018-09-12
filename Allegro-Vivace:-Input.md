@@ -2,9 +2,9 @@
 
 ---
 
-The only input our program has accepted so far is to immediately quit upon pressing any key. Trivially, this isn't very useful functionality for a game! So, we're going to add some simple controls to move a graphic around.
+The only input our program has accepted so far is to immediately quit upon pressing any key. Trivially, this isn't very useful for a game!
 
-Firstly, let's scale back our game's code for now such that it's free of distractions. If you were playing around with the end result of the graphics section, you might want to make this a new file:
+So, we're going to add some simple controls to move things around; we'll scale back our game's code for now such that it's free of distractions. If you were playing with the end result of the graphics section, you might want to make this a new file:
 
 <details>
 <summary>View source</summary>
@@ -95,5 +95,7 @@ int main()
 }
 ```
 </details>
+
+We're essentially back where we started now - with a few optimisations.
 
 > TODO
