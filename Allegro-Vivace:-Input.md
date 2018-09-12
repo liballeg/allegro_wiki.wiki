@@ -95,6 +95,7 @@ int main()
 }
 ```
 </details>
+<br>
 
 We're essentially back where we started now - with a few optimisations.
 
