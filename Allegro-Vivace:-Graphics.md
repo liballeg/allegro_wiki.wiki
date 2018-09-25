@@ -4,7 +4,7 @@
 
 It's time to make our program output something that doesn't make you want to scream *"Cripes! My computer's being assimilated by the ghost of the [Amiga](https://en.wikipedia.org/wiki/Amiga_500)!"*
 
-In other words, we're going put something more interesting on the screen. Meet Mysha:
+In other words, we're going to put something more interesting on the screen. Meet Mysha:
 
 [[img/mysha.png]]
 
