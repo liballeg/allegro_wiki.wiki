@@ -45,6 +45,29 @@ And voila, now when we run our program in a debugger, and allegro triggers an as
 
 This section soon to come!
 
+Quick Reference for common GDB commands : 
+<pre>
+gdb myprog.exe
+set args "arg1" "arg2" etc...
+run
+BOOM! CRASH!
+backtrace
+backtrace 1 full
+backtrace full
+info threads
+thread apply all bt
+thread NUM (switch to thread #NUM)
+bt (backtrace)
+frame NUM (switch to frame #NUM)
+p var (print the value of variable var)
+
+next
+step
+break SourceFile.cpp:123 (set a breakpoint in SourceFile.cpp on line 123)
+delete 1 (delete breakpoint 1)
+delete (delete all breakpoints)
+continue (keep going until the next breakpoint)
+</pre>
 
 
 
