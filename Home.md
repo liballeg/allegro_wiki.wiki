@@ -14,7 +14,7 @@ Allegro is a cross-platform game programming library written in C.
 
 * **[[Allegro Vivace]]** - the Allegro library tutorial
 * [[Learn C and C++|Learning C]]
-* *[[View all...|Tutorials]]*
+* *[[View all...|Tutorials and guides]]*
 
 ## Documentation
 
