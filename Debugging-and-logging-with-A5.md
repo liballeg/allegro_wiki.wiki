@@ -1,3 +1,5 @@
+> This page should be moved to 'tutorials' or 'documentation'.
+
 # Debugging and logging with A5
 
 Hello all!
