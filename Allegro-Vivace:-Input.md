@@ -109,4 +109,6 @@ Compile and run the program. You'll see we've gotten rid of all the bouncing obj
 
 [[img/hello-07-input.png]]
 
+First order of the day is to get the box moving when the user presses the arrow keys.
+
 > TODO
