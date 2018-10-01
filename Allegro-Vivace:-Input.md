@@ -107,4 +107,6 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 
 
 Compile and run the program. You'll see we've gotten rid of all the bouncing objects and are left with a box and some text:
 
+[[img/hello-07-input.png]]
+
 > TODO
