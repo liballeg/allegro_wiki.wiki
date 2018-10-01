@@ -78,7 +78,7 @@ int main()
         if(redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
-            al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %d Y: %d", 0, 0);
+            al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %d Y: %d", 100, 100);
             al_draw_filled_rectangle(100, 100, 110, 110, al_map_rgb(255, 0, 0));
 
             al_flip_display();
@@ -98,8 +98,13 @@ int main()
 </details>
 <br>
 
-We've gotten rid of all the bouncing objects and are left with a box and some text:
+You'll only need the **fonts** and **primitives** addons now. Visual Studio users should update their settings accordingly; for those on the command line, here's a recap:
 
+```sh
+gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 --libs --cflags)
+./hello
+```
 
+Compile and run the program. You'll see we've gotten rid of all the bouncing objects and are left with a box and some text:
 
 > TODO
