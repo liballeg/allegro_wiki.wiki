@@ -79,6 +79,7 @@ int main()
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
             al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %d Y: %d", 0, 0);
+            al_draw_filled_rectangle(100, 100, 110, 110, al_map_rgb(255, 0, 0));
 
             al_flip_display();
 
@@ -97,6 +98,8 @@ int main()
 </details>
 <br>
 
-We're essentially back where we started now - with a few optimisations.
+We've gotten rid of all the bouncing objects and are left with a box and some text:
+
+
 
 > TODO
