@@ -150,6 +150,7 @@ This would be fine if we could guarantee that every keypress will be at least as
 That's why this method generally isn't a good idea. Never fear though - we can do better...
 
 > TODO:
+> * Update the above screenshot ("X: 0 Y: 0" is wrong with the updated source)
 > * Using `ALLEGRO_EVENT_KEY_DOWN`, observing the box only moves a single pixel per press
 > * Using `ALLEGRO_EVENT_KEY_CHAR`, observing the box only moves on OS key repeat, noting this is OK for character entry
 > * Using an array of `unsigned char`s with 'seen' and 'released' bits as per [this](https://www.allegro.cc/forums/thread/617547/1039052#target)
