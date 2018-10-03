@@ -54,6 +54,10 @@ int main()
     bool redraw = true;
     ALLEGRO_EVENT event;
 
+    float x, y;
+    x = 100;
+    y = 100;
+
     al_start_timer(timer);
     while(1)
     {
@@ -78,8 +82,8 @@ int main()
         if(redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
-            al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %d Y: %d", 100, 100);
-            al_draw_filled_rectangle(100, 100, 110, 110, al_map_rgb(255, 0, 0));
+            al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %d Y: %d", x, y);
+            al_draw_filled_rectangle(x, y, x + 10, y + 10, al_map_rgb(255, 0, 0));
 
             al_flip_display();
 
@@ -105,10 +109,47 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 
 ./hello
 ```
 
-Compile and run the program. You'll see we've gotten rid of all the bouncing objects and are left with a box and some text:
+Compile and run the program. You'll see we've gotten rid of all the bouncing objects and are left with a box and some text. We've given the box X and Y position variables - but at the moment, they don't change.
 
 [[img/hello-07-input.png]]
 
-First order of the day is to get the box moving when the user presses the arrow keys.
+## Keyboard input
 
-> TODO
+First order of the day is to get the box moving when the user presses the arrow keys. This might seem simple - and it is indeed easy to learn - but it's hard to master, mainly because there are several different ways of doing it.
+
+### The mostly-wrong way
+
+We're going to start with what *not* to do - at least not in production. This method is quick (if dirty), so it's useful if you want to quickly check what keys are pressed if you're just messing around with a sandbox program.
+
+To begin the mostly-wrong way, meet [`ALLEGRO_KEYBOARD_STATE`](https://liballeg.org/a5docs/trunk/keyboard.html#allegro_keyboard_state). Try replacing `// game logic goes here` with the following:
+
+```c
+ALLEGRO_KEYBOARD_STATE ks;
+al_get_keyboard_state(&ks);
+
+if(al_key_down(&ks, ALLEGRO_KEY_UP))
+    y--;
+if(al_key_down(&ks, ALLEGRO_KEY_DOWN))
+    y++;
+if(al_key_down(&ks, ALLEGRO_KEY_LEFT))
+    x--;
+if(al_key_down(&ks, ALLEGRO_KEY_RIGHT))
+    x++;
+```
+
+Compile and run, and you should see the box changing position when you hold down any of arrow keys.
+
+What's the problem with this? Well, try lightly tapping one of the arrow keys; you'll probably intermittently see that the box doesn't move at all.
+
+#### But why!?
+
+Firstly, we'll note that our game runs at 30 FPS - ie. 30 frames-per-second (those who figured this out earlier can cash in on smugness now) - meaning that, providing there's no frameskip, the game's logic code will run precisely 30 times a second. On each of those 30 executions, `ks` is updated with the keys that are held down at precisely the point of calling [`al_get_keyboard_state`](https://liballeg.org/a5docs/trunk/keyboard.html#al_get_keyboard_state).
+
+This would be fine if we could guarantee that every keypress will be at least as long as a 1/30th of a second - but, alas, we can't. Your fingers are too quick! Sometimes, the key is pressed and released in the gap between game logic executions; to your program, it's as if the key were never pressed at all.
+
+That's why this method generally isn't a good idea. Never fear though - we can do better...
+
+> TODO:
+> * Using `ALLEGRO_EVENT_KEY_{DOWN}`, observing the box only moves a single pixel per press
+> * Using `ALLEGRO_EVENT_KEY_CHAR`, observing the box only moves on OS key repeat, noting this is OK for character entry
+> * Using an array of `unsigned char`s with 'seen' and 'released' bits as per [this](https://www.allegro.cc/forums/thread/617547/1039052#target)
