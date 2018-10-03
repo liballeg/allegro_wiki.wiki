@@ -115,7 +115,7 @@ Compile and run the program. You'll see we've gotten rid of all the bouncing obj
 
 ## Keyboard input
 
-First order of the day is to get the box moving when the user presses the arrow keys. This might seem simple - and it is indeed easy to learn - but it's hard to master, mainly because there are several different ways of doing it.
+First order of the day is to get the box moving when the user presses the arrow keys. This might seem simple, but it's hard to master - mainly because there are several different ways of doing it, and it probably won't be immediately clear which to use.
 
 ### The mostly-wrong way
 
