@@ -14,8 +14,8 @@ The calculations are straight forward. We find the position of each circle in th
 ```
 Circle fc1 = c1;
 Circle fc2 = c2;
-fc1.MoveBy(dt);
-fc2.MoveBy(dt);
+fc1.Update(dt);
+fc2.Update(dt);
 double dy = fc2.y - fc1.y;
 double dx = fc2.x - fc1.x;
 double dsq = dx*dx + dy*dy;
@@ -67,13 +67,20 @@ Adding them together and separating out terms of powers of t gives you :
 ```
 And we now have the form of a quadratic equation in t.
 
-The solution for A*t^2 + B*t^1 + C*t^0 = 0 is :
+The solution for 
 
-t = (-B +/- sqrt(B^2 - 4*A*C))/2*A
+```A*t^2 + B*t^1 + C*t^0 = 0 ```
+
+is :
+
+```t = (-B +/- sqrt(B^2 - 4*A*C))/2*A```
 
 So now A,B, and C are :
+
 ```A = dvx^2 + dvy^2```
+
 ```B = 2*(dx*dvx + dy*dvy)```
+
 ```C = dx^2 + dy^2 - r1^2 - 2*r1*r2 - r2^2```
 
 When you solve for t you get 0, 1, or 2 values for time.
@@ -87,5 +94,4 @@ If the discriminant is positive and non zero, then you have two possible collisi
 ### Collision intercept time table ###
 
 Now, in order to make use of our newly found collision time, we need to store all of our possible collisions in a table. There are exactly (N^2 + N)/2 possible collision pairs between N circles, given that A collide B is the same as B collide A and we don't need to test for A collide A.
-
 
