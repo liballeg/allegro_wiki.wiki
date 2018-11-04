@@ -54,7 +54,7 @@ The equations for ball c2 are as follows :
 
 The distance is determined by the square root of the sum of C(x)^2 + C(y)^2. We can square both sides to make it easier.
 
-```D^2(x,y) = C^2(x) + C^2(y)```
+```D^2(x,y) = C^2(x) + C^2(y) = (R1 + R2)^2```
 
 ```C^2(x) = dx^2 + 2*dx*dvx*t + dvx^2*t^2```
 
