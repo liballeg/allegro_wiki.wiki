@@ -1,5 +1,5 @@
 # Collision detection #
 
-[[AABB]]
+[[AABB]] (Axis Aligned Bounding Boxes, aka rectangles)
 
 [[Circle V Circle collision]]
