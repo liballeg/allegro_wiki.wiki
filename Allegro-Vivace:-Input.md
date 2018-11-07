@@ -171,9 +171,45 @@ This would be fine if we could guarantee that every keypress will be at least as
 
 That's why this method generally isn't a good idea. Never fear though - we can do better...
 
+### Using `ALLEGRO_EVENT_KEY_DOWN`
 
+You'll probably recall we were using this event to previously quit the program on any keypress - but we're going to try using it to move the square.
+
+Remove the declaration of `ks` (lest your compiler warn you it's unused), and replace your entire `switch(event.type)` block with the following code:
+
+```c
+switch(event.type)
+{
+    case ALLEGRO_EVENT_TIMER:
+        // once again, no game logic. fishy? maybe.
+        redraw = true;
+        break;
+
+    case ALLEGRO_EVENT_KEY_DOWN:
+        if(event.keyboard.keycode == ALLEGRO_KEY_UP)
+            y--;
+        if(event.keyboard.keycode == ALLEGRO_KEY_DOWN)
+            y++;
+        if(event.keyboard.keycode == ALLEGRO_KEY_LEFT)
+            x--;
+        if(event.keyboard.keycode == ALLEGRO_KEY_RIGHT)
+            x++;
+
+        if(event.keyboard.keycode != ALLEGRO_KEY_ESCAPE)
+            break;
+
+    case ALLEGRO_EVENT_DISPLAY_CLOSE:
+        done = true;
+        break;
+}
+```
+
+Compile and run, and you'll notice you have to press your keys a *lot* to make that damn box move any distance. One press per pixel, to be precise!
+
+On the plus side, it fixes the keypress-inbetween-frames problem we described above - but unfortunately, this is only really useful for keys that trigger an action *only once per press*.
+
+So, not very useful for most in-game movement - but perhaps useful for eg. triggering the pause menu.
 
 > TODO:
-> * Using `ALLEGRO_EVENT_KEY_DOWN`, observing the box only moves a single pixel per press
 > * Using `ALLEGRO_EVENT_KEY_CHAR`, observing the box only moves on OS key repeat, noting this is OK for character entry
 > * Using an array of `unsigned char`s with 'seen' and 'released' bits as per [this](https://www.allegro.cc/forums/thread/617547/1039052#target)
