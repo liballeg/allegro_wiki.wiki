@@ -204,7 +204,7 @@ switch(event.type)
 }
 ```
 
-Compile and run, and you'll notice you have to press your keys a *lot* to make that damn box move any distance. One press per pixel, to be precise!
+Compile and run, and you'll notice you have to press your keys a *lot* to make the damn box move any distance - one press per pixel, actually.
 
 On the plus side, it fixes the keypress-inbetween-frames problem we described above - but unfortunately, this is only really useful for keys that trigger an action *only once per press*.
 
