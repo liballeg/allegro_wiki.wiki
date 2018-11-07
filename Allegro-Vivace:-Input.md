@@ -342,18 +342,31 @@ case ALLEGRO_EVENT_KEY_UP:
     break;
 ```
 
-What's happening here is that when a key is pressed, two of the bits are set to 1 in the key's corresponding entry in our `key` array.
-
-<small>(note the below is dependant on endianness - but let's not get into that now)</small>
+What's happening here is that when a key is first pressed down (`ALLEGRO_EVENT_KEY_DOWN`), two of the bits are set to 1 in the key's corresponding entry in our `key` array:
 
 ```c
-// unpressed
-00000000
-
-// pressed
-00000011
+00000000 // unpressed
+00000011 // pressed
 ```
 
+When the key is released, an `ALLEGRO_EVENT_KEY_UP` event is fired. One of the bits is then set to 0:
+
+```c
+00000001 // released
+```
+
+Additionally, the `for` loop I mentioned above ensures that after every run of the game logic, another one of the bits is set to 0:
+
+```c
+00000010 // logic has run, key is still pressed
+00000000 // logic has run, key is not longer pressed
+```
+
+This means that any given member of the `key` array has a `true` value (ie. at least a single bit is set to 1) so long as the game logic hasn't 'seen' it yet, *or* the key is still held down.
+
+It's worth saying that this will be significantly easier to understand for those who've worked with **bit masks** in C before. If you haven't, it's definitely worth [reading up](https://www.quora.com/What-is-a-bit-flag-in-C-programming).
+
+*(also: note the binary visualisations above are dependant on [endianness](https://en.wikipedia.org/wiki/Endianness) - but let's not get into that now...)*
 
 > TODO:
 > * rest of that explanation
