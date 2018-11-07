@@ -359,10 +359,10 @@ Additionally, the `for` loop I mentioned above ensures that after every run of t
 
 ```c
 00000010 // logic has run, key is still pressed
-00000000 // logic has run, key is not longer pressed
+00000000 // logic has run, key is no longer pressed
 ```
 
-This means that any given member of the `key` array has a `true` value (ie. at least a single bit is set to 1) so long as the game logic hasn't 'seen' it yet, *or* the key is still held down.
+This means that any given member of the `key` array has a `true` value (ie. at least a single bit is set to 1) so long as the game logic hasn't 'seen' it yet, *or* the key is still held down. The combination of those conditions ensures that a keypress can't be missed between game logic runs!
 
 It's worth saying that this will be significantly easier to understand for those who've worked with **bit masks** in C before. If you haven't, it's definitely worth [reading up](https://www.quora.com/What-is-a-bit-flag-in-C-programming).
 
