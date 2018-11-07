@@ -124,7 +124,6 @@ We're going to start with what *not* to do - at least not in production. This me
 To begin the mostly-wrong way, meet [`ALLEGRO_KEYBOARD_STATE`](https://liballeg.org/a5docs/trunk/keyboard.html#allegro_keyboard_state). Try replacing `// game logic goes here` with the following:
 
 ```c
-ALLEGRO_KEYBOARD_STATE ks;
 al_get_keyboard_state(&ks);
 
 if(al_key_down(&ks, ALLEGRO_KEY_UP))
@@ -135,6 +134,29 @@ if(al_key_down(&ks, ALLEGRO_KEY_LEFT))
     x--;
 if(al_key_down(&ks, ALLEGRO_KEY_RIGHT))
     x++;
+
+if(al_key_down(&ks, ALLEGRO_KEY_ESCAPE))
+    done = true;
+```
+
+It should be relatively obvious from the last couple of lines that we've now set the 'Esc' key to be the one that quits the program. So, we'll now need to stop *any* key from also setting `done = true` - you can do this by removing the `ALLEGRO_KEY_DOWN` case:
+
+```c
+case ALLEGRO_EVENT_KEY_DOWN: // delete this line!
+case ALLEGRO_EVENT_DISPLAY_CLOSE:
+    done = true;
+    break;
+```
+
+Finally, add the declaration for `ks` before the loop starts:
+
+```c
+ALLEGRO_KEYBOARD_STATE ks;
+
+al_start_timer(timer);
+while(1)
+{
+    // ...
 ```
 
 Compile and run, and you should see the box changing position when you hold down any of arrow keys.
@@ -149,8 +171,9 @@ This would be fine if we could guarantee that every keypress will be at least as
 
 That's why this method generally isn't a good idea. Never fear though - we can do better...
 
+
+
 > TODO:
-> * Update the above screenshot ("X: 0 Y: 0" is wrong with the updated source)
 > * Using `ALLEGRO_EVENT_KEY_DOWN`, observing the box only moves a single pixel per press
 > * Using `ALLEGRO_EVENT_KEY_CHAR`, observing the box only moves on OS key repeat, noting this is OK for character entry
 > * Using an array of `unsigned char`s with 'seen' and 'released' bits as per [this](https://www.allegro.cc/forums/thread/617547/1039052#target)
