@@ -208,8 +208,29 @@ Compile and run, and you'll notice you have to press your keys a *lot* to make t
 
 On the plus side, it fixes the keypress-inbetween-frames problem we described above - but unfortunately, this is only really useful for keys that trigger an action *only once per press*.
 
-So, not very useful for most in-game movement - but perhaps useful for eg. triggering the pause menu.
+So, you won't want to use this for most in-game movement - but perhaps for eg. triggering the pause menu.
+
+### Using `ALLEGRO_EVENT_KEY_CHAR`
+
+Allegro provides another keyboard event type that we haven't looked at yet. In your `switch` block, replace:
+
+```c
+case ALLEGRO_EVENT_KEY_DOWN:
+```
+
+...with:
+
+```c
+case ALLEGRO_EVENT_KEY_CHAR:
+```
+
+Then compile and run and try moving the box again. It'll *probably* be faster this time - though this depends on your OS.
+
+What's happening here is that the box is moving at the rate of your OS's native key repeat rate. Speed-wise, it's the equivalent of clicking on a text box, holding a character down, and seeing it repeat itself.
+
+So again, unfortunately, not that useful for character movement. You don't want to have to demand your users set their key repeat rates to the speed your character moves "to make it fair". ;)
+
+However, this makes `ALLEGRO_EVENT_KEY_CHAR` *very* useful for any kind of character input, or perhaps navigating your in-game menus - as it will more than likely trigger actions at a 'comfortable' rate for the user. So, like `ALLEGRO_EVENT_KEY_DOWN`, keep it in mind.
 
 > TODO:
-> * Using `ALLEGRO_EVENT_KEY_CHAR`, observing the box only moves on OS key repeat, noting this is OK for character entry
 > * Using an array of `unsigned char`s with 'seen' and 'released' bits as per [this](https://www.allegro.cc/forums/thread/617547/1039052#target)
