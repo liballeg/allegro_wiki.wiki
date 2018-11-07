@@ -232,5 +232,130 @@ So again, unfortunately, not that useful for character movement. You don't want 
 
 However, this makes `ALLEGRO_EVENT_KEY_CHAR` *very* useful for any kind of character input, or perhaps navigating your in-game menus - as it will more than likely trigger actions at a 'comfortable' rate for the user. So, like `ALLEGRO_EVENT_KEY_DOWN`, keep it in mind.
 
+### A better method
+
+With all of the above in mind, we want to combine the smooth movement of the "mostly-wrong way" with the precision afforded by Allegro's events system - so that the box keeps moving whilst the key is held down, but that keypresses shorter than a frame are also acknowledged. What a pain.
+
+Luckily, there's a relatively easy way of dealing with this. True to form, we're going to stick with our careless method of "code now, explain later". Sorry about that.
+
+So, add the following before your loop starts:
+
+```c
+#define KEY_SEEN     1
+#define KEY_RELEASED 2
+
+unsigned char key[ALLEGRO_KEY_MAX];
+memset(key, 0, sizeof(key));
+```
+
+...and once again, replace your `switch` block with this:
+
+```c
+switch(event.type)
+{
+    case ALLEGRO_EVENT_TIMER:
+        if(key[ALLEGRO_KEY_UP])
+            y--;
+        if(key[ALLEGRO_KEY_DOWN])
+            y++;
+        if(key[ALLEGRO_KEY_LEFT])
+            x--;
+        if(key[ALLEGRO_KEY_RIGHT])
+            x++;
+
+        if(key[ALLEGRO_KEY_ESCAPE])
+            done = true;
+
+        for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
+            key[i] &= KEY_SEEN;
+
+        redraw = true;
+        break;
+
+    case ALLEGRO_EVENT_KEY_DOWN:
+        key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+        break;
+    case ALLEGRO_EVENT_KEY_UP:
+        key[event.keyboard.keycode] &= KEY_RELEASED;
+        break;
+
+    case ALLEGRO_EVENT_DISPLAY_CLOSE:
+        done = true;
+        break;
+}
+```
+
+Compile and run; problem solved. Smooth movement, no missed keypresses, have a beer.
+
+#### How it works
+
+What should be immediately apparent is that we're now maintaining an array of all of the keys it's possible to press; the `ALLEGRO_KEY_MAX` constant tells us how big this array needs to be:
+
+```c
+unsigned char key[ALLEGRO_KEY_MAX];
+```
+
+We'll need to make sure its contents are zeroed to begin with. Rather than using a loop, the C standard library's [`memset`](https://www.tutorialspoint.com/c_standard_library/c_function_memset.htm) function does this efficiently:
+
+```c
+memset(key, 0, sizeof(key));
+```
+
+We've also introduced a couple of `#define`s - more on those in a second:
+
+```c
+#define KEY_SEEN     1
+#define KEY_RELEASED 2
+```
+
+Thus, onto the game logic. It now looks more like it did when we first tried to handle keys:
+
+```c
+if(key[ALLEGRO_KEY_UP])
+    y--;
+if(key[ALLEGRO_KEY_DOWN])
+    y++;
+if(key[ALLEGRO_KEY_LEFT])
+    x--;
+if(key[ALLEGRO_KEY_RIGHT])
+    x++;
+
+if(key[ALLEGRO_KEY_ESCAPE])
+    done = true;
+```
+
+...except we're now looking at our array, rather than an `ALLEGRO_KEYBOARD_STATE`, to decide what action to take. What happens next, though, is a bit weirder:
+
+```c
+for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
+    key[i] &= KEY_SEEN;
+```
+
+But we'll get to that in a sec. There are a couple of new `case`s to look at first:
+
+```c
+case ALLEGRO_EVENT_KEY_DOWN:
+    key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+    break;
+case ALLEGRO_EVENT_KEY_UP:
+    key[event.keyboard.keycode] &= KEY_RELEASED;
+    break;
+```
+
+What's happening here is that when a key is pressed, two of the bits are set to 1 in the key's corresponding entry in our `key` array.
+
+<small>(note the below is dependant on endianness - but let's not get into that now)</small>
+
+```c
+// unpressed
+00000000
+
+// pressed
+00000011
+```
+
+
 > TODO:
-> * Using an array of `unsigned char`s with 'seen' and 'released' bits as per [this](https://www.allegro.cc/forums/thread/617547/1039052#target)
+> * rest of that explanation
+> * Mouse
+> * Joystick (maybe?)
