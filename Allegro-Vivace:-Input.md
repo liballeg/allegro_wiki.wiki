@@ -171,7 +171,7 @@ This would be fine if we could guarantee that every keypress will be at least as
 
 That's why this method generally isn't a good idea. Never fear though - we can do better...
 
-### Using `ALLEGRO_EVENT_KEY_DOWN`
+### Using [`ALLEGRO_EVENT_KEY_DOWN`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_key_down)
 
 You'll probably recall we were using this event to previously quit the program on any keypress - but we're going to try using it to move the square.
 
@@ -210,7 +210,7 @@ On the plus side, it fixes the keypress-inbetween-frames problem we described ab
 
 So, you won't want to use this for most in-game movement - but perhaps for eg. triggering the pause menu.
 
-### Using `ALLEGRO_EVENT_KEY_CHAR`
+### Using [`ALLEGRO_EVENT_KEY_CHAR`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_key_char)
 
 Allegro provides another keyboard event type that we haven't looked at yet. In your `switch` block, replace:
 
@@ -289,7 +289,7 @@ Compile and run; problem solved. Smooth movement, no missed keypresses, have a b
 
 #### How it works
 
-What should be immediately apparent is that we're now maintaining an array of all of the keys it's possible to press; the `ALLEGRO_KEY_MAX` constant tells us how big this array needs to be:
+What should be immediately apparent is that we're now maintaining an array of all of the keys it's possible to press; the [`ALLEGRO_KEY_MAX`](https://liballeg.org/a5docs/trunk/keyboard.html#key-codes) constant tells us how big this array needs to be:
 
 ```c
 unsigned char key[ALLEGRO_KEY_MAX];
@@ -349,7 +349,7 @@ What's happening here is that when a key is first pressed down (`ALLEGRO_EVENT_K
 00000011 // pressed
 ```
 
-When the key is released, an `ALLEGRO_EVENT_KEY_UP` event is fired. One of the bits is then set to 0:
+When the key is released, an [`ALLEGRO_EVENT_KEY_UP`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_key_up) event is fired. One of the bits is then set to 0:
 
 ```c
 00000001 // released
@@ -362,13 +362,12 @@ Additionally, the `for` loop I mentioned above ensures that after every run of t
 00000000 // logic has run, key is no longer pressed
 ```
 
-This means that any given member of the `key` array has a `true` value (ie. at least a single bit is set to 1) so long as the game logic hasn't 'seen' it yet, *or* the key is still held down. The combination of those conditions ensures that a keypress can't be missed between game logic runs!
+This means that any given member of the `key` array has a truthy value (ie. at least a single bit is set to 1) so long as the game logic hasn't 'seen' it yet, *or* the key is still held down. The combination of those conditions ensures that a keypress can't be missed between game logic runs!
 
 It's worth saying that this will be significantly easier to understand for those who've worked with **bit masks** in C before. If you haven't, it's definitely worth [reading up](https://www.quora.com/What-is-a-bit-flag-in-C-programming).
 
 *(also: note the binary visualisations above are dependant on [endianness](https://en.wikipedia.org/wiki/Endianness) - but let's not get into that now...)*
 
 > TODO:
-> * rest of that explanation
 > * Mouse
 > * Joystick (maybe?)
