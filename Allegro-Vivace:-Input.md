@@ -370,6 +370,19 @@ It's worth saying that this will be significantly easier to understand for those
 
 *(also: note the binary visualisations above are dependant on [endianness](https://en.wikipedia.org/wiki/Endianness) - but let's not get into that now...)*
 
+## Using the mouse
+
+Generally speaking, there are two ways you can choose to interpret mouse movement:
+
+1. Moving the mouse pointer and clicking around as you normally would. Useful for mouse-based GUIs.
+2. Using the *speed* of the mouse to manipulate in-game objects. Useful for eg. aiming in an FPS.
+
+### Mouse position
+
+> TODO
+
+### Mouse speed
+
 > TODO:
 > * Mouse
 > * Joystick (maybe?)
