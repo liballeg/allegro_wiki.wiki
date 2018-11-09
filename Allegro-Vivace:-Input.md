@@ -4,9 +4,9 @@
 
 The only input our program has accepted so far is to immediately quit upon pressing any key. This is quite prickly behaviour for a game - perhaps unless [it's become self-aware](https://undertale.com/) - so we're going to learn how to properly handle input.
 
-To begin, we'll add some simple controls to move things around; for now, we'll scale back our game's code such that it's free of distractions.
+Firstly, we'll scale back our game's code such that it's free of distractions, then we'll just add some simple controls to move things around.
 
-*If you were accomplishing great things towards the end of the graphics section, you'll probably want to save your work and make the below an entirely new file.*
+*If you went off on a tangent towards the end of the graphics section, you'll probably want to save your work and make the below an entirely new file.*
 
 <details>
 <summary>View source</summary>
