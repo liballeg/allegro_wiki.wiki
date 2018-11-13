@@ -15,7 +15,7 @@
 
 ## Game logic
 
-* [[Collision detection]]
+* [[Collision Detection]]
 
 ## Structure
 
