@@ -1,12 +1,12 @@
 # 2D Collision detection #
 
-[[Point collision]]
+[[Point collision 2D]]
 
-[[Line collision]]
+[[Line collision 2D]]
 
-[[Triangle collision]]
+[[Triangle collision 2D]]
 
-[[Rectangle collision]]
+[[Rectangle collision 2D]]
 
-[[Circle collision]]
+[[Circle collision 2D]]
 
