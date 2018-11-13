@@ -3,7 +3,7 @@
 Collision detection can be a very complex issue. But by reducing it to component parts, we can make calculating collisions much easier. Simple overlap checks can miss state, but can often be 'good enough' to get the job done, given small delta time between collision checks. Otherwise objects can easily pass through one another. However, they are simple, and effective for the general case. An improvement is intercept based collision detection, where an actual intercept time is calculated. These intercept times can be stored in a table, and then the only time you need to update the table is when time passes or an object changes direction. This means the more collisions there are, the more calculation will be needed. But the end result is that objects behave correctly under all circumstances, and you can optimize the checking routine to only run when an object changes direction.
 
 
-### Overlap check ###
+## Overlap check ##
 
 Circle overlap collision detection is by far the easiest and most straight forward collision detection method there is besides AABB (axis aligned bounding box) collision detection.
 
@@ -31,7 +31,7 @@ However, there are problems with this method. It is only finding if there is a c
 
 
 
-### Intercept check ###
+## Intercept check ##
 
 We can use this method to find the exact time when the two circles would collide, using basic math.
 
@@ -91,7 +91,7 @@ If the discriminant equals zero, then you have a single point of contact. Evalua
 
 If the discriminant is positive and non zero, then you have two possible collisions, one at time (-B + sqrt(DISCRIMINANT)) and one at time (-B - sqrt(DISCRIMINANT)). The first positive collision time gives you the earliest possible time of intercept, and that is the value you use for your collision detection. If both are negative, you can safely say that this collision happened in the past, and you can discard it.
 
-### Collision intercept time table ###
+## Collision intercept time table ##
 
 Now, in order to make use of our newly found collision time, we need to store all of our possible collisions in a table. There are exactly (N^2 + N)/2 possible collision pairs between N circles, given that A collide B is the same as B collide A and we don't need to test for A collide A.
 
