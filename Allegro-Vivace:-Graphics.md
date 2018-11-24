@@ -747,6 +747,6 @@ However, you want to try changing it, don't you?
 
 ---
 
-That's graphics done for now. Well done for enduring this; we've covered a lot of stuff. Luckily for us all, the next section won't be nearly as long - but regardless, it's pretty damn important.
+That's graphics done for now. Well done for enduring this; we've covered a lot of stuff. Luckily for us all, the next section won't be nearly as trying - but regardless, it's pretty damn important.
 
 [[Input ▶|Allegro Vivace: Input]]
