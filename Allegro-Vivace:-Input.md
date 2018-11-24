@@ -354,38 +354,38 @@ int main()
     {
         al_wait_for_event(queue, &event);
 
-    switch(event.type)
-    {
-        case ALLEGRO_EVENT_TIMER:
-            if(key[ALLEGRO_KEY_UP])
-                y--;
-            if(key[ALLEGRO_KEY_DOWN])
-                y++;
-            if(key[ALLEGRO_KEY_LEFT])
-                x--;
-            if(key[ALLEGRO_KEY_RIGHT])
-                x++;
+        switch(event.type)
+        {
+            case ALLEGRO_EVENT_TIMER:
+                if(key[ALLEGRO_KEY_UP])
+                    y--;
+                if(key[ALLEGRO_KEY_DOWN])
+                    y++;
+                if(key[ALLEGRO_KEY_LEFT])
+                    x--;
+                if(key[ALLEGRO_KEY_RIGHT])
+                    x++;
 
-            if(key[ALLEGRO_KEY_ESCAPE])
+                if(key[ALLEGRO_KEY_ESCAPE])
+                    done = true;
+
+                for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
+                    key[i] &= KEY_SEEN;
+
+                redraw = true;
+                break;
+
+            case ALLEGRO_EVENT_KEY_DOWN:
+                key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+                break;
+            case ALLEGRO_EVENT_KEY_UP:
+                key[event.keyboard.keycode] &= KEY_RELEASED;
+                break;
+
+            case ALLEGRO_EVENT_DISPLAY_CLOSE:
                 done = true;
-
-            for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-                key[i] &= KEY_SEEN;
-
-            redraw = true;
-            break;
-
-        case ALLEGRO_EVENT_KEY_DOWN:
-            key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
-            break;
-        case ALLEGRO_EVENT_KEY_UP:
-            key[event.keyboard.keycode] &= KEY_RELEASED;
-            break;
-
-        case ALLEGRO_EVENT_DISPLAY_CLOSE:
-            done = true;
-            break;
-    }
+                break;
+        }
 
         if(done)
             break;
@@ -411,7 +411,6 @@ int main()
 }
 ```
 </details>
-<br>
 
 #### How it works
 
