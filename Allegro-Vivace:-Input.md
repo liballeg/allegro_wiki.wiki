@@ -514,6 +514,59 @@ al_install_mouse();
 must_init(al_install_mouse(), "mouse");
 ```
 
+Again - similarly to the keyboard - we'll need to subscribe to the mouse's events before the main loop starts:
+
+```c
+al_register_event_source(queue, al_get_keyboard_event_source());
+al_register_event_source(queue, al_get_mouse_event_source()); // add this line
+al_register_event_source(queue, al_get_timer_event_source(timer));
+```
+
+Finally, update your `switch` block to set the `x` and `y` variables when the mouse moves (rather than why the arrow keys are pressed):
+
+```c
+switch(event.type)
+{
+    case ALLEGRO_EVENT_TIMER:
+        if(key[ALLEGRO_KEY_ESCAPE])
+            done = true;
+
+        for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
+            key[i] &= KEY_SEEN;
+
+        redraw = true;
+        break;
+
+    case ALLEGRO_EVENT_MOUSE_AXES:
+        x = event.mouse.x;
+        y = event.mouse.y;
+        break;
+
+    case ALLEGRO_EVENT_KEY_DOWN:
+        key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+        break;
+    case ALLEGRO_EVENT_KEY_UP:
+        key[event.keyboard.keycode] &= KEY_RELEASED;
+        break;
+
+    case ALLEGRO_EVENT_DISPLAY_CLOSE:
+        done = true;
+        break;
+}
+```
+
+Compile it, run it, and you should see the box following your mouse cursor. Easy enough; only one thing to point out, though it's almost self-explanatory at this point:
+
+```c
+case ALLEGRO_EVENT_MOUSE_AXES:
+    x = event.mouse.x;
+    y = event.mouse.y;
+```
+
+The [`ALLEGRO_EVENT_MOUSE_AXES`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_mouse_axes) event fires whenever the mouse moves - either in the X, Y or Z axes. The `event` struct is updated with all of the data you'll need on what just happened (again, as with keyboard events).
+
+*Yes, most mice are three-dimensional these days - bonus points if you can figure out how...*
+
 > TODO
 
 ### Mouse speed
