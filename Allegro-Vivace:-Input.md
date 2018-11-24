@@ -497,7 +497,7 @@ It's worth saying that this will be significantly easier to understand for those
 
 Generally speaking, there are two ways you can choose to interpret mouse movement:
 
-1. Moving the mouse pointer and clicking around as you normally would. Useful for mouse-based GUIs.
+1. Moving the mouse pointer and clicking around as you normally would.
 2. Using the *speed* of the mouse to control something in the game. This allows you to use the mouse a bit like a joystick; most first-person shooters do this, because you'll generally aim with the mouse.
 
 ### Mouse position
