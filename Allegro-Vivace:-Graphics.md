@@ -745,6 +745,8 @@ However, you want to try changing it, don't you?
   al_set_blender(ALLEGRO_ADD, ALLEGRO_ONE, ALLEGRO_ONE);
   ```
 
+---
+
 That's graphics done for now. Well done for enduring this; we've covered a lot of stuff. Luckily for us all, the next section won't be nearly as long - but regardless, it's pretty damn important.
 
 [[Input ▶|Allegro Vivace: Input]]
