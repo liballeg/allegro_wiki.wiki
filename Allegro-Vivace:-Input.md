@@ -589,7 +589,7 @@ dy = 0;
 al_grab_mouse(disp);
 ```
 
-Then, update your `switch` block as follows:
+Then, update your `switch` block as follows. You may recognise some of the additions from the earlier things-flying-around-the-screen example in the graphics section:
 
 ```c
 switch(event.type)
@@ -601,6 +601,30 @@ switch(event.type)
         x += dx;
         y += dy;
 
+        if(x < 0)
+        {
+            x *= -1;
+            dx *= -1;
+        }
+        if(x > 640)
+        {
+            x -= (x - 640) * 2;
+            dx *= -1;
+        }
+        if(y < 0)
+        {
+            y *= -1;
+            dy *= -1;
+        }
+        if(y > 480)
+        {
+            y -= (y - 480) * 2;
+            dy *= -1;
+        }
+
+        dx *= 0.9;
+        dy *= 0.9;
+
         for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
             key[i] &= KEY_SEEN;
 
@@ -610,8 +634,6 @@ switch(event.type)
     case ALLEGRO_EVENT_MOUSE_AXES:
         dx += event.mouse.dx * 0.1;
         dy += event.mouse.dy * 0.1;
-        dx *= 0.9;
-        dy *= 0.9;
 
         al_set_mouse_xy(disp, 320, 200);
         break;
