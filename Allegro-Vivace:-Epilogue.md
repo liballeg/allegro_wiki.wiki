@@ -4,7 +4,7 @@ Well done for getting this far. But now, the bad news: reading only this tutoria
 
 ### Learning more
 
-Firstly, we'd recommend messing around with the code you assembled in this tutorial and try to make it your own. Things learnt by experience aren't easily forgotten! 
+Firstly, we'd recommend messing around with the code you assembled in this tutorial (far more than you've been urged to do already); try to make it your own. Things learnt by experience aren't easily forgotten! 
 
 This wiki also has several more in-depth [[tutorials & guides|Tutorials and guides]]. Give the ones that interest you a read.
 
@@ -12,7 +12,7 @@ Additionally, Allegro's [example programs](https://github.com/liballeg/allegro5/
 
 ### Don't overexert yourself
 
-A good piece of advice is to start small. Don't aim to create a complete game at first. Begin with the parts that make up a game, like making things move, responding to user input, etc. just like we've done in this tutorial.
+**Start small.** For goodness sake, start small! Don't aim to create a complete game at first; begin with the parts that make up a game, like making things move, responding to user input, etc. just like we've done in this tutorial.
 
 The first games you create should be simple, but they don't necessarily have to be clones of Pong or Tetris (though implementing either of those games is a fantastic exercise for beginners). Otherwise, try to think of a fun game mechanic and implement that - and when the core gameplay is done, only then should you focus your attention on the details and polishing.
 
