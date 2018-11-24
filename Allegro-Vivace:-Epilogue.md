@@ -26,7 +26,7 @@ If you can't think of anything - relax, drink some water, go for a walk (yes you
 
 Look at commercial games, too - while you play, consider how each mechanic might be implemented. Even better, think about how they could be improved! Don't assume it's completely out of reach; as you gain experience, you'll be able to see different ways of doing things. Remember, the authors wrote it somehow; it must be possible. [Even without a Nintendo-sized studio to hand.](https://all-things-andy-gavin.com/2011/02/02/making-crash-bandicoot-part-1/)
 
-If your ideas are too many and complex, the above point still stands: the more games you write, the better you'll become at writing them. Just start simple and get a working game early on, then build upon what you've got. Try implementing bits of the gameplay you've imagined, and see whether they're enjoyable; even better, refine them as you go. You don't have to treat your original ideas as sacred.
+If your ideas are too many and complex, the above point still stands: the more games you write, the better you'll become at writing them. Just start simple and get a working game early on, then build upon what you've got. Try implementing bits of the gameplay you've imagined, and see whether they're enjoyable; even better, refine them as you go, and get feedback from people you know. You don't have to treat your original ideas as sacred, and it'll normally become apparent pretty quickly when a mechanic is boring or confusing when you've got a second pair of eyes.
 
 ### Bon voyage
 
