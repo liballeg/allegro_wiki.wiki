@@ -579,7 +579,7 @@ Add the above line before your loop starts and it'll disappear. [`al_hide_mouse_
 
 ### Mouse speed
 
-If you had a peek at the [`ALLEGRO_EVENT_MOUSE_AXES`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_mouse_axes) documentation, you'll probably already know how to do this. Regardless, we're going to make it so the mouse applies *speed* to the box rather than controlling its position directly. For this, you'll want to add `dx` and `dy` variables before the loop starts, and then hide and [grab](https://liballeg.org/a5docs/trunk/mouse.html#al_grab_mouse) the mouse cursor:
+If you had a peek at the [`ALLEGRO_EVENT_MOUSE_AXES`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_mouse_axes) documentation, there's a chance that you'll already know what we're about to do. Regardless, we're going to make it so the mouse applies *speed* to the box rather than controlling its position directly. For this, you'll want to add `dx` and `dy` variables before the loop starts, and then hide and [grab](https://liballeg.org/a5docs/trunk/mouse.html#al_grab_mouse) the mouse cursor:
 
 ```c
 float dx, dy;
