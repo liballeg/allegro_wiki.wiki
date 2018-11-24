@@ -575,11 +575,61 @@ Sick of the your mouse cursor fudging up your red box's style? Easily sorted:
 al_hide_mouse_cursor(disp);
 ```
 
-Add the above line before your loop starts and it'll disappear. [`al_hide_mouse_cursor()`](https://liballeg.org/a5docs/trunk/mouse.html#al_hide_mouse_cursor) is one of [many functions](https://liballeg.org/a5docs/trunk/mouse.html#mouse-cursors) Allegro has for dealing with the cursor, including the ability to automatically draw a given bitmap at the position of the mouse - like we're doing manually with our box. Read up if you so desire.
-
-> TODO
+Add the above line before your loop starts and it'll disappear. [`al_hide_mouse_cursor()`](https://liballeg.org/a5docs/trunk/mouse.html#al_hide_mouse_cursor) is one of [many functions](https://liballeg.org/a5docs/trunk/mouse.html#mouse-cursors) Allegro has for dealing with the cursor, including the ability to automatically draw a given bitmap at the position of the mouse - like we're doing manually with our box. Read up if you so desire, but we're going to carry out without that.
 
 ### Mouse speed
+
+If you had a peek at the [`ALLEGRO_EVENT_MOUSE_AXES`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_mouse_axes) documentation, you'll probably already know how to do this. Regardless, we're going to make it so the mouse applies *speed* to the box rather than controlling its position directly. For this, you'll want to add `dx` and `dy` variables before the loop starts, and then hide and [grab](https://liballeg.org/a5docs/trunk/mouse.html#al_grab_mouse) the mouse cursor:
+
+```c
+float dx, dy;
+dx = 0;
+dy = 0;
+
+al_grab_mouse(disp);
+```
+
+Then, update your `switch` block as follows:
+
+```c
+switch(event.type)
+{
+    case ALLEGRO_EVENT_TIMER:
+        if(key[ALLEGRO_KEY_ESCAPE])
+            done = true;
+
+        x += dx;
+        y += dy;
+
+        for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
+            key[i] &= KEY_SEEN;
+
+        redraw = true;
+        break;
+
+    case ALLEGRO_EVENT_MOUSE_AXES:
+        dx += event.mouse.dx * 0.1;
+        dy += event.mouse.dy * 0.1;
+        dx *= 0.9;
+        dy *= 0.9;
+
+        al_set_mouse_xy(disp, 320, 200);
+        break;
+
+    case ALLEGRO_EVENT_KEY_DOWN:
+        key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+        break;
+    case ALLEGRO_EVENT_KEY_UP:
+        key[event.keyboard.keycode] &= KEY_RELEASED;
+        break;
+
+    case ALLEGRO_EVENT_DISPLAY_CLOSE:
+        done = true;
+        break;
+}
+```
+
+> TODO
 
 > TODO:
 > * Mouse
