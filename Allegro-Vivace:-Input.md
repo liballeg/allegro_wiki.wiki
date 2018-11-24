@@ -634,7 +634,6 @@ switch(event.type)
     case ALLEGRO_EVENT_MOUSE_AXES:
         dx += event.mouse.dx * 0.1;
         dy += event.mouse.dy * 0.1;
-
         al_set_mouse_xy(disp, 320, 200);
         break;
 
@@ -651,8 +650,52 @@ switch(event.type)
 }
 ```
 
-> TODO
+Compile and run. You should see one smooth mover of a box - but also that your cursor vanishes immediately upon running it (regardless of whether it's within your program's window), and that the only way of getting it back is to quit it.
 
-> TODO:
-> * Mouse
-> * Joystick (maybe?)
+#### How does it work, Jim?
+
+We'll quickly go over what's happening here (acknowledging that at this point, there's a good chance you already know):
+
+```c
+al_grab_mouse(disp);
+```
+
+Earlier, we mentioned 'grabbing' the mouse. This confines it to the window; if we hadn't done this, the mouse would be able to escape if we moved it too far in one direction.
+
+```c
+x += dx;
+y += dy;
+
+if(x < 0)
+{
+    x *= -1;
+    dx *= -1;
+}
+
+// ...
+
+dx *= 0.9;
+dy *= 0.9;
+```
+
+Our game logic now moves the box around according to the `dx` and `dy` values. The various `if` statements bounce the box off the sides - same as we had by the end of the graphics section. Lastly, `dx` and `dy` slowly decrease over time; this makes the box feel 'floaty'. *(try lowering the multiplier from 0.9 and observe the box stopping more abruptly.)*
+
+And, to finish:
+
+```c
+case ALLEGRO_EVENT_MOUSE_AXES:
+    dx += event.mouse.dx * 0.1;
+    dy += event.mouse.dy * 0.1;
+    al_set_mouse_xy(disp, 320, 200);
+    break;
+```
+
+Here's where the box obtains its velocity. We have to continually call [`al_set_mouse_xy()`](https://liballeg.org/a5docs/trunk/mouse.html#al_set_mouse_xy) to re-center the position of the mouse in the window, or the mouse will eventually hit the edge of the window, meaning we'll see no difference in movement. *(try changing the `event.mouse.dx` and `.dy` multipliers and observe the box accelerating more quickly.)*
+
+---
+
+That's all for input, though we haven't covered [joysticks](https://liballeg.org/a5docs/trunk/joystick.html) as not everybody has one on hand (and definitely not because the wiki authors can't be arsed) - however, if you've worked with the mouse axes as we've done above, there isn't [much more](https://liballeg.org/a5docs/trunk/events.html#allegro_event_joystick_axis) you'll need to learn.
+
+Next up, we'll be giving your game some *a m b i e n c e*.
+
+> TODO link
