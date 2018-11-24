@@ -698,4 +698,4 @@ That's all for input, though we haven't covered [joysticks](https://liballeg.org
 
 Next up, we'll be giving your game some *a m b i e n c e*.
 
-> TODO link
+[[Sound ▶|Allegro Vivace: Sound]]
