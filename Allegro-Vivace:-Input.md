@@ -375,9 +375,21 @@ It's worth saying that this will be significantly easier to understand for those
 Generally speaking, there are two ways you can choose to interpret mouse movement:
 
 1. Moving the mouse pointer and clicking around as you normally would. Useful for mouse-based GUIs.
-2. Using the *speed* of the mouse to manipulate in-game objects. Useful for eg. aiming in an FPS.
+2. Using the *speed* of the mouse to control something in the game. This allows you to use the mouse a bit like a joystick; most first-person shooters do this, because you'll generally aim with the mouse.
 
 ### Mouse position
+
+We can easily make our red box just track the position of the mouse. Firstly, you'll need to [install the mouse](https://liballeg.org/a5docs/trunk/mouse.html#al_install_mouse) as part of your initialization (like you already do with the keyboard):
+
+```c
+al_install_mouse();
+```
+
+...though we'll use our `must_init()` function with this to ensure the mouse was installed successfully, so instead, do this:
+
+```c
+must_init(al_install_mouse(), "mouse");
+```
 
 > TODO
 
