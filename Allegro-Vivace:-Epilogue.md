@@ -4,7 +4,7 @@ Well done for getting this far. But now, the bad news: reading only this tutoria
 
 ### Learning more
 
-Allegro's included [example programs](https://github.com/liballeg/allegro5/tree/master/examples) are also a good resource for learning how to use the library, as they tend to each focus on one detail and give you a working example in a straight-forward way.
+Allegro's included [example programs](https://github.com/liballeg/allegro5/tree/master/examples) are also a good resource for learning how to use the library, as they tend to each focus on one detail and give you a working example in a straightforward way.
 
 Try out everything yourself. Play around with the code you compiled in this tutorial and try to make it your own; things learnt by experience aren't easily forgotten.
 
