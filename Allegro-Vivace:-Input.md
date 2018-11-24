@@ -690,7 +690,7 @@ case ALLEGRO_EVENT_MOUSE_AXES:
     break;
 ```
 
-Here's where the box obtains its velocity. We have to continually call [`al_set_mouse_xy()`](https://liballeg.org/a5docs/trunk/mouse.html#al_set_mouse_xy) to re-center the position of the mouse in the window, or the mouse will eventually hit the edge of the window, meaning we'll see no difference in movement. *(try changing the `event.mouse.dx` and `.dy` multipliers and observe the box accelerating more quickly.)*
+Here's where the box obtains its velocity. We have to continuously call [`al_set_mouse_xy()`](https://liballeg.org/a5docs/trunk/mouse.html#al_set_mouse_xy) to re-center the position of the mouse in the window, or the mouse will eventually hit the edge of the window, meaning we'll see no difference in movement. *(try changing the `event.mouse.dx` and `.dy` multipliers and observe the box accelerating more quickly.)*
 
 ---
 
