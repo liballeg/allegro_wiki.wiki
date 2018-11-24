@@ -660,7 +660,7 @@ We'll quickly go over what's happening here (acknowledging that at this point, t
 al_grab_mouse(disp);
 ```
 
-Earlier, we mentioned 'grabbing' the mouse. This confines it to the window; if we hadn't done this, the mouse would be able to escape if we moved it too far in one direction.
+Earlier, we mentioned 'grabbing' the mouse. This confines it to the window; if we hadn't done this, the mouse would be able to escape if we moved it too far in one direction. Note that in a production game, you may want to provide an obvious way for the user to [ungrab](https://liballeg.org/a5docs/trunk/mouse.html#al_ungrab_mouse) the mouse, as this can be perceived as annoying.
 
 ```c
 x += dx;
