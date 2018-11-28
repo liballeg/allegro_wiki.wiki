@@ -22,6 +22,7 @@ int main()
     ALLEGRO_FONT* font = al_create_builtin_font();
 
     al_register_event_source(queue, al_get_keyboard_event_source());
+    al_register_event_source(queue, al_get_display_event_source(disp));
     al_register_event_source(queue, al_get_timer_event_source(timer));
 
     bool redraw = true;
@@ -112,10 +113,11 @@ Allegro can read in various font formats [(including TTF)](https://liballeg.org/
 
 ```c
 al_register_event_source(queue, al_get_keyboard_event_source());
+al_register_event_source(queue, al_get_display_event_source(disp));
 al_register_event_source(queue, al_get_timer_event_source(timer));
 ```
 
-We'll get on to Allegro's events system shortly. Our calls to [`al_register_event_source()`](https://liballeg.org/a5docs/trunk/events.html#al_register_event_source) effectively say that we're interested in reacting to keyboard events in addition to the timer we set up earlier.
+We'll get on to Allegro's events system shortly. Our calls to [`al_register_event_source()`](https://liballeg.org/a5docs/trunk/events.html#al_register_event_source) effectively say that we're interested in reacting to keyboard and display events in addition to the timer we set up earlier.
 
 ### The main loop
 
@@ -265,6 +267,7 @@ int main()
     }
 
     al_register_event_source(queue, al_get_keyboard_event_source());
+    al_register_event_source(queue, al_get_display_event_source(disp));
     al_register_event_source(queue, al_get_timer_event_source(timer));
 
     bool done = false;
