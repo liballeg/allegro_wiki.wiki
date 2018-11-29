@@ -4,6 +4,7 @@ You can use Allegro in higher-level languages with the [bindings](https://liball
 
 Teaching C/C++ is beyond the scope of this wiki; most of the concepts we discuss here will assume you understand at least one of them. However, there are various tutorials elsewhere to help you get started quickly.
 
+* [Giraffe Academy's C tutorial on YouTube](https://www.youtube.com/watch?v=KJgsSFOSQv0)
 * [Derek Banes's C tutorial on YouTube](https://www.youtube.com/watch?v=nXvy5900m3M)
 * [Try C in your browser](https://repl.it/languages/C)
 * [C on TutorialsPoint](https://www.tutorialspoint.com/cprogramming/)
