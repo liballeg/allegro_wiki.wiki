@@ -568,7 +568,7 @@ case ALLEGRO_EVENT_MOUSE_AXES:
 
 The [`ALLEGRO_EVENT_MOUSE_AXES`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_mouse_axes) event fires whenever the mouse moves - either in the X, Y or Z axes. The `event` struct is updated with all of the data you'll need on what just happened (again, as with keyboard events).
 
-*Yes, most mice are three-dimensional these days - bonus points if you can figure out how...*
+*(Yes, most mice are three-dimensional these days - bonus points if you can figure out how...)*
 
 #### Getting rid of the cursor
 
@@ -578,7 +578,7 @@ Sick of the your mouse cursor fudging up your red box's style? Easily sorted:
 al_hide_mouse_cursor(disp);
 ```
 
-Add the above line before your loop starts and it'll disappear. [`al_hide_mouse_cursor()`](https://liballeg.org/a5docs/trunk/mouse.html#al_hide_mouse_cursor) is one of [many functions](https://liballeg.org/a5docs/trunk/mouse.html#mouse-cursors) Allegro has for dealing with the cursor, including the ability to automatically draw a given bitmap at the position of the mouse - like we're doing manually with our box. Read up if you so desire, but we're going to carry out without that.
+Add the above line before your loop starts and it'll disappear. [`al_hide_mouse_cursor()`](https://liballeg.org/a5docs/trunk/mouse.html#al_hide_mouse_cursor) is one of [many functions](https://liballeg.org/a5docs/trunk/mouse.html#mouse-cursors) Allegro has for dealing with the cursor, including the ability to automatically draw a given bitmap at the position of the mouse - like we're doing manually with our box. Read up if you so desire, but we're going to carry on without that.
 
 ### Mouse speed
 
