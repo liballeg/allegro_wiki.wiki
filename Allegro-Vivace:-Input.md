@@ -637,7 +637,7 @@ switch(event.type)
     case ALLEGRO_EVENT_MOUSE_AXES:
         dx += event.mouse.dx * 0.1;
         dy += event.mouse.dy * 0.1;
-        al_set_mouse_xy(disp, 320, 200);
+        al_set_mouse_xy(disp, 320, 240);
         break;
 
     case ALLEGRO_EVENT_KEY_DOWN:
@@ -689,7 +689,7 @@ And, to finish:
 case ALLEGRO_EVENT_MOUSE_AXES:
     dx += event.mouse.dx * 0.1;
     dy += event.mouse.dy * 0.1;
-    al_set_mouse_xy(disp, 320, 200);
+    al_set_mouse_xy(disp, 320, 240);
     break;
 ```
 
