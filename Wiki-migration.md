@@ -24,6 +24,16 @@ This wiki is being migrated from [the old MediaWiki one](https://wiki.allegro.cc
 * Particles (needs A5 update)
 * Allegro game from zero (great idea for an article... but needs A5 update)
 * Bitwise operator
+* Bounding box
+* Build (probably scrap the current content and just write up a building-from-source page)
+* Codeblocks (needs A5 update)
+* Cellular automata (maybe - is this in scope?)
+* [CodingMadeEasy YouTube series](https://www.youtube.com/playlist?list=PL6B459AAE1642C8B4)
+* Create (very comprehensive series... but would need a huge A5 overhaul, is it worth it?)
+* D / DAllegro
+* Eclipse (I have a feeling people still use this for C development?)
+
+> TODO: the other 50% of the list.
 
 ## Contributing
 
