@@ -2,7 +2,7 @@ If you're going to use Allegro, you'll need a grasp of the [C](https://en.wikipe
 
 You can use Allegro in higher-level languages with the [bindings](https://liballeg.org/bindings.html), but knowledge of Allegro as a C library is often necessary to use them well.
 
-Teaching C/C++ is beyond the scope of this wiki; most of the concepts we discuss here will assume you understand at least one of them. However, there are various tutorials elsewhere to help you get started quickly.
+Teaching C/C++ is beyond the scope of this wiki; most of the concepts we discuss here will assume you understand at least one of them. However, there are various tutorials elsewhere to help you get started <abbr title="Sort of">quickly</abbr>.
 
 * [Giraffe Academy's C tutorial on YouTube](https://www.youtube.com/watch?v=KJgsSFOSQv0)
 * [Derek Banes's C tutorial on YouTube](https://www.youtube.com/watch?v=nXvy5900m3M)
