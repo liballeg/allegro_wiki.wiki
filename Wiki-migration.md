@@ -9,11 +9,21 @@ This wiki is being migrated from [the old MediaWiki one](https://wiki.allegro.cc
 * Anything specifically referring to Allegro 4 (we should be discouraging its usage now)
 * Spam (one of the reasons we decided to move to GitHub)
 
-## Thus: stuff it'd be worth porting
+## Articles we should therefore port
 
 > Veterans: please add to this list if you see anything I've missed. -dthompson
 
-* TODO
+* [2D/3D] physics resources
+* [2D/3D] using OpenGL
+* Addon writer's guide
+* Allegro.cc [CSS/JS/themes]
+* Allegro.py
+* April Fool's thread (we can't not port this)
+* Taking screenshots ("Allegro 5 Screenshot")
+* Tilemaps (needs A5 update)
+* Particles (needs A5 update)
+* Allegro game from zero (great idea for an article... but needs A5 update)
+* Bitwise operator
 
 ## Contributing
 
@@ -21,5 +31,7 @@ If you want to be recognised as a [good boy](https://media3.giphy.com/media/26Fm
 
 * Create a similarly named article on here
 * Select the MediaWiki edit mode
-* Copy and paste its MediaWiki source and update the names of any links
+* Copy and paste its MediaWiki source
+* Update the names of any links
+* Fix code highlighting where needed
 * If the article has images that need to be uploaded - and you're not in the 'Friends of the Wiki' group yet - create an issue and attach the images so that someone in the group can upload them.
