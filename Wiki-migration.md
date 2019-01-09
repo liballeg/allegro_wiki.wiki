@@ -1,6 +1,13 @@
 This wiki is being migrated from [the old MediaWiki one](https://wiki.allegro.cc).
 
-[Here's a list of *all* of the articles.](https://wiki.allegro.cc/index.php?from=&to=&namespace=0&hideredirects=1&title=Special%3AAllPages)
+[Here's a list of *all* of the articles.](https://wiki.allegro.cc/index.php?from=&to=&namespace=0&hideredirects=1&title=Special%3AAllPages) We won't want to port all of them; there are plenty of things to be left out:
+
+* Documentation of the library that's been superseded by the official docs
+* Dead projects
+* Old Hack Day writeups
+* Release notes [(these should be here instead)](https://github.com/liballeg/allegro5/releases)
+* Anything specifically referring to Allegro 4 (we should be discouraging its usage now)
+* Spam (one of the reasons we decided to move to GitHub)
 
 If you want to be recognised as a [good boy](https://media3.giphy.com/media/26FmRLBRZfpMNwWdy/giphy.gif) for a time by your friends on Allegro.cc, please help us by porting the articles; the quickest way of doing this for a given article is to:
 
