@@ -9,6 +9,14 @@ This wiki is being migrated from [the old MediaWiki one](https://wiki.allegro.cc
 * Anything specifically referring to Allegro 4 (we should be discouraging its usage now)
 * Spam (one of the reasons we decided to move to GitHub)
 
+## Thus: stuff it'd be worth porting
+
+> Veterans: please add to this list if you see anything I've missed. -dthompson
+
+* TODO
+
+## Contributing
+
 If you want to be recognised as a [good boy](https://media3.giphy.com/media/26FmRLBRZfpMNwWdy/giphy.gif) for a time by your friends on Allegro.cc, please help us by porting the articles; the quickest way of doing this for a given article is to:
 
 * Create a similarly named article on here
