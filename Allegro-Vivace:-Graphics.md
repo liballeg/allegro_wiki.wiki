@@ -505,12 +505,12 @@ int main()
     BOUNCER obj[BT_N];
     for(int i = 0; i < BT_N; i++)
     {
-        BOUNCER* this = &(obj[i]);
-        this->x = rand() % 640;
-        this->y = rand() % 480;
-        this->dx = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
-        this->dy = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
-        this->type = i;
+        BOUNCER* b = &obj[i];
+        b->x = rand() % 640;
+        b->y = rand() % 480;
+        b->dx = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
+        b->dy = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
+        b->type = i;
     }
 
     al_start_timer(timer);
@@ -523,29 +523,29 @@ int main()
             case ALLEGRO_EVENT_TIMER:
                 for(int i = 0; i < BT_N; i++)
                 {
-                    BOUNCER* this = &(obj[i]);
-                    this->x += this->dx;
-                    this->y += this->dy;
+                    BOUNCER* b = &obj[i];
+                    b->x += b->dx;
+                    b->y += b->dy;
 
-                    if(this->x < 0)
+                    if(b->x < 0)
                     {
-                        this->x  *= -1;
-                        this->dx *= -1;
+                        b->x  *= -1;
+                        b->dx *= -1;
                     }
-                    if(this->x > 640)
+                    if(b->x > 640)
                     {
-                        this->x -= (this->x - 640);
-                        this->dx *= -1;
+                        b->x -= (b->x - 640);
+                        b->dx *= -1;
                     }
-                    if(this->y < 0)
+                    if(b->y < 0)
                     {
-                        this->y  *= -1;
-                        this->dy *= -1;
+                        b->y  *= -1;
+                        b->dy *= -1;
                     }
-                    if(this->y > 480)
+                    if(b->y > 480)
                     {
-                        this->x -= (this->y - 480);
-                        this->dy *= -1;
+                        b->x -= (b->y - 480);
+                        b->dy *= -1;
                     }
                 }
 
@@ -568,44 +568,44 @@ int main()
 
             for(int i = 0; i < BT_N; i++)
             {
-                BOUNCER* this = &(obj[i]);
-                switch(this->type)
+                BOUNCER* b = &obj[i];
+                switch(b->type)
                 {
                     case BT_HELLO:
-                        al_draw_text(font, al_map_rgb(255, 255, 255), this->x, this->y, 0, "Hello world!");
+                        al_draw_text(font, al_map_rgb(255, 255, 255), b->x, b->y, 0, "Hello world!");
                         break;
 
                     case BT_MYSHA:
-                        al_draw_bitmap(mysha, this->x, this->y, 0);
+                        al_draw_bitmap(mysha, b->x, b->y, 0);
                         break;
 
                     case BT_TRIANGLE:
-                        al_draw_filled_triangle(this->x, this->y, this->x + 50, this->y + 25, this->x, this->y + 50, al_map_rgb_f(0, 1, 0));
+                        al_draw_filled_triangle(b->x, b->y, b->x + 50, b->y + 25, b->x, b->y + 50, al_map_rgb_f(0, 1, 0));
                         break;
 
                     case BT_RECTANGLE_1:
-                        al_draw_filled_rectangle(this->x, this->y, this->x + 100, this->y + 80, al_map_rgba_f(0, 0, 0.5, 0.5));
+                        al_draw_filled_rectangle(b->x, b->y, b->x + 100, b->y + 80, al_map_rgba_f(0, 0, 0.5, 0.5));
                         break;
 
                     case BT_RECTANGLE_2:
-                        v[0].x = this->x;       v[0].y = this->y;       v[0].z = 0; v[0].color = al_map_rgb_f(1, 0, 0);
-                        v[1].x = this->x + 120; v[1].y = this->y;       v[1].z = 0; v[1].color = al_map_rgb_f(0, 1, 0);
-                        v[2].x = this->x;       v[2].y = this->y + 100; v[2].z = 0; v[2].color = al_map_rgb_f(0, 0, 1);
-                        v[3].x = this->x + 120; v[3].y = this->y + 100; v[3].z = 0; v[3].color = al_map_rgb_f(1, 1, 0);
+                        v[0].x = b->x;       v[0].y = b->y;       v[0].z = 0; v[0].color = al_map_rgb_f(1, 0, 0);
+                        v[1].x = b->x + 120; v[1].y = b->y;       v[1].z = 0; v[1].color = al_map_rgb_f(0, 1, 0);
+                        v[2].x = b->x;       v[2].y = b->y + 100; v[2].z = 0; v[2].color = al_map_rgb_f(0, 0, 1);
+                        v[3].x = b->x + 120; v[3].y = b->y + 100; v[3].z = 0; v[3].color = al_map_rgb_f(1, 1, 0);
 
                         al_draw_prim(v, NULL, NULL, 0, 4, ALLEGRO_PRIM_TRIANGLE_STRIP);
                         break;
 
                     case BT_CIRCLE:
-                        al_draw_circle(this->x, this->y, 30, al_map_rgb_f(1, 0, 1), 2);
+                        al_draw_circle(b->x, b->y, 30, al_map_rgb_f(1, 0, 1), 2);
                         break;
 
                     case BT_LINE1:
-                        al_draw_line(this->x, this->y, this->x + 20, this->y + 100, al_map_rgb_f(1, 0, 0), 1);
+                        al_draw_line(b->x, b->y, b->x + 20, b->y + 100, al_map_rgb_f(1, 0, 0), 1);
                         break;
 
                     case BT_LINE2:
-                        al_draw_line(this->x, this->y, this->x + 70, this->y - 20, al_map_rgb_f(1, 1, 0), 1);
+                        al_draw_line(b->x, b->y, b->x + 70, b->y - 20, al_map_rgb_f(1, 1, 0), 1);
                         break;
                 }
             }
@@ -656,12 +656,12 @@ First order of the day is to define all of the things we're animating; we do thi
 BOUNCER obj[BT_N];
 for(int i = 0; i < BT_N; i++)
 {
-    BOUNCER* this = &(obj[i]);
-    this->x = rand() % 640;
-    this->y = rand() % 480;
-    this->dx = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
-    this->dy = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
-    this->type = i;
+    BOUNCER* b = &obj[i];
+    b->x = rand() % 640;
+    b->y = rand() % 480;
+    b->dx = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
+    b->dy = ((((float)rand()) / RAND_MAX) - 0.5) * 2 * 4;
+    b->type = i;
 }
 ```
 
@@ -682,29 +682,29 @@ Up until now, we haven't had to make anything change between frames. You'll noti
 ```c
 for(int i = 0; i < BT_N; i++)
 {
-    BOUNCER* this = &(obj[i]);
-    this->x += this->dx;
-    this->y += this->dy;
+    BOUNCER* b = &obj[i];
+    b->x += b->dx;
+    b->y += b->dy;
 
-    if(this->x < 0)
+    if(b->x < 0)
     {
-        this->x  *= -1;
-        this->dx *= -1;
+        b->x  *= -1;
+        b->dx *= -1;
     }
-    if(this->x > 640)
+    if(b->x > 640)
     {
-        this->x -= (this->x - 640);
-        this->dx *= -1;
+        b->x -= (b->x - 640);
+        b->dx *= -1;
     }
-    if(this->y < 0)
+    if(b->y < 0)
     {
-        this->y  *= -1;
-        this->dy *= -1;
+        b->y  *= -1;
+        b->dy *= -1;
     }
-    if(this->y > 480)
+    if(b->y > 480)
     {
-        this->x -= (this->y - 480);
-        this->dy *= -1;
+        b->x -= (b->y - 480);
+        b->dy *= -1;
     }
 }
 ```
@@ -722,11 +722,11 @@ The render code has gotten considerably bigger, so we won't put the whole thing 
 ```c
 for(int i = 0; i < BT_N; i++)
 {
-    BOUNCER* this = &(obj[i]);
-    switch(this->type)
+    BOUNCER* b = &obj[i];
+    switch(b->type)
     {
         case BT_HELLO:
-            al_draw_text(font, al_map_rgb(255, 255, 255), this->x, this->y, 0, "Hello world!");
+            al_draw_text(font, al_map_rgb(255, 255, 255), b->x, b->y, 0, "Hello world!");
             break;
 
 ...
@@ -734,7 +734,7 @@ for(int i = 0; i < BT_N; i++)
 
 We've had to take into account that everything we render is now a moving object. So, once again, we're looping through all of the `BOUNCER`s and deciding how to draw each as it comes up - depending on its `type`.
 
-The call to [`al_draw_text()`](https://liballeg.org/a5docs/trunk/font.html#al_draw_text) itself is pretty similar to what it was before - but you'll notice the inclusion of `this->x` and `this->y`. As these values get updated on every frame (as we saw earlier), the text appears to move. Exactly the same thing applies to all the other objects on the screen. Animation: sorted.
+The call to [`al_draw_text()`](https://liballeg.org/a5docs/trunk/font.html#al_draw_text) itself is pretty similar to what it was before - but you'll notice the inclusion of `b->x` and `b->y`. As these values get updated on every frame (as we saw earlier), the text appears to move. Exactly the same thing applies to all the other objects on the screen. Animation: sorted.
 
 However, you want to try changing it, don't you?
 
