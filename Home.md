@@ -3,7 +3,7 @@
 **Welcome to the Allegro 5 Wiki!**
 
 > [[This wiki is being migrated from Allegro.cc.|Wiki migration]]
-> <br>Remove this block once this wiki is substantial.
+> <br>Remove this block once the wiki is substantial.
 
 Allegro is a cross-platform game programming library written in C.
 
