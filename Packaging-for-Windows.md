@@ -1,4 +1,4 @@
-There are quite a variety of options to consider when packaging your game for Windows users.
+There are quite a few options here:
 
 ## Zipping it
 
