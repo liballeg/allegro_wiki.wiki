@@ -26,8 +26,8 @@
 ## Deployment
 
 * [[Creating macOS bundles]]
+* [[Packaging for Windows]]
 * [[Packaging for Linux]]
-* [[Creating Windows installers]]
 
 ## Porting
 
