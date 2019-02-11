@@ -17,7 +17,7 @@ We might add our own tutorial for these in time, but for the moment, [read their
 
 ## Alternatives
 
-Package managers for this kind of format are slowly appearing. Here, we'll argue against using them for now.
+Proper package managers for self-contained bundle formats are also appearing. Here, we'll argue against using them (at least in their current state).
 
 No cross-distribution standard has yet emerged, with Fedora and Ubuntu warring with their [FlatPaks](https://flatpak.org/) and [Snaps](https://snapcraft.io/) respectively. Both of these formats allow for relatively easy bundling of specific libraries with their dependent binaries, and include some other pretty cool features such as sandboxing.
 
