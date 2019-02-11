@@ -7,7 +7,7 @@ This is because for *every version of every Linux distribution* on which you wan
 
 In Windows, you'd generally distribute the ([slightly less](https://en.wikipedia.org/wiki/DLL_Hell) coupled) DLLs with your game. On Mac, `.app` bundles - which are mostly opaque, and include every `.dylib` a binary requires - are commonplace.
 
-## The Linux equivalent of `.app`s
+## Linux-compatible bundles
 
 The latter approach can be taken on Linux with [AppImages](https://appimage.org/). These are entirely self-contained executables which can easily be packaged to include every dependency your game requires.
 
