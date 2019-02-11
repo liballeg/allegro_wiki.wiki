@@ -1,4 +1,4 @@
-Linux is open source, and its package managers are generally brilliant. However, this tends to make the distribution of opaque, all-inclusive packages for your games a bit of a hassle.
+Linux's open source package managers are generally brilliant. However, the distribution of opaque, all-inclusive packages for your games can be a bit of a hassle.
 
 This is because for *every version of every Linux distribution* on which you want your game to run, you either need to:
 
