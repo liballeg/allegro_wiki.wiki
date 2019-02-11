@@ -10,7 +10,7 @@ The following options pertain to creating Windows installers.
 
 NSIS is the [Nullsoft Scriptable Install System](https://nsis.sourceforge.io/Main_Page). It's free, very customisable, and (predictably) scriptable. Its compiler is even [usable from Linux](https://packages.ubuntu.com/bionic/devel/nsis), though it always generates Windows executables - that is, you'll need to test them on Windows itself, or with [WINE](https://www.winehq.org/), which seems to happily run the installers without issue.
 
-Scripting is relatively trivial. You can easily get a very basic installer:
+Scripting is relatively trivial. You can easily get a very basic installer that just bungs your game into `C:\Program Files`:
 
 ```nsis
 Name "Hello World III: The Shreckoning"
@@ -27,10 +27,13 @@ Section
 SectionEnd
 ```
 
-It also includes a modern UI:
+However, this leaves a lot to be desired:
+
+* We could do with a modern wizard-style installer
+* We want to put an uninstallation program in place which will then be run if the user chooses to uninstall your game from the 'installed apps' list
+* We want Start Menu shortcuts
 
 > TODO
-
 
 ## Other options
 
