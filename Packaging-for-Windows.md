@@ -18,7 +18,7 @@ Scripting is relatively trivial. You can easily get a very basic installer:
 Name "Hello World III: The Shreckoning"
 OutFile "hello-install.exe"
 
-InstallDir "$PROGRAMFILES64\Example1"
+InstallDir "$PROGRAMFILES64\Hello World III"
 
 Page Directory
 Page InstFiles
