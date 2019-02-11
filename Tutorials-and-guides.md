@@ -27,7 +27,7 @@
 
 * [[Creating macOS bundles]]
 * [[Packaging for Windows]]
-* [[Packaging for Linux]]
+* [[Packaging Linux AppImages]]
 
 ## Porting
 
