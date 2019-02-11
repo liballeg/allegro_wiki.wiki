@@ -17,6 +17,6 @@ We might add our own tutorial for these in time, but for the moment, [read their
 
 ## Are there alternatives?
 
-The short answer is yes, but: no cross-distribution standard has yet emerged, with Fedora and Ubuntu warring with their [FlatPaks](https://flatpak.org/) and [Snaps](https://snapcraft.io/) respectively. Both of these formats allow for relatively easy bundling of specific libraries with their dependent binaries, and include some other pretty cool features such as sandboxing.
+The short answer is yes. Package managers for this kind of format are slowly appearing; however, no cross-distribution standard has yet emerged, with Fedora and Ubuntu warring with their [FlatPaks](https://flatpak.org/) and [Snaps](https://snapcraft.io/) respectively. Both of these formats allow for relatively easy bundling of specific libraries with their dependent binaries, and include some other pretty cool features such as sandboxing.
 
 Both have their own package managers, which are predictably only installed as standard on the distribution that favours it. This means that unfortunately, half the time, you'll be asking your users to install another package manager to access your game anyway - and thus we've immediately introduced preconditions for installation, so we're almost back to square one.
