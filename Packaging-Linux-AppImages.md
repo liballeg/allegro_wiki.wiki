@@ -11,7 +11,7 @@ In Windows, you'd generally distribute the ([slightly less](https://en.wikipedia
 
 The latter approach can be taken on Linux with [AppImages](https://appimage.org/). These are entirely self-contained executables which can easily be packaged to include every dependency your game requires.
 
-Dynamic linking is fine when used with AppImages. In fact, in the case of shared object libraries, the AppImage packaging tools are able to discern precisely which `.so`s your game pulls in when it runs on *your machine*, and bundles those with it.
+Dynamic linking is fine when used with AppImages. In fact, the AppImage packaging tools are able to discern precisely which `.so`s your game pulls in when it runs on *your machine*, and bundles those with it.
 
 We might add our own tutorial for these in time, but for the moment, [read theirs](https://docs.appimage.org/packaging-guide/introduction.html).
 
