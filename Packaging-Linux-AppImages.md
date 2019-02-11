@@ -15,8 +15,10 @@ Dynamic linking is fine when used with AppImages. In fact, in the case of shared
 
 We might add our own tutorial for these in time, but for the moment, [read theirs](https://docs.appimage.org/packaging-guide/introduction.html).
 
-## Are there alternatives?
+## Alternatives
 
-The short answer is yes. Package managers for this kind of format are slowly appearing; however, no cross-distribution standard has yet emerged, with Fedora and Ubuntu warring with their [FlatPaks](https://flatpak.org/) and [Snaps](https://snapcraft.io/) respectively. Both of these formats allow for relatively easy bundling of specific libraries with their dependent binaries, and include some other pretty cool features such as sandboxing.
+Package managers for this kind of format are slowly appearing. Here, we'll argue against them.
 
-Both have their own package managers, which are predictably only installed as standard on the distribution that favours it. This means that unfortunately, half the time, you'll be asking your users to install another package manager to access your game anyway - and thus we've immediately introduced preconditions for installation, so we're almost back to square one.
+No cross-distribution standard has yet emerged, with Fedora and Ubuntu warring with their [FlatPaks](https://flatpak.org/) and [Snaps](https://snapcraft.io/) respectively. Both of these formats allow for relatively easy bundling of specific libraries with their dependent binaries, and include some other pretty cool features such as sandboxing.
+
+Each format has its own package manager, which is, predictably, only installed as standard on the distribution that favours it. This means that unfortunately - half the time - you'll be asking your users to install another package manager to access your game anyway. Thus we've introduced preconditions for installation, and so are almost back to square one.
