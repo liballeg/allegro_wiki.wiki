@@ -1,12 +1,10 @@
-There are quite a few options here:
+There are quite a few options here. Windows users are generally happy to just an extract a .zip, but there are a variety of reasons for wanting to make the jump to a **Windows installer**:
 
-## Zipping it
+* Having your game appear in users' 'installed programs' list.
+* Creating any registry keys your game might want.
+* Automatic creation of Start Menu shortcuts.
 
-Put your binaries, DLLs, assets etc. into one big .zip archive.
-
-This has done the trick for a couple of decades now; most Windows users are more than happy to work with zips. It's also as transparent as it gets, and is *probably* the easiest way of packaging for the developer.
-
-However, it's not uncommon to want to make your game look a bit more *Windowsy* by providing an executable installer which adds your game to the user's 'installed apps' list. The following options pertain to this.
+The following options pertain to creating Windows installers.
 
 ## NSIS
 
