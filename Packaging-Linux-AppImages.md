@@ -1,6 +1,8 @@
-TLDR: AppImages let you easily package your game and its dependencies (including dynamically-linked libraries) into an Linux executable. [Read the tutorial.](https://docs.appimage.org/packaging-guide/introduction.html)
+## TLDR
 
----
+AppImages let you easily package your game and its dependencies (including dynamically-linked libraries) into an Linux executable. [Read the tutorial.](https://docs.appimage.org/packaging-guide/introduction.html)
+
+## Why?
 
 Linux's open source package managers are generally brilliant. However, the distribution of opaque, all-inclusive packages for your games can be a bit of a hassle.
 
