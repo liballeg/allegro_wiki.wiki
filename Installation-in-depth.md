@@ -6,12 +6,6 @@ If you want to use Allegro, you should be able to work comfortably with a comput
 
 ## Installing Allegro
 
-Allegro can be installed either from pre-built binaries or from sources. If you are on Windows, the recommended way to install Allegro is to install from pre-built binaries. On Windows, it is time-consuming and error prone to compile and install the required supporting libraries of Allegro. On Linux it's recommended to install Allegro from sources. It's much easier on Linux to compile and install the supporting libraries than it is on Windows. On OSX it's recommended that you install homebrew and then use this environment to build Allegro from sources.
-
-With the release of Allegro 5.2, there is no longer an *unstable* branch (previously 5.1.x). Allegro 5.2 is source compatible but not binary compatible with Allegro 5.0. Some areas of the API will only be available if you define the ALLEGRO_UNSTABLE macro before including Allegro headers. For further information, see [the official documentation](http://liballeg.org/a5docs/trunk/getting_started.html#unstable-api).
-
-The bleeding-edge development version can always be found on Allegro's git repository. See the instructions for obtaining the latest source on [http://liballeg.org/git.html the official Allegro web site].
-
 ### Installing from binaries
 
 The tutorials below show you how to install Allegro with the pre-built binaries using different IDEs and compilers. If you don't see your system listed here, see the manual building instructions in the next section.
