@@ -20,8 +20,8 @@ The tutorials below show you how to install Allegro with the pre-built binaries 
 
 The latest version 5 binaries may be found [on the official website](https://liballeg.org/download.html#windows).
 
+* [[Install Allegro from Nuget for Microsoft Visual Studio 2015+|Allegro in Visual Studio]].
 * [[Installing with MSYS2]]
-* [[Windows, Visual Studio 2015 and Nuget Allegro 5|Install Allegro from Nuget for Microsoft Visual Studio 2015]].
 * [[Windows, Visual Studio 2008 and Allegro 5|Install Allegro from binaries for Microsoft Visual Studio 2008]].
 * [[Windows, Visual Studio 2010 and Allegro 5|Install Allegro from binaries for Microsoft Visual Studio 2010]].
 * [[Windows, Code::Blocks and Allegro 5| Install Allegro from binaries for MinGW and Code::Blocks]].
