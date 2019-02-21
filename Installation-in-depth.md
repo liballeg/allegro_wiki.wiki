@@ -33,8 +33,8 @@ The latest version 5 binaries may be found [on the official website](https://lib
 
 #### Linux
 
-* [[Fedora and Allegro 5|Install Allegro from binaries on Fedora]].
 * [[Install Allegro from Ubuntu PPAs]].
+* [[Fedora and Allegro 5|Install Allegro from binaries on Fedora]].
 
 #### Android
 
