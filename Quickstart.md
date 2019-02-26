@@ -13,6 +13,14 @@ Choose your weapon:
 
 #### Ubuntu 18.04+ (or derivatives thereof)
 
+First, add the Allegro PPA. This gives you up-to-date versions of Allegro; the base repos only provide 5.2.3 at the time of writing.
+
+```bash
+sudo add-apt-repository ppa:allegro/5.2
+```
+
+Then, install Allegro:
+
 ```bash
 sudo apt install liballegro*5.2 liballegro*5-dev
 ```
