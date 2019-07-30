@@ -1,1 +1,1 @@
-[Wiki homepage](https://github.com/liballeg/allegro5/wiki) | [Allegro homepage](https://liballeg.org) | [Allegro.cc](https://allegro.cc) | [Reference manual](https://liballeg.org/a5docs/trunk/)
+[Wiki homepage](https://github.com/liballeg/allegro_wiki/wiki) | [Allegro homepage](https://liballeg.org) | [Allegro.cc](https://allegro.cc) | [Reference manual](https://liballeg.org/a5docs/trunk/)
