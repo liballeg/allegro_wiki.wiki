@@ -21,6 +21,31 @@ It is also recommended to reserve some samples for simultaneous playback of seve
 ```c
 al_reserve_samples(5)
 ``` 
+Ofcourse you will need a soundfile (.wav, .mod, etc.) to play. The best way to do this is to create a separate folder/directory in your game project folder and set a path to it.
+```c
+ALLEGRO_PATH   * g_pSoundPath = NULL; //Path to our sound folder
+...
+...
+g_pSoundPath = al_get_standard_path(ALLEGRO_RESOURCES_PATH);
+al_append_path_component(g_pSoundPath, "sound");
+```
+Now g_pSoundPath points to your sound folder. So let's load a sample.
+```c
+ALLEGRO_SAMPLE * g_pSound = NULL;  // a pointer to our sample
+...
+al_set_path_filename(g_pSoundPath,"sound.wav"); 
+g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP)); 
+```
+The sample "sound.wav" is now loaded as a sample and g_pSound points to it.
+we are ready to play the sample with 
+```c
+al_play_sample( g_pSound,                //The sample we loaded
+                1.0,                     // The volume
+                ALLEGRO_AUDIO_PAN_NONE,  // The panning
+                1.0,                     // playing speed
+                ALLEGRO_PLAYMODE_ONCE,   // play just once
+                NULL);                   // pointer to a ALLEGRO_SAMPLE_ID , not needed in this case
+```
 
 _Work in progress not complete yet !_
 
@@ -31,6 +56,9 @@ _Work in progress not complete yet !_
 #include <allegro5/allegro5.h>
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_primitives.h>
+
+ALLEGRO_PATH   * g_pSoundPath = NULL;    // path to our sound folder
+ALLEGRO_SAMPLE * g_pSound = NULL;        // a pointer to our sample
 
 void must_init(bool test, const char *description)
 {
@@ -44,9 +72,17 @@ int main()
 {
     must_init(al_init(),              "allegro");
     must_init(al_install_keyboard(),  "keyboard");
-	must_init(al_install_audio(),     "audio");
-	must_init(al_init_acodec_addon(), "audio codec");
-	must_init(al_reserve_samples(5),  "reserve 5 samples");
+    must_init(al_install_audio(),     "audio");
+    must_init(al_init_acodec_addon(), "audio codec");
+    must_init(al_reserve_samples(5),  "reserve 5 samples");
+    
+    // set the soundpath
+    g_pSoundPath = al_get_standard_path(ALLEGRO_RESOURCES_PATH);
+    al_append_path_component(g_pSoundPath, "sound");
+
+    // load the soundfile
+    al_set_path_filename(g_pSoundPath,"sound.wav"); 
+    g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP)); 
 
     ALLEGRO_TIMER* timer = al_create_timer(1.0 / 30.0);
     must_init(timer, "timer");
@@ -105,6 +141,15 @@ int main()
 
                 if(key[ALLEGRO_KEY_ESCAPE])
                     done = true;
+
+                if (key[ALLEGRO_KEY_F1])
+                   al_play_sample( g_pSound,                //The sample we loaded
+                                   1.0,                     // The volume
+                                   ALLEGRO_AUDIO_PAN_NONE,  // The panning
+                                   1.0,                     // playing speed
+                                   ALLEGRO_PLAYMODE_ONCE,   // play just once
+                                   NULL);                   // pointer to a ALLEGRO_SAMPLE_ID, 
+                                                            // not needed in this case 
 
                 for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
                     key[i] &= KEY_SEEN;
