@@ -20,8 +20,8 @@ C++ is (for the most part) a superset of C - that is, it's C with additional fun
 In summary, this means that when you use Allegro, you have a *ton* of control over how your game runs. This is, of course, a double-edged sword: with great power comes great responsibility.
 
 If you want to learn C++ here are some great tutorials:
-* [https://www.learncpp.com/](LearnCpp)  Highly recommended !
-* [http://www.cplusplus.com/](cplusplus.com)  not as complete, but a good reference.
+* [LearnCpp](https://www.learncpp.com/)  Highly recommended !
+* [cplusplus.com](http://www.cplusplus.com/)  not as complete, but a good reference.
 
 ---
 
