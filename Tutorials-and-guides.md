@@ -16,6 +16,7 @@
 ## Game logic
 
 * [[Collision Detection]]
+* [Amit's game programming Information](http://www-cs-students.stanford.edu/~amitp/gameprog.html)
 
 ## Structure
 
