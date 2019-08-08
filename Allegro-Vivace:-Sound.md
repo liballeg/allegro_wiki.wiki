@@ -1,5 +1,4 @@
 [[◀ Input|Allegro Vivace: Input]]
-_Work in progress not complete yet !_
 ---
 **"Some thoughts have a certain sound, that being equivalent to a form. Through sound and motion, you will be able to paralyze nerves, shatter bones, set fires, suffocate an enemy or burst his organs. We will kill until no Harkonnen breathes Arrakeen air."** -- Paul Atreides 
 
@@ -17,6 +16,7 @@ If you are not linking against some monolithic version of the library you will n
 It is also recommended to reserve some samples for simultaneous playback of several sounds.
 `al_reserve_samples(5)` 
 
+_Work in progress not complete yet !_
 
 <details>
 <summary>View Code</summary>
