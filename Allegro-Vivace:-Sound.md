@@ -152,7 +152,7 @@ int main()
                 if(key[ALLEGRO_KEY_ESCAPE])
                     done = true;
 
-                if (key[ALLEGRO_KEY_F1])
+                if (key[ALLEGRO_KEY_F1] & KEY_RELEASED)
                    al_play_sample( g_pSound,                //The sample we loaded
                                    1.0,                     // The volume
                                    ALLEGRO_AUDIO_PAN_NONE,  // The panning
