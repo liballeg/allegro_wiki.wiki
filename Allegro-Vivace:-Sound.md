@@ -47,8 +47,7 @@ al_play_sample( g_pSound,                //The sample we loaded
                 NULL);                   // pointer to a ALLEGRO_SAMPLE_ID, 
                                          // not needed in this case
 ```
-
-_Work in progress not complete yet !_
+So here is the resulting code:
 
 <details>
 <summary>View Code</summary>
@@ -84,6 +83,12 @@ int main()
     // load the soundfile
     al_set_path_filename(g_pSoundPath,"sound.wav"); 
     g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP)); 
+    if (g_pSound == NULL)
+    {
+       printf("couldn't load sound");
+       exit(1);
+    }
+
 
     ALLEGRO_TIMER* timer = al_create_timer(1.0 / 30.0);
     must_init(timer, "timer");
