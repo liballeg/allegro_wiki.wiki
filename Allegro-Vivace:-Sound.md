@@ -44,7 +44,8 @@ al_play_sample( g_pSound,                //The sample we loaded
                 ALLEGRO_AUDIO_PAN_NONE,  // The panning
                 1.0,                     // playing speed
                 ALLEGRO_PLAYMODE_ONCE,   // play just once
-                NULL);                   // pointer to a ALLEGRO_SAMPLE_ID , not needed in this case
+                NULL);                   // pointer to a ALLEGRO_SAMPLE_ID, 
+                                         // not needed in this case
 ```
 
 _Work in progress not complete yet !_
