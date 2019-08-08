@@ -58,6 +58,8 @@ So here is the resulting code:
 #include <allegro5/allegro5.h>
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_primitives.h>
+#include <allegro5/allegro_audio.h>
+#include <allegro5/allegro_acodec.h>
 
 ALLEGRO_PATH   * g_pSoundPath = NULL;    // path to our sound folder
 ALLEGRO_SAMPLE * g_pSound = NULL;        // a pointer to our sample
