@@ -6,8 +6,10 @@ In Allegro 5 there are several ways to play sound. From verry simple "load a sam
 
 # Basic sound usage
 The first thing you need to do is include the headers for the audio and the audio codec (acodec) addon.
-`#include <allegro5/allegro_audio.h>
- #include <allegro5/allegro_acodec.h>` 
+```c
+#include <allegro5/allegro_audio.h>
+#include <allegro5/allegro_acodec.h>
+``` 
 
 If you are not linking against some monolithic version of the library you will need to link against allegro_audio and allegro_acodec. Then in your "Setup" code you need to initialize the audio and the codec addon.
 ```c
@@ -16,7 +18,9 @@ al_init_acodec_addon();
 ```
 
 It is also recommended to reserve some samples for simultaneous playback of several sounds.
-`al_reserve_samples(5)` 
+```c
+al_reserve_samples(5)
+``` 
 
 _Work in progress not complete yet !_
 
