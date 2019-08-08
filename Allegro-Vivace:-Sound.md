@@ -205,6 +205,7 @@ int main()
 ```
 <details>
  
+### Epilogue
 All verry nice, but there is a problem here.
 If we keep stuffing all setupcode in the beginning of main() we will end up with a big mess. So the next thing I'll add is a sort of intermezzo about writing some clean setup code. until then...
 
