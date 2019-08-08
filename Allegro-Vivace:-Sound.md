@@ -203,7 +203,7 @@ int main()
 }
 
 ```
-<details>
+</details>
  
 ### Epilogue
 All verry nice, but there is a problem here.
