@@ -10,8 +10,10 @@ The first thing you need to do is include the headers for the audio and the audi
  #include <allegro5/allegro_acodec.h>` 
 
 If you are not linking against some monolithic version of the library you will need to link against allegro_audio and allegro_acodec. Then in your "Setup" code you need to initialize the audio and the codec addon.
-`al_install_audio();
- al_init_acodec_addon();`
+```c
+al_install_audio();
+al_init_acodec_addon();
+```
 
 It is also recommended to reserve some samples for simultaneous playback of several sounds.
 `al_reserve_samples(5)` 
