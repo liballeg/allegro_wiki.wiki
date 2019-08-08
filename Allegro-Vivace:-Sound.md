@@ -51,6 +51,7 @@ So here is the resulting code:
 
 <details>
 <summary>View Code</summary>
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -198,6 +199,7 @@ int main()
 
     return 0;
 }
+
 ```
 <details>
  
