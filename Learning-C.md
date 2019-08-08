@@ -9,6 +9,10 @@ Teaching C/C++ is beyond the scope of this wiki; most of the concepts we discuss
 * [Try C in your browser](https://repl.it/languages/C)
 * [C on TutorialsPoint](https://www.tutorialspoint.com/cprogramming/)
 
+If you want to learn C++ here are some great tutorials:
+* [LearnCpp](https://www.learncpp.com/)  Highly recommended !
+* [cplusplus.com](http://www.cplusplus.com/)  not as complete, but a good reference.
+
 ### Aside: why does Allegro use C/C++?
 
 Compared to frameworks like Unity, Allegro is a *low-level library*. There's no game engine; it's up to you to write your own!
@@ -19,9 +23,7 @@ C++ is (for the most part) a superset of C - that is, it's C with additional fun
 
 In summary, this means that when you use Allegro, you have a *ton* of control over how your game runs. This is, of course, a double-edged sword: with great power comes great responsibility.
 
-If you want to learn C++ here are some great tutorials:
-* [LearnCpp](https://www.learncpp.com/)  Highly recommended !
-* [cplusplus.com](http://www.cplusplus.com/)  not as complete, but a good reference.
+
 
 ---
 
