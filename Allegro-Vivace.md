@@ -1,4 +1,4 @@
-> **Incomplete:** We're now up to 'Sound'. -dthompson
+> **Incomplete:** 'Sound' currently under construction. -dthompson
 
 ### Contents
 
