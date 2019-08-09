@@ -4,7 +4,9 @@
 
 > Some thoughts have a certain sound, that being equivalent to a form. Through sound and motion, you will be able to paralyze nerves, shatter bones, set fires, suffocate an enemy or burst his organs. We will kill until no Harkonnen breathes Arrakeen air. — *Paul Atreides*
 
-In Allegro 5 there are several ways to play sound. From verry simple "load a sample and just play it" to quite complicated involving voices and mixers. We'll start simple.
+Luckily, sound in Allegro 5 is markedly simpler than what this Paul bloke is on about. If you just want to load a sample and play it, your life will be easy. If you want to put the fear of God into your players by creating an all-encompassing orchestral soundscape by juggling lots of samples and music, your life will be a bit more complicated.
+
+Suppose we should start simple, though.
 
 # Basic sound usage
 The first thing you need to do is include the headers for the audio and the audio codec (acodec) addon.
