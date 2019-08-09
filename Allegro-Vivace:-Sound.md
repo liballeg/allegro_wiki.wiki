@@ -2,7 +2,7 @@
 
 ---
 
-> Some thoughts have a certain sound, that being equivalent to a form. Through sound and motion, you will be able to paralyze nerves, shatter bones, set fires, suffocate an enemy or burst his organs. We will kill until no Harkonnen breathes Arrakeen air. -- *Paul Atreides*
+> Some thoughts have a certain sound, that being equivalent to a form. Through sound and motion, you will be able to paralyze nerves, shatter bones, set fires, suffocate an enemy or burst his organs. We will kill until no Harkonnen breathes Arrakeen air. — *Paul Atreides*
 
 In Allegro 5 there are several ways to play sound. From verry simple "load a sample and just play it" to quite complicated involving voices and mixers. We'll start simple.
 
