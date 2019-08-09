@@ -8,6 +8,8 @@ Luckily, sound in Allegro 5 is markedly simpler than what this Paul bloke is on 
 
 Suppose we should start simple, though.
 
+<!--  -->
+
 # Basic sound usage
 The first thing you need to do is include the headers for the audio and the audio codec (acodec) addon.
 ```c
