@@ -10,7 +10,9 @@ We'll start easy. Go grab a beer.
 
 ## Load sample, play sample
 
-Firstly, we'll need to link against the **audio** and **codecs** addons. As before, Visual Studio users should enable these addons through the GUI; the rest of you will want to update your compile-and-run commands:
+Firstly, we'll need to link against the **audio** and **audio codecs** addons. These addons are separate such that things are kept modular on a library level; we won't go into this here.
+
+As before, Visual Studio users should enable these addons through the GUI. The rest of you will want to update your compile-and-run commands:
 
 ```bash
 gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 allegro_audio-5 allegro_acodec-5 --libs --cflags)
