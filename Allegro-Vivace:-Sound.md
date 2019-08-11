@@ -4,14 +4,21 @@
 
 > Some thoughts have a certain sound, that being equivalent to a form. Through sound and motion, you will be able to paralyze nerves, shatter bones, set fires, suffocate an enemy or burst his organs. We will kill until no Harkonnen breathes Arrakeen air. — *Paul Atreides*
 
-Luckily, sound in Allegro 5 is markedly simpler than what this Paul bloke is on about. If you just want to load a sample and play it, your life will be easy. If you want to put the fear of God into your players by creating an all-encompassing orchestral soundscape by juggling lots of samples and music, your life will be a bit more complicated.
+Luckily, sound in Allegro 5 is markedly simpler than what this Paul bloke is on about. If you just want to load a sample and play it, your life will be easy. If you want to put the fear of God into your players by creating an all-encompassing orchestral soundscape, juggling lots of samples and music, your life will be a bit more complicated.
 
-Suppose we should start simple, though.
+We'll start easy. Go grab a beer.
 
-<!--  -->
+## Load sample, play sample
 
-# Basic sound usage
-The first thing you need to do is include the headers for the audio and the audio codec (acodec) addon.
+Firstly, we'll need to link against the **audio** and **codecs** addons. As before, Visual Studio users should enable these addons through the GUI; the rest of you will want to update your compile-and-run commands:
+
+```bash
+gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 allegro_audio-5 allegro_acodec-5 --libs --cflags)
+./hello
+```
+
+<!-- -->
+
 ```c
 #include <allegro5/allegro_audio.h>
 #include <allegro5/allegro_acodec.h>
