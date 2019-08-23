@@ -8,11 +8,11 @@ Luckily, sound in Allegro 5 is markedly simpler than what this Paul bloke is on 
 
 We'll start easy. Go grab a beer.
 
-## Load sample, play sample
+## Setting things up
 
 Firstly, we'll need to link against the **audio** and **audio codecs** addons.
 
-> **Note:** yes, these addons are two separate things. We won't go into *why* here, but trust us, it's a good thing.
+> **Note:** yes, these addons are separate things. We won't go into *why* here, but trust us, it's good that they're like this.
 
 As before, Visual Studio users should enable these addons through the GUI. The rest of you will want to update your compile-and-run commands:
 
@@ -21,7 +21,7 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 
 ./hello
 ```
 
-As with the previous section, we're going to scale our code back before doing anything else - so once again, save any bizarre experimentations you may have done, and we'll start simple.
+As with the previous section, we're going to scale our code back first - so once again, save any bizarre experimentations you may have done, and we'll start simple. Copy and paste the following:
 
 <details>
 <summary>View source</summary>
@@ -77,10 +77,6 @@ int main()
     bool redraw = true;
     ALLEGRO_EVENT event;
 
-    float x, y;
-    x = 100;
-    y = 100;
-
     al_start_timer(timer);
     while(1)
     {
@@ -105,8 +101,7 @@ int main()
         if(redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
-            al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %.1f Y: %.1f", x, y);
-            al_draw_filled_rectangle(x, y, x + 10, y + 10, al_map_rgb(255, 0, 0));
+            al_draw_text(font, al_map_rgb(255, 255, 255), 0, 0, 0, "Silence");
 
             al_flip_display();
 
@@ -125,7 +120,25 @@ int main()
 </details>
 <br>
 
-<!-- -->
+Compile and run; you'll agree that it produces no sound yet. Before we get to that, there are a couple of things to notice:
+
+```c
+#include <allegro5/allegro_audio.h>
+#include <allegro5/allegro_acodec.h>
+```
+
+You'll probably be getting used to including the header files for the addons we're using by now, so here we are. Likewise, we've initialized them before starting our game loop:
+
+```c
+al_install_audio();
+al_init_acodec_addon();
+```
+
+So, nothing too crazy so far. Which is unsurprising given that we haven't actually played a sound yet.
+
+## Load sample, play sample
+
+---
 
 It is also recommended to reserve some samples for simultaneous playback of several sounds.
 ```c
