@@ -66,8 +66,8 @@ int main()
 
     must_init(al_init_primitives_addon(), "primitives");
 
-    al_install_audio();
-    al_init_acodec_addon();
+    must_init(al_install_audio(), "audio");
+    must_init(al_init_acodec_addon(), "audio codecs");
 
     al_register_event_source(queue, al_get_keyboard_event_source());
     al_register_event_source(queue, al_get_display_event_source(disp));
@@ -130,8 +130,8 @@ Compile and run; you'll agree that it produces no sound yet. Before we get to th
 You'll probably be getting used to including the header files for the addons we're using by now, so here we are. Likewise, we've initialized them before starting our game loop:
 
 ```c
-al_install_audio();
-al_init_acodec_addon();
+must_init(al_install_audio(), "audio");
+must_init(al_init_acodec_addon(), "audio codecs");
 ```
 
 So, nothing too crazy so far. Which is unsurprising given that we haven't actually played a sound yet.
