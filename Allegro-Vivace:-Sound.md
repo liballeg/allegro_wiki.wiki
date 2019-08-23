@@ -12,7 +12,7 @@ We'll start easy. Go grab a beer.
 
 Firstly, we'll need to link against the **audio** and **audio codecs** addons.
 
-> **Note:** these addons are separated such that things are kept modular on a library level, but we won't go into this here. Trust us, it's a good thing.
+> **Note:** yes, these addons are two separate things. We won't go into *why* here, but trust us, it's a good thing.
 
 As before, Visual Studio users should enable these addons through the GUI. The rest of you will want to update your compile-and-run commands:
 
@@ -32,6 +32,8 @@ As with the previous section, we're going to scale our code back before doing an
 #include <allegro5/allegro5.h>
 #include <allegro5/allegro_font.h>
 #include <allegro5/allegro_primitives.h>
+#include <allegro5/allegro_audio.h>
+#include <allegro5/allegro_acodec.h>
 
 void must_init(bool test, const char *description)
 {
@@ -63,6 +65,9 @@ int main()
     must_init(font, "font");
 
     must_init(al_init_primitives_addon(), "primitives");
+
+    al_install_audio();
+    al_init_acodec_addon();
 
     al_register_event_source(queue, al_get_keyboard_event_source());
     al_register_event_source(queue, al_get_display_event_source(disp));
@@ -120,16 +125,7 @@ int main()
 </details>
 <br>
 
-```c
-#include <allegro5/allegro_audio.h>
-#include <allegro5/allegro_acodec.h>
-``` 
-
-If you are not linking against some monolithic version of the library you will need to link against allegro_audio and allegro_acodec, then in your "Setup" code, you need to initialize the audio and the codec addon.
-```c
-al_install_audio();
-al_init_acodec_addon();
-```
+<!-- -->
 
 It is also recommended to reserve some samples for simultaneous playback of several sounds.
 ```c
