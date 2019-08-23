@@ -134,7 +134,7 @@ must_init(al_install_audio(), "audio");
 must_init(al_init_acodec_addon(), "audio codecs");
 ```
 
-So, nothing too crazy so far. Which is unsurprising given that we haven't actually played a sound yet.
+So, nothing too crazy so far, which is rather unsurprising given that the program doesn't actually make any sound yet.
 
 ## Load sample, play sample
 
