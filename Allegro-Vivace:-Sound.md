@@ -21,7 +21,7 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 
 ./hello
 ```
 
-As with the previous section, we're going to scale our code back first - so once again, save any bizarre experimentations you may have done, and we'll start simple. Copy and paste the following:
+As with the previous section, we're going to scale our code back first - so once again, save any bizarre experimentations you may have done, because we're going back to a (relatively) clean slate. Grab the following code:
 
 <details>
 <summary>View source</summary>
