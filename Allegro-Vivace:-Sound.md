@@ -10,7 +10,9 @@ We'll start easy. Go grab a beer.
 
 ## Load sample, play sample
 
-Firstly, we'll need to link against the **audio** and **audio codecs** addons. These addons are separate such that things are kept modular on a library level; we won't go into this here.
+Firstly, we'll need to link against the **audio** and **audio codecs** addons.
+
+> **Note:** these addons are separated such that things are kept modular on a library level, but we won't go into this here. Trust us, it's a good thing.
 
 As before, Visual Studio users should enable these addons through the GUI. The rest of you will want to update your compile-and-run commands:
 
