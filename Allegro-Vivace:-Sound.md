@@ -483,8 +483,8 @@ int main()
         }
     }
 
-    al_destroy_sample(elephant);
     al_destroy_audio_stream(music);
+    al_destroy_sample(elephant);
     al_destroy_font(font);
     al_destroy_display(disp);
     al_destroy_timer(timer);
