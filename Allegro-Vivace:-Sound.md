@@ -142,7 +142,7 @@ The only thing of note here is the call to [`al_reserve_samples`](https://liball
 
 Firstly, you'll need a sound to play, which should obviously be [this elephant](http://www.wavsource.com/snds_2018-06-03_5106726768923853/animals/elephant.wav). It's [WavSource](http://www.wavsource.com/)'s finest.
 
-Download it and put it in your program's directory as `elephant.wav`. Once you've done that, loading it is easy enough. Add this to your init code:
+Download it and put it in your program's directory as `elephant.wav`. Once you've done that, loading it is easy enough - add this to your init code:
 
 ```c
 ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
