@@ -319,12 +319,13 @@ When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#a
 
 With this in mind: how do we handle longer pieces - specifically music? Your average 3:30 pop track, when encoded as a 320kbps MP3, weighs in at **8.4MB**. On today's computers, where even the cheapest laptop can bring 4GB RAM to the table, keeping this one track in memory wouldn't be too bad. Right?
 
-Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. Would does this involve, you might ask?
+Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. So, what does this mean for our program?
 
-* Most audio formats - like MP3 - are heavily compressed. When playing back an MP3, the computer must first transform it into a readily-readable format. This is the *decoding*.
-* For snappy playback, `ALLEGRO_SAMPLE`s are thus decoded before being stored in memory. If they weren't, we'd need to decode them every time we wanted to play them, which would be slow.
-* If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs are uncompressed, unlike MP3s.
-* It's therefore trivial that the size of the decoded, uncompressed audio data that we're storing in memory is also going to be much larger.
+* Most audio formats - MP3 included - are heavily compressed to take up less storage space.
+* When playing back an MP3, it needs to be decoded - temporarily removing the compression.
+* So, for snappy playback, files read into `ALLEGRO_SAMPLE`s are thus stored decoded and uncompressed in memory. If they weren't, we'd need to decode them every time we wanted to play them, which would be slow.
+* If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs are generally uncompressed, unlike MP3s.
+* We can therefore assume that the size of the decoded, uncompressed audio data, as stored in memory, is also going to be big.
 
 So, when loading your 3:30 track into an `ALLEGRO_SAMPLE`, Allegro will actually be allocating something more like <a href="img/hello-aside-01-streams.png"><strong>37MB</strong> of RAM</a>. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
 
