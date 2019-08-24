@@ -310,7 +310,6 @@ int main()
 }
 ```
 </details>
-<br>
 
 ## Streams
 
