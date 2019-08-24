@@ -378,8 +378,8 @@ Compile and run. You'll hopefully be greeted with an eclectic variety of music -
 Try:
 
 * [Making the music sound like it is played by either chipmunks or giants.](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_speed)
-* Disorienting yourself by [swapping the stream's panning](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_pan) between `-1.0` and `1.0` each frame.
-* Delving into [The Mod Archive](https://modarchive.org/) and making your program play some beautiful tracker music. *(Allegro can play most traditional tracker formats out of the box!)*
+* Disorienting yourself by [swapping the stream's panning](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_pan) between `-1.0` and `1.0` on every frame.
+* Diving into [The Mod Archive](https://modarchive.org/) and making your program play some beautiful tracker music. *(Allegro can play most traditional tracker formats [out of the box!](https://liballeg.org/a5docs/trunk/acodec.html#al_init_acodec_addon))*
 
 Here's your recap:
 
