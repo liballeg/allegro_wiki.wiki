@@ -1,4 +1,4 @@
-> **Incomplete:** 'Sound' currently under construction. -dthompson
+> **Incomplete:** 'Sound' currently at 50%.
 
 ### Contents
 
