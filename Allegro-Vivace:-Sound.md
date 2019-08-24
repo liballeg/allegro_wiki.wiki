@@ -328,7 +328,7 @@ Well: even if your game did only need to play this one piece of music, we haven'
 * The decoded format in which the samples are stored in memory will generally be pretty close in structure (and therefore in memory requirements) to a WAV file.
 * If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs are uncompressed, unlike MP3s.
 
-So, when loading your 3:30 track into an `ALLEGRO_SAMPLE`, Allegro will actually be allocating something more like <a href="" target="_blank" rel="noopener noreferrer"><strong>37MB</strong> of RAM</a>. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
+So, when loading your 3:30 track into an `ALLEGRO_SAMPLE`, Allegro will actually be allocating something more like <a href="img/hello-aside-01-streams.png" target="_blank" rel="noopener noreferrer"><strong>37MB</strong> of RAM</a>. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
 
 If only there was an easy way to seamlessly load in a bit of the music at a time, decode it, play it, and then move onto the next bit?
 
