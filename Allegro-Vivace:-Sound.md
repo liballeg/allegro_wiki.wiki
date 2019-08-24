@@ -313,7 +313,7 @@ int main()
 
 ## Streams
 
-When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample), we loaded `elephant.wav` into memory in its entirety and *kept it there*. Most game sound effects aren't too long - probably a few seconds at most, like `elephant.wav` - so, provided you don't have too many, it's often more than reasonable to load absolutely all of them into memory when your program starts and keep them there until it quits.
+When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample), we loaded `elephant.wav` into memory in its entirety and *kept it there*. Most game sound effects aren't too long - probably a few seconds at most - so, provided you don't have too many, it's often more than reasonable to load absolutely all of them into memory when your program starts and keep them there until it quits.
 
 ### Why bother streaming?
 
