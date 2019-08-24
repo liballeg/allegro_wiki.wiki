@@ -337,7 +337,7 @@ To have Allegro take care of this whole rigmarole for you, [`al_load_audio_strea
 
 But alas, where would we be without some beautiful music to play? When assembling this tutorial, we considered plenty of amusingly terrible royalty-free MP3s to force upon you - but, sadly, none quite fitted the bill. This is due in no small part to Allegro **not actually supporting MP3 out of the box** - however, at the time of writing, [implementation is ongoing](https://github.com/liballeg/allegro5/commits/master/addons/acodec/mp3.c).
 
-<small>[\*cough\*](https://www.telegraph.co.uk/technology/2017/05/15/creators-mp3-declare-dead/)</small>
+> [\*cough\*](https://www.telegraph.co.uk/technology/2017/05/15/creators-mp3-declare-dead/)
 
 Instead, we'll use the far superior [Opus format](http://www.opus-codec.org/). As a demo, its website provides a montage of various music; [download it](audio/music_128kbps.opus) and move it next to your program as `music.opus`.
 
