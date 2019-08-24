@@ -174,7 +174,7 @@ al_draw_text(font, al_map_rgb(255, 255, 255), 640/2, 480/2, ALLEGRO_ALIGN_CENTER
 
 Compile and run. Press the E key. Listen to what you've created. Additionally, for a rapid-fire experience, swap `ALLEGRO_EVENT_KEY_DOWN` for `ALLEGRO_EVENT_KEY_CHAR`.
 
-### Sound engineering primer
+### Sound engineering primer, part I
 
 You'll probably have noticed that [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample) is what's doing the work here. The sequence of parameters we've given it is a bit cryptic, though - so let's take a look:
 
