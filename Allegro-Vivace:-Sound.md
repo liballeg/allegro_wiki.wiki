@@ -108,7 +108,6 @@ int main()
         }
     }
 
-    al_destroy_sample(elephant);
     al_destroy_font(font);
     al_destroy_display(disp);
     al_destroy_timer(timer);
@@ -148,13 +147,13 @@ ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
 must_init(elephant, "elephant");
 ```
 
-Like the rest of stuff we've `create`d or `load`ed, you'll want to `destroy` it when the program ends with [`al_destroy_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_destroy_sample). Put this above the rest of your deinitialization code:
+Like the rest of stuff we've `create`d or `load`ed, you'll want to `destroy` it when the program ends - [`al_destroy_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_destroy_sample) will take care of this. Put this above the rest of your deinitialization code:
 
 ```c
 al_destroy_sample(elephant);
 ```
 
-We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits. As before, we'll stop that from happening, and 'Esc' will be the kill switch.
+We're going to make the sample play every time the E key is pressed. [Get your towels ready.](https://youtu.be/avaSdC0QOUM?t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits. As before, we'll stop that from happening, and 'Esc' will be the kill switch.
 
 So, change the `ALLEGRO_EVENT_KEY_DOWN` case as follows:
 
