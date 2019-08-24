@@ -147,7 +147,7 @@ ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
 must_init(elephant, "elephant");
 ```
 
-Like the rest of stuff we've `create`d or `load`ed, you'll want to `destroy` it when the program ends - [`al_destroy_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_destroy_sample) will take care of this. Put this above the rest of your deinitialization code:
+Like the rest of stuff we've `create`d or `load`ed, you'll want to `destroy` it when the program ends - [`al_destroy_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_destroy_sample) will take care of this. Put this above the rest of your shutdown code:
 
 ```c
 al_destroy_sample(elephant);
@@ -353,7 +353,7 @@ al_set_audio_stream_playmode(music, ALLEGRO_PLAYMODE_LOOP);
 
 You might recall the [play modes](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode) from earlier. Here, we've used [`al_set_audio_stream_playmode`](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_playmode) to specify that the music loops, because silence is for the weak.
 
-As per usual, you'll need to destroy it once you're done with it. Add this at the top of your deinitialization code:
+As per usual, you'll need to destroy it once you're done with it. Add this at the top of your shutdown code:
 
 ```c
 al_destroy_audio_stream(music);
