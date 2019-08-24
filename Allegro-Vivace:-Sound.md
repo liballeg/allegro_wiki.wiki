@@ -21,7 +21,7 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 
 ./hello
 ```
 
-As with the previous section, we're going to scale our code back first - so once again, save any bizarre experimentations you may have done, because we're going back to a relatively clean slate. Grab the following code:
+Once again, we're going to scale our code back so that it's distraction-free - so save any bizarre experimentations you may have done in the input section, because we're going back to a relatively clean slate. Grab the following code:
 
 <details>
 <summary>View source</summary>
@@ -121,7 +121,7 @@ int main()
 </details>
 <br>
 
-Compile and run; you'll agree that it produces no sound yet. Before we get to that, there are a couple of things to point out:
+Compile and run; you'll agree that it produces no sound yet. Before we get to that, let's go over the ground work:
 
 ```c
 #include <allegro5/allegro_audio.h>
