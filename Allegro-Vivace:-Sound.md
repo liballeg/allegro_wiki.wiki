@@ -157,7 +157,7 @@ So, change the `ALLEGRO_EVENT_KEY_DOWN` case as follows:
 case ALLEGRO_EVENT_KEY_DOWN:
     if(event.keyboard.keycode == ALLEGRO_KEY_E)
         al_play_sample(elephant, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
-    else if(event.keyboard.keycode != ALLEGRO_KEY_ESC)
+    if(event.keyboard.keycode != ALLEGRO_KEY_ESCAPE)
         break;
 
 // keep the 'display close' case as it was:
