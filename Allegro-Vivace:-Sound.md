@@ -166,7 +166,7 @@ case ALLEGRO_EVENT_DISPLAY_CLOSE:
     break;
 ```
 
-Also very important: update your call to [`al_draw_text`](https://liballeg.org/a5docs/trunk/font.html#al_draw_text):
+Also very important: update your call to [`al_draw_text`](https://liballeg.org/a5docs/trunk/font.html#al_draw_text).
 
 ```c
 al_draw_text(font, al_map_rgb(255, 255, 255), 640/2, 480/2, ALLEGRO_ALIGN_CENTER, "Knock knock, it's Nelly");
@@ -181,8 +181,8 @@ You'll probably have noticed that [`al_play_sample`](https://liballeg.org/a5docs
 ```
 al_play_sample(
     elephant,              // the sample to play
-    1.0,                   // gain (volume)
-    0.0,                   // pan (balance)
+    1.0,                   // gain ('volume')
+    0.0,                   // pan ('balance')
     1.0,                   // speed
     ALLEGRO_PLAYMODE_ONCE, // play mode
     NULL                   // sample id
@@ -191,7 +191,8 @@ al_play_sample(
 
 So, plenty of things to play with here:
 
-* **Gain**: the power with which to play the sound. Though your average Joe would just call this 'volume', this isn't *technically* correct; volume goes from 0 to some arbitrary maximum value.
+* **Gain**: how loudly to play the sample. `1.0` means the sample will be played at its original power, `0.0` means it'll be silent, and anything above `1.0` will *amplify* the sample. Use this to destroy your users' eardrums without consent, if that's your thing. This isn't technically the same as 'volume'; we won't go into why, but by all means [read up](https://www.musicianonamission.com/gain-vs-volume/).
+* **Pan**: 
 
 
 > **TODO**
