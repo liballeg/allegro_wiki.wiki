@@ -1,4 +1,4 @@
-> **Incomplete:** 'Sound' currently at 99%.
+> **Incomplete:** 'Advanced game structure' and 'Gameplay' still todo.
 
 ### Contents
 
