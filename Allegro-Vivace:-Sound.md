@@ -178,7 +178,7 @@ Compile and run. Press the E key. Listen to what you've created. Additionally, f
 
 You'll probably have noticed that [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample) is what's doing the work here. The sequence of parameters we've given it is a bit cryptic, though - so let's take a look:
 
-```
+```c
 al_play_sample(
     elephant,              // the sample to play
     1.0,                   // gain ('volume')
