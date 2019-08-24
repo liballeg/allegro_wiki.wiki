@@ -142,11 +142,17 @@ The only thing of note here is the call to [`al_reserve_samples`](https://liball
 
 Firstly, you'll need a sound to play, which should obviously be [this elephant](http://www.wavsource.com/snds_2018-06-03_5106726768923853/animals/elephant.wav). It's [WavSource](http://www.wavsource.com/)'s finest.
 
-Download it and put it in your program's directory as `elephant.wav`. Once you've done that, loading it is easy enough - add this to your init code:
+Download it and put it in your program's directory as `elephant.wav`. Once you've done that, loading it is easy enough - we use [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). Add this to your init code:
 
 ```c
 ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
 must_init(elephant, "elephant");
+```
+
+Like the rest of stuff we've `create`d or `load`ed, you'll want to `destroy` it when the program ends with [`al_destroy_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_destroy_sample). Put this above the rest of your deinitialization code:
+
+```c
+al_destroy_sample(elephant);
 ```
 
 We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits. As before, we'll stop that from happening; 'Esc' will be the kill switch.
@@ -294,6 +300,7 @@ int main()
         }
     }
 
+    al_destroy_sample(elephant);
     al_destroy_font(font);
     al_destroy_display(disp);
     al_destroy_timer(timer);
@@ -304,6 +311,23 @@ int main()
 ```
 </details>
 <br>
+
+## Streams
+
+When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample), we loaded `elephant.wav` into memory in its entirety and *kept it there*. Most game sound effects aren't too long - probably a few seconds at most, like `elephant.wav` - so, provided you don't have too many, it's often more than reasonable to load absolutely all of them into memory when your program starts and keep them there until it quits.
+
+### Why bother streaming?
+
+With this in mind, you can guess where we're heading next: how do we handle longer sounds? Specifically music: your average 3:30 pop track, when encoded as a 320kbps MP3, weighs in at 8.4MB. On today's computers, where even the cheapest laptop brings 4GB RAM to the table, keeping this one track in memory wouldn't be too bad. Right?
+
+Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. This throws up some problems:
+
+* For snappy playback, samples need to be stored in a readily-readable format in memory.
+* This format will generally be pretty close in structure (and therefore in memory requirements) to a WAV file.
+* If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs aren't compressed, like MP3s.
+
+So, actually, when loading your 3:30 track into an ALLEGRO_SAMPLE, Allegro will actually be allocating something like 37MB of memory. Scale this up to multiple tracks, and you're into the *hundreds* of megabytes. Things aren't looking so fresh now.
+
 
 > **TODO**
 
