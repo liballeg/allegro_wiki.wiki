@@ -149,7 +149,7 @@ ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
 must_init(elephant, "elephant");
 ```
 
-We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits the program. As before, we'll stop that from happening; 'Esc' will be the only key that quits the program.
+We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits. As before, we'll stop that from happening; 'Esc' will be the kill switch.
 
 So, change the `ALLEGRO_EVENT_KEY_DOWN` case as follows:
 
