@@ -108,6 +108,7 @@ int main()
         }
     }
 
+    al_destroy_sample(elephant);
     al_destroy_font(font);
     al_destroy_display(disp);
     al_destroy_timer(timer);
@@ -164,7 +165,7 @@ case ALLEGRO_EVENT_KEY_DOWN:
     if(event.keyboard.keycode != ALLEGRO_KEY_ESCAPE)
         break;
 
-// keep the 'display close' case as it was:
+// keep this case as it is:
 case ALLEGRO_EVENT_DISPLAY_CLOSE:
     done = true;
     break;
