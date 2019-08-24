@@ -319,14 +319,14 @@ int main()
 
 When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample), we loaded `elephant.wav` into memory in its entirety and kept it there. Most game sound effects aren't too long - probably a few seconds at most - so, provided you don't have too many, it's often more than reasonable to load absolutely all of them into memory when your program starts, and leave them there until it quits.
 
-With this in mind: how do we handle longer sounds - specifically music? Your average 3:30 pop track, when encoded as a 320kbps MP3, weighs in at **8.4MB**. On today's computers, where even the cheapest laptop brings 4GB RAM to the table, keeping this one track in memory wouldn't be too bad. Right?
+With this in mind: how do we handle longer pieces - specifically music? Your average 3:30 pop track, when encoded as a 320kbps MP3, weighs in at **8.4MB**. On today's computers, where even the cheapest laptop can bring 4GB RAM to the table, keeping this one track in memory wouldn't be too bad. Right?
 
 Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. Would does this involve, you might ask?
 
 * Most audio formats - like MP3 - are heavily compressed. When playing back an MP3, the computer must first transform it into a readily-readable format. This is the *decoding*.
 * For snappy playback, `ALLEGRO_SAMPLE`s are thus decoded before being stored in memory. If they weren't, we'd need to decode them every time we wanted to play them, which would be slow.
-* The decoded format in which the samples are stored in memory will generally be pretty close in structure (and therefore in memory requirements) to a WAV file.
 * If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs are uncompressed, unlike MP3s.
+* It's therefore trivial that the size of the decoded, uncompressed audio data that we're storing in memory is also going to be much larger.
 
 So, when loading your 3:30 track into an `ALLEGRO_SAMPLE`, Allegro will actually be allocating something more like <a href="img/hello-aside-01-streams.png"><strong>37MB</strong> of RAM</a>. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
 
@@ -334,171 +334,53 @@ If only there was an easy way to seamlessly load in a bit of the music at a time
 
 ### Using streams
 
+To have Allegro take care of this whole rigmarole for you, [`al_load_audio_stream`](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream) is your starting point. This returns a pointer to an [`ALLEGRO_AUDIO_STREAM`](https://liballeg.org/a5docs/trunk/audio.html#allegro_audio_stream). Note that this is a totally separate thing from an [`ALLEGRO_SAMPLE`](https://liballeg.org/a5docs/trunk/audio.html#allegro_sample), as they store data very differently.
 
+But alas, where would we be without some beautiful music to play? When assembling this tutorial, we considered plenty of amusingly terrible royalty-free MP3s to force upon you - but, sadly, none quite fitted the bill. This is due in no small part to Allegro **not actually supporting MP3 out of the box** - however, at the time of writing, [implementation is ongoing](https://github.com/liballeg/allegro5/commits/master/addons/acodec/mp3.c).
 
+<small>[\*cough\*](https://www.telegraph.co.uk/technology/2017/05/15/creators-mp3-declare-dead/)</small>
 
-> **TODO**
+Instead, we'll use the far superior [Opus format](http://www.opus-codec.org/). As a demo, its website provides a montage of various music; [download it](audio/music_128kbps.opus) and move it next to your program as `music.opus`.
 
----
-
-So here is the resulting code:
-
-<details>
-<summary>View Code</summary>
+At long last, it's time to actually write some code again. Add this to your initialization code:
 
 ```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <allegro5/allegro5.h>
-#include <allegro5/allegro_font.h>
-#include <allegro5/allegro_primitives.h>
-#include <allegro5/allegro_audio.h>
-#include <allegro5/allegro_acodec.h>
-
-ALLEGRO_PATH   * g_pSoundPath = NULL;    // path to our sound folder
-ALLEGRO_SAMPLE * g_pSound = NULL;        // a pointer to our sample
-
-void must_init(bool test, const char *description)
-{
-    if(test) return;
-
-    printf("couldn't initialize %s\n", description);
-    exit(1);
-}
-
-int main()
-{
-    must_init(al_init(),              "allegro");
-    must_init(al_install_keyboard(),  "keyboard");
-    must_init(al_install_audio(),     "audio");
-    must_init(al_init_acodec_addon(), "audio codec");
-    must_init(al_reserve_samples(5),  "reserve 5 samples");
-
-    // set the soundpath
-    g_pSoundPath = al_get_standard_path(ALLEGRO_RESOURCES_PATH);
-    al_append_path_component(g_pSoundPath, "sound");
-
-    // load the soundfile
-    al_set_path_filename(g_pSoundPath,"sound.wav");
-    g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP));
-    if (g_pSound == NULL)
-    {
-       printf("couldn't load sound");
-       exit(1);
-    }
-
-
-    ALLEGRO_TIMER* timer = al_create_timer(1.0 / 30.0);
-    must_init(timer, "timer");
-
-    ALLEGRO_EVENT_QUEUE* queue = al_create_event_queue();
-    must_init(queue, "queue");
-
-    al_set_new_display_option(ALLEGRO_SAMPLE_BUFFERS, 1, ALLEGRO_SUGGEST);
-    al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
-    al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
-
-    ALLEGRO_DISPLAY* disp = al_create_display(640, 480);
-    must_init(disp, "display");
-
-    ALLEGRO_FONT* font = al_create_builtin_font();
-    must_init(font, "font");
-
-    must_init(al_init_primitives_addon(), "primitives");
-
-    al_register_event_source(queue, al_get_keyboard_event_source());
-    al_register_event_source(queue, al_get_display_event_source(disp));
-    al_register_event_source(queue, al_get_timer_event_source(timer));
-
-    bool done = false;
-    bool redraw = true;
-    ALLEGRO_EVENT event;
-
-    float x, y;
-    x = 100;
-    y = 100;
-
-
-    #define KEY_SEEN     1
-    #define KEY_RELEASED 2
-
-    unsigned char key[ALLEGRO_KEY_MAX];
-    memset(key, 0, sizeof(key));
-
-
-    al_start_timer(timer);
-    while(1)
-    {
-        al_wait_for_event(queue, &event);
-
-        switch(event.type)
-        {
-            case ALLEGRO_EVENT_TIMER:
-                if(key[ALLEGRO_KEY_UP])
-                    y--;
-                if(key[ALLEGRO_KEY_DOWN])
-                    y++;
-                if(key[ALLEGRO_KEY_LEFT])
-                    x--;
-                if(key[ALLEGRO_KEY_RIGHT])
-                    x++;
-
-                if(key[ALLEGRO_KEY_ESCAPE])
-                    done = true;
-
-                if (key[ALLEGRO_KEY_F1] & KEY_RELEASED)
-                   al_play_sample( g_pSound,                //The sample we loaded
-                                   1.0,                     // The volume
-                                   ALLEGRO_AUDIO_PAN_NONE,  // The panning
-                                   1.0,                     // playing speed
-                                   ALLEGRO_PLAYMODE_ONCE,   // play just once
-                                   NULL);                   // pointer to a ALLEGRO_SAMPLE_ID,
-                                                            // not needed in this case
-
-                for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-                    key[i] &= KEY_SEEN;
-
-                redraw = true;
-                break;
-
-            case ALLEGRO_EVENT_KEY_DOWN:
-                key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
-                break;
-            case ALLEGRO_EVENT_KEY_UP:
-                key[event.keyboard.keycode] &= KEY_RELEASED;
-                break;
-
-            case ALLEGRO_EVENT_DISPLAY_CLOSE:
-                done = true;
-                break;
-        }
-
-        if(done)
-            break;
-
-        if(redraw && al_is_event_queue_empty(queue))
-        {
-            al_clear_to_color(al_map_rgb(0, 0, 0));
-            al_draw_textf(font, al_map_rgb(255, 255, 255), 0, 0, 0, "X: %.1f Y: %.1f", x, y);
-            al_draw_filled_rectangle(x, y, x + 10, y + 10, al_map_rgb(255, 0, 0));
-
-            al_flip_display();
-
-            redraw = false;
-        }
-    }
-
-    al_destroy_font(font);
-    al_destroy_display(disp);
-    al_destroy_timer(timer);
-    al_destroy_event_queue(queue);
-
-    return 0;
-}
-
+ALLEGRO_AUDIO_STREAM* music = al_load_audio_stream("music.opus", 2, 2048);
+must_init(music, "music");
+al_set_audio_stream_playmode(ALLEGRO_PLAYMODE_LOOP);
 ```
-</details>
 
-### Epilogue
-All verry nice, but there is a problem here.
-If we keep stuffing all setupcode in the beginning of main() we will end up with a big mess. So the next thing I'll add is a sort of intermezzo about writing some clean setup code. until then...
+So, we can see that [`al_load_audio_stream`](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream) needs a bit more information than [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). We won't go into this here, other than saying that the `2, 2048` parameters refer to the stream's buffers. For more information, [see the docs](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream), but otherwise you'll have to take our word that these values should be fine.
+
+You might recall that we mentioned [play modes](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode) above. Here, we've used [`al_set_audio_stream_playmode`](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_playmode) to specify that the music loops once it's finished, because silence is for the weak.
+
+As per usual, you'll need to destroy it once you're done with it. Add this at the top of your deinitialization code:
+
+```c
+al_destroy_audio_stream(music);
+```
+
+Compile and run. You should notice absolutely nothing is happening. Bamboozled again!
+
+#### Jak's first words
+
+Thankfully, the reason for this isn't overly complicated - though it might not be what you expect. Streams are set to automatically play when they're created, but unlike samples played with [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample), the sound they produce isn't *sent anywhere* by default.
+
+Unbeknownst to you, Allegro has been maintaining two other audio-related types behind your back: [voices](https://liballeg.org/a5docs/trunk/audio.html#allegro_voice) and [mixers](https://liballeg.org/a5docs/trunk/audio.html#allegro_mixer). Mixers in particular can be used for some very useful audio trickery, and though we won't get into their functionality here, we'd recommend reading up on them before creating a full-blown game.
+
+Anyway, all you need to know for now is that you need to ['attach' the stream to a mixer](https://liballeg.org/a5docs/trunk/audio.html#al_attach_audio_stream_to_mixer). Add this to your initialization code:
+
+
+```c
+al_attach_audio_stream_to_mixer(music, al_get_default_mixer());
+```
+
+Compile and run. You'll hopefully be greeted with an eclectic variety of music - and yes, can play elephant noises over it.
+
+Try:
+
+* [Making the music sound like it is played by either chipmunks or giants.](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_speed)
+* Disorienting yourself by [swapping the stream's panning](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_pan) between `-1.0` and `1.0` each frame.
+* Delving into [The Mod Archive](https://modarchive.org/) and making your program play some beautiful tracker music. *(Allegro can play most traditional tracker formats out of the box!)*
+
+---
