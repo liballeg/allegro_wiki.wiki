@@ -12,7 +12,7 @@ We'll start with the easy life.
 
 Firstly, we'll need to link against the **audio** and **audio codecs** addons.
 
-> **Note:** yes, these addons are separate things. We won't go into *why* here, but trust us, it's good that they're like this.
+*Note: yes, these addons are separate things. We won't go into why, but trust us, it's good that they're like this.*
 
 As before, Visual Studio users should enable these addons through the GUI. The rest of you will want to update your compile-and-run commands:
 
