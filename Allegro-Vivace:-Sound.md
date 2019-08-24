@@ -189,14 +189,13 @@ al_play_sample(
 );
 ```
 
-So, plenty of things to mess around with here:
-
 * **Gain**: how loudly to play the sample. `1.0` means the sample will be played at its original power, `0.0` means it'll be silent, and anything above `1.0` will *amplify* the sample. Use this to destroy your users' eardrums without consent, if that's your thing. Also, this isn't technically the same as 'volume'; we won't go into why, but by all means [read up on it](https://www.musicianonamission.com/gain-vs-volume/).
 * **Pan**: your in-car stereo probably calls this 'balance' - yet trivially, this setting pans the sample between your left and right speakers. `0.0` is centered, `-1.0` is fully to the left, and `1.0` is fully to the right.
 * **Speed**: yes, you can make the elephant sound like a mouse with a trumpet if you so choose.
 * **Play mode**: if you like, you can set this to loop the sample - [see the docs](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode). Be warned that with our current setup, this means the sample will *never stop playing*. Consider yourself warned.
 * **Sample ID**: we'll get onto these later.
 
+Before we move on, try messing around with all of these (including the sample ID if you're a big nerd - [read up](https://liballeg.org/a5docs/trunk/audio.html#allegro_sample_id)).
 
 > **TODO**
 
