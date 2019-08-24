@@ -367,8 +367,7 @@ Streams are set to automatically play when they're created, but unlike samples p
 
 Luckily and unbeknownst to you, Allegro has been maintaining two other audio-related types behind your back: [voices](https://liballeg.org/a5docs/trunk/audio.html#allegro_voice) and [mixers](https://liballeg.org/a5docs/trunk/audio.html#allegro_mixer). Mixers in particular can be used for some very useful audio trickery - and though we won't get into their functionality here, we'd recommend reading up on them before creating a full-blown game.
 
-For now, all you need to know is that you need to [attach the stream to a mixer](https://liballeg.org/a5docs/trunk/audio.html#al_attach_audio_stream_to_mixer). Add this to your init code:
-
+For now, all you need to know is that you should [attach the stream to a mixer](https://liballeg.org/a5docs/trunk/audio.html#al_attach_audio_stream_to_mixer). Add this to your init code:
 
 ```c
 al_attach_audio_stream_to_mixer(music, al_get_default_mixer());
