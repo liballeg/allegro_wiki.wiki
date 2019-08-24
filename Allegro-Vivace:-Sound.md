@@ -102,7 +102,7 @@ int main()
         if(redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
-            al_draw_text(font, al_map_rgb(255, 255, 255), 0, 0, 0, "Silence");
+            al_draw_text(font, al_map_rgb(255, 255, 255), 640/2, 480/2, ALLEGRO_ALIGN_CENTER, "Silence");
 
             al_flip_display();
 
@@ -121,7 +121,7 @@ int main()
 </details>
 <br>
 
-Compile and run; you'll agree that it produces no sound yet. Before we get to that, there are a couple of things to notice:
+Compile and run; you'll agree that it produces no sound yet. Before we get to that, there are a couple of things to point out:
 
 ```c
 #include <allegro5/allegro_audio.h>
@@ -136,13 +136,13 @@ must_init(al_init_acodec_addon(), "audio codecs");
 must_init(al_reserve_samples(16), "reserve samples");
 ```
 
-The only thing of note here is the call to [`al_reserve_samples`](https://liballeg.org/a5docs/trunk/audio.html#al_reserve_samples). We'll come back to this in more detail later; for the moment, all you need to know is that we're telling Allegro to expect that we might go so far as to play 16 sounds at once. This might sound excessive, but you haven't seen what's coming next.
+The only thing of note here is the call to [`al_reserve_samples`](https://liballeg.org/a5docs/trunk/audio.html#al_reserve_samples). For the moment, all you need to know is that this tells Allegro to expect that we might play as many as 16 sounds at once. This might sound excessive, but you haven't seen (or heard) what's coming next.
 
 ## Load sample, play sample
 
-Firstly, you'll need a sound to play, which should obviously be [this elephant](http://www.wavsource.com/snds_2018-06-03_5106726768923853/animals/elephant.wav). It's [WavSource](http://www.wavsource.com/)'s finest.
+You'll need a sound to play, which should obviously be [this elephant](http://www.wavsource.com/snds_2018-06-03_5106726768923853/animals/elephant.wav). It's [WavSource](http://www.wavsource.com/)'s finest.
 
-Download it and put it in your program's directory as `elephant.wav`. Once you've done that, loading it is easy enough - we use [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). Add this to your init code:
+Download it and put it in your program's directory as `elephant.wav`. Once you've done that, use [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample) to do just that. Add this to your init code:
 
 ```c
 ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
@@ -155,7 +155,7 @@ Like the rest of stuff we've `create`d or `load`ed, you'll want to `destroy` it 
 al_destroy_sample(elephant);
 ```
 
-We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits. As before, we'll stop that from happening; 'Esc' will be the kill switch.
+We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits. As before, we'll stop that from happening, and 'Esc' will be the kill switch.
 
 So, change the `ALLEGRO_EVENT_KEY_DOWN` case as follows:
 
@@ -182,7 +182,7 @@ Compile and run. Press the E key. Listen to what you've created. Additionally, f
 
 ### Sound engineering primer, part I
 
-You'll probably have noticed that [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample) is what's doing the work here. The sequence of parameters we've given it is a bit cryptic, though - so let's take a look:
+[`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample) is what's doing the work here. The parameters we've given it might look a bit cryptic, so let's explain it:
 
 ```c
 al_play_sample(
@@ -198,10 +198,10 @@ al_play_sample(
 * **Gain**: how loudly to play the sample. `1.0` means the sample will be played at its original power, `0.0` means it'll be silent, and anything above `1.0` will *amplify* the sample. Use this to destroy your users' eardrums without consent, if that's your thing. Also, this isn't technically the same as 'volume'; we won't go into why, but by all means [read up on it](https://www.musicianonamission.com/gain-vs-volume/).
 * **Pan**: your in-car stereo probably calls this 'balance' - yet trivially, this setting pans the sample between your left and right speakers. `0.0` is centered, `-1.0` is fully to the left, and `1.0` is fully to the right.
 * **Speed**: yes, you can make the elephant sound like a mouse with a trumpet if you so choose.
-* **Play mode**: if you like, you can set this to loop the sample - [see the docs](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode). Be warned that with our current setup, this means the sample will *never stop playing*. Consider yourself warned.
-* **Sample ID**: we'll get onto these later.
+* **Play mode**: if you like, you can set this to loop the sample - [see the docs](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode). With our current setup, this means the sample will *never stop playing*. Consider yourself warned.
+* **Sample ID**: you can use these to change the sample's parameters whilst playing it. We won't be doing this here - but if you want to investigate, have a look at [`al_lock_sample_id`](https://liballeg.org/a5docs/trunk/audio.html#al_lock_sample_id).
 
-Before we move on, try messing around with all of these (including the sample ID if you're a big nerd - [read up](https://liballeg.org/a5docs/trunk/audio.html#allegro_sample_id)).
+Before we move on, try messing around with all of these (including the sample ID if you're a big nerd).
 
 Here's a recap:
 
