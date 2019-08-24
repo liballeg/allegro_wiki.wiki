@@ -149,42 +149,55 @@ ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
 must_init(elephant, "elephant");
 ```
 
+We're going to make this play every time the E key is pressed. [Get your towels ready.](https://www.youtube.com/watch?v=avaSdC0QOUM&feature=youtu.be&t=26) At the moment, our program behaves as it did before we tamed the keyboard in the previous section: every key quits the program. As before, we'll stop that from happening; 'Esc' will be the only key that quits the program.
 
-We're going to make this play every time the E key is pressed. 
+So, change the `ALLEGRO_EVENT_KEY_DOWN` case as follows:
+
+```c
+case ALLEGRO_EVENT_KEY_DOWN:
+    if(event.keyboard.keycode == ALLEGRO_KEY_E)
+        al_play_sample(elephant, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
+    else if(event.keyboard.keycode != ALLEGRO_KEY_ESC)
+        break;
+
+// keep the 'display close' case as it was:
+case ALLEGRO_EVENT_DISPLAY_CLOSE:
+    done = true;
+    break;
+```
+
+Also very important: update your call to [`al_draw_text`](https://liballeg.org/a5docs/trunk/font.html#al_draw_text):
+
+```c
+al_draw_text(font, al_map_rgb(255, 255, 255), 640/2, 480/2, ALLEGRO_ALIGN_CENTER, "Knock knock, it's Nelly");
+```
+
+Compile and run. Press the E key. Listen to what you've created. Additionally, for a rapid-fire experience, swap `ALLEGRO_EVENT_KEY_DOWN` for `ALLEGRO_EVENT_KEY_CHAR`.
+
+### Sound engineering primer
+
+You'll probably have noticed that [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample) is what's doing the work here. The sequence of parameters we've given it is a bit cryptic, though - so let's take a look:
+
+```
+al_play_sample(
+    elephant,              // the sample to play
+    1.0,                   // gain (volume)
+    0.0,                   // pan (balance)
+    1.0,                   // speed
+    ALLEGRO_PLAYMODE_ONCE, // play mode
+    NULL                   // sample id
+);
+```
+
+So, plenty of things to play with here:
+
+* **Gain**: the power with which to play the sound. Though your average Joe would just call this 'volume', this isn't *technically* correct; volume goes from 0 to some arbitrary maximum value.
+
 
 > **TODO**
 
 ---
 
-It is also recommended to reserve some samples for simultaneous playback of several sounds.
-```c
-al_reserve_samples(5)
-``` 
-Ofcourse you will need a soundfile (.wav, .mod, etc.) to play. The best way to do this is to create a separate folder/directory in your game project folder and set a path to it.
-```c
-ALLEGRO_PATH   * g_pSoundPath = NULL; //Path to our sound folder
-...
-...
-g_pSoundPath = al_get_standard_path(ALLEGRO_RESOURCES_PATH);
-al_append_path_component(g_pSoundPath, "sound");
-```
-Now g_pSoundPath points to your sound folder. So let's load a sample.
-```c
-ALLEGRO_SAMPLE * g_pSound = NULL;  // a pointer to our sample
-...
-al_set_path_filename(g_pSoundPath,"sound.wav"); 
-g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP)); 
-```
-The sample "sound.wav" is now loaded as a sample and g_pSound points to it.
-we are ready to play the sample with 
-```c
-al_play_sample( g_pSound,                //The sample we loaded
-                1.0,                     // The volume
-                ALLEGRO_AUDIO_PAN_NONE,  // The panning
-                1.0,                     // playing speed
-                ALLEGRO_PLAYMODE_ONCE,   // play just once
-                NULL);                   // pointer to a ALLEGRO_SAMPLE_ID, 
-                                         // not needed in this case
 ```
 So here is the resulting code:
 
