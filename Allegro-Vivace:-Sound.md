@@ -324,13 +324,13 @@ With this in mind: how do we handle longer sounds - specifically music? Your ave
 Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. Would does this involve, you might ask?
 
 * Most audio formats - like MP3 - are heavily compressed. When playing back an MP3, the computer must first transform it into a readily-readable format. This is the *decoding*.
-* For snappy playback, `ALLEGRO_SAMPLE`s are stored, decoded, in memory. If they weren't, we'd need to decode them every time we wanted to play them, which would be slow.
-* This format will generally be pretty close in structure (and therefore in memory requirements) to a WAV file.
-* If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs aren't compressed, like MP3s.
+* For snappy playback, `ALLEGRO_SAMPLE`s are thus decoded before being stored in memory. If they weren't, we'd need to decode them every time we wanted to play them, which would be slow.
+* The decoded format in which the samples are stored in memory will generally be pretty close in structure (and therefore in memory requirements) to a WAV file.
+* If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs are uncompressed, unlike MP3s.
 
-So, actually, when loading your 3:30 track into an ALLEGRO_SAMPLE, Allegro will actually be allocating something more like **37MB** of RAM. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
+So, when loading your 3:30 track into an `ALLEGRO_SAMPLE`, Allegro will actually be allocating something more like **37MB** of RAM. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
 
-If only there was an easy way to load in a bit of the music at a time, play it, discard it, and then move onto the next bit?
+If only there was an easy way to seamlessly load in a bit of the music at a time, decode it, play it, and then move onto the next bit?
 
 ### Using streams
 
