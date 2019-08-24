@@ -6,7 +6,7 @@
 
 Luckily, sound in Allegro 5 is markedly simpler than what this Paul bloke is on about. If you just want to load a sample and play it, your life will be easy. If you want to put the fear of God into your players by creating an all-encompassing orchestral soundscape, juggling lots of samples and music, your life will be a bit more complicated.
 
-We'll start easy. Go grab a beer.
+We'll start with the easy life.
 
 ## Setting things up
 
@@ -132,11 +132,24 @@ You'll probably be getting used to including the header files for the addons we'
 ```c
 must_init(al_install_audio(), "audio");
 must_init(al_init_acodec_addon(), "audio codecs");
+must_init(al_reserve_samples(16), "reserve samples");
 ```
 
-So, nothing too crazy so far - which is rather unsurprising given that the program doesn't actually make any sound yet.
+The only thing of note here is the call to [`al_reserve_samples`](https://liballeg.org/a5docs/trunk/audio.html#al_reserve_samples). We'll come back to this in more detail later; for the moment, all you need to know is that we're telling Allegro to expect that we might go so far as to play 16 sounds at once. This might sound excessive, but you haven't seen what's coming next.
 
 ## Load sample, play sample
+
+Firstly, you'll need a sound to play, which should obviously be [this elephant](http://www.wavsource.com/snds_2018-06-03_5106726768923853/animals/elephant.wav) - [WavSource](http://www.wavsource.com/)'s finest.
+
+Download it and put it in your program's directory as `elephant.wav`. Once you've done that, loading it is easy enough:
+
+```c
+ALLEGRO_SAMPLE* elephant = al_load_sample("elephant.wav");
+must_init(elephant, "elephant");
+```
+
+
+We're going to make this play every time the E key is pressed. 
 
 > **TODO**
 
