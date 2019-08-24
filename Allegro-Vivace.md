@@ -7,7 +7,7 @@
 1. [[Graphics|Allegro Vivace: Graphics]]
 1. [[Input|Allegro Vivace: Input]]
 1. [[Sound|Allegro Vivace: Sound]]
-1. [[Structuring your program|Allegro Vivace: Structuring an Allegro 5 program]]
+1. [[Code structure|Allegro Vivace: Code structure]]
 1. [[Gameplay|Allegro Vivace: Gameplay]]
 1. [[Epilogue|Allegro Vivace: Epilogue]]
 
