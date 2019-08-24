@@ -503,4 +503,4 @@ And on the subject of simple games... shall we make one?
 
 ...eh, maybe in a bit.
 
-[[Code structure ▶|Allegro Vivace: Code structure]]
+[[Advanced game structure ▶|Allegro Vivace: Advanced game structure]]
