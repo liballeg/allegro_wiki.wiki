@@ -349,9 +349,9 @@ must_init(music, "music");
 al_set_audio_stream_playmode(music, ALLEGRO_PLAYMODE_LOOP);
 ```
 
-So, we can see that [`al_load_audio_stream`](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream) needs a bit more information than [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). The latter parameters (`2, 2048`) refer to the stream's **buffers**: the memory areas where the music will be stored as it is streamed. For more information, [see the docs](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream).
+[`al_load_audio_stream`](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream) demands more info from you than [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). The latter parameters (`2, 2048`) refer to the stream's **buffers**: the memory areas where the music will be stored as it is streamed. For more information, [see the docs](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream).
 
-You might recall that we mentioned [play modes](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode) above. Here, we've used [`al_set_audio_stream_playmode`](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_playmode) to specify that the music loops, because silence is for the weak.
+You might recall the [play modes](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode) from earlier. Here, we've used [`al_set_audio_stream_playmode`](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_playmode) to specify that the music loops, because silence is for the weak.
 
 As per usual, you'll need to destroy it once you're done with it. Add this at the top of your deinitialization code:
 
