@@ -330,7 +330,7 @@ Well: even if your game did only need to play this one piece of music, we haven'
 
 So, when loading your 3:30 track into an `ALLEGRO_SAMPLE`, Allegro will actually be allocating something more like <a href="img/hello-aside-01-streams.png"><strong>37MB</strong> of RAM</a>. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
 
-If only there was an easy way to seamlessly load in a bit of the music at a time, decode it, play it, and then move onto the next bit?
+If only there was an easy way to seamlessly load in a bit of the music at a time, decode it, play it, and then move onto the next bit? That way, we'd only have to store a small part of the track in memory at any given time! Great? Great. Streaming audio lets you do this.
 
 ### Using streams
 
@@ -350,9 +350,9 @@ must_init(music, "music");
 al_set_audio_stream_playmode(ALLEGRO_PLAYMODE_LOOP);
 ```
 
-So, we can see that [`al_load_audio_stream`](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream) needs a bit more information than [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). We won't go into this here, other than saying that the `2, 2048` parameters refer to the stream's buffers. For more information, [see the docs](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream), but otherwise you'll have to take our word that these values should be fine.
+So, we can see that [`al_load_audio_stream`](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream) needs a bit more information than [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample). The latter parameters (`2, 2048`) refer to the stream's **buffers**: the memory areas where the music will be stored as it is streamed. For more information, [see the docs](https://liballeg.org/a5docs/trunk/audio.html#al_load_audio_stream).
 
-You might recall that we mentioned [play modes](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode) above. Here, we've used [`al_set_audio_stream_playmode`](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_playmode) to specify that the music loops once it's finished, because silence is for the weak.
+You might recall that we mentioned [play modes](https://liballeg.org/a5docs/trunk/audio.html#allegro_playmode) above. Here, we've used [`al_set_audio_stream_playmode`](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_playmode) to specify that the music loops, because silence is for the weak.
 
 As per usual, you'll need to destroy it once you're done with it. Add this at the top of your deinitialization code:
 
@@ -360,15 +360,15 @@ As per usual, you'll need to destroy it once you're done with it. Add this at th
 al_destroy_audio_stream(music);
 ```
 
-Compile and run. You should notice absolutely nothing is happening. Bamboozled again!
+Compile and run. You should notice absolutely nothing is playing. Bamboozled again!
 
 #### Jak's first words
 
-Thankfully, the reason for this isn't overly complicated - though it might not be what you expect. Streams are set to automatically play when they're created, but unlike samples played with [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample), the sound they produce isn't *sent anywhere* by default.
+Streams are set to automatically play when they're created, but unlike samples played with [`al_play_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_play_sample), the sound they produce isn't *sent anywhere* by default.
 
-Unbeknownst to you, Allegro has been maintaining two other audio-related types behind your back: [voices](https://liballeg.org/a5docs/trunk/audio.html#allegro_voice) and [mixers](https://liballeg.org/a5docs/trunk/audio.html#allegro_mixer). Mixers in particular can be used for some very useful audio trickery, and though we won't get into their functionality here, we'd recommend reading up on them before creating a full-blown game.
+Luckily and unbeknownst to you, Allegro has been maintaining two other audio-related types behind your back: [voices](https://liballeg.org/a5docs/trunk/audio.html#allegro_voice) and [mixers](https://liballeg.org/a5docs/trunk/audio.html#allegro_mixer). Mixers in particular can be used for some very useful audio trickery - and though we won't get into their functionality here, we'd recommend reading up on them before creating a full-blown game.
 
-Anyway, all you need to know for now is that you need to ['attach' the stream to a mixer](https://liballeg.org/a5docs/trunk/audio.html#al_attach_audio_stream_to_mixer). Add this to your initialization code:
+For now, all you need to know is that you need to [attach the stream to a mixer](https://liballeg.org/a5docs/trunk/audio.html#al_attach_audio_stream_to_mixer). Add this to your initialization code:
 
 
 ```c
@@ -377,6 +377,10 @@ al_attach_audio_stream_to_mixer(music, al_get_default_mixer());
 
 Compile and run. You'll hopefully be greeted with an eclectic variety of music - and yes, can play elephant noises over it.
 
+Here's a recap:
+
+> **TODO**
+
 Try:
 
 * [Making the music sound like it is played by either chipmunks or giants.](https://liballeg.org/a5docs/trunk/audio.html#al_set_audio_stream_speed)
@@ -384,3 +388,11 @@ Try:
 * Delving into [The Mod Archive](https://modarchive.org/) and making your program play some beautiful tracker music. *(Allegro can play most traditional tracker formats out of the box!)*
 
 ---
+
+Once again, we've Covered A Lot Of Ground And Yet Barely Scratched The Surface™ - though especially in the case of Allegro's audio, it's worth digging deeper and finding out how things work under the hood, so please [go right ahead](https://liballeg.org/a5docs/trunk/audio.html). That said, the configuration we have here is fine for simpler games.
+
+And on the subject of simple games... shall we make one?
+
+...eh, maybe in a bit.
+
+[[Code structure ▶|Allegro Vivace: Code structure]]
