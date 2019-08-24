@@ -313,26 +313,34 @@ int main()
 
 ## Streams
 
-When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample), we loaded `elephant.wav` into memory in its entirety and *kept it there*. Most game sound effects aren't too long - probably a few seconds at most - so, provided you don't have too many, it's often more than reasonable to load absolutely all of them into memory when your program starts, and leave them there until it quits.
+*Note: those of you who don't need convincing that streams are useful and cool should just [skip ahead to the code](#using-streams). This section is mainly education on why we use them.*
 
 ### Why bother streaming?
 
-With this in mind, you can guess where we're heading next: how do we handle longer sounds? Specifically music: your average 3:30 pop track, when encoded as a 320kbps MP3, weighs in at 8.4MB. On today's computers, where even the cheapest laptop brings 4GB RAM to the table, keeping this one track in memory wouldn't be too bad. Right?
+When we called [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample), we loaded `elephant.wav` into memory in its entirety and kept it there. Most game sound effects aren't too long - probably a few seconds at most - so, provided you don't have too many, it's often more than reasonable to load absolutely all of them into memory when your program starts, and leave them there until it quits.
 
-Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. This throws up some problems:
+With this in mind: how do we handle longer sounds - specifically music? Your average 3:30 pop track, when encoded as a 320kbps MP3, weighs in at **8.4MB**. On today's computers, where even the cheapest laptop brings 4GB RAM to the table, keeping this one track in memory wouldn't be too bad. Right?
 
-* For snappy playback, samples need to be stored in a readily-readable format in memory.
+Well: even if your game did only need to play this one piece of music, we haven't considered how much space it'll occupy once it's *decoded*. Would does this involve, you might ask?
+
+* Most audio formats - like MP3 - are heavily compressed. When playing back an MP3, the computer must first transform it into a readily-readable format. This is the *decoding*.
+* For snappy playback, `ALLEGRO_SAMPLE`s are stored, decoded, in memory. If they weren't, we'd need to decode them every time we wanted to play them, which would be slow.
 * This format will generally be pretty close in structure (and therefore in memory requirements) to a WAV file.
 * If you've ever converted an MP3 to WAV, you'll probably have noted the crazy increase in size; this is because WAVs aren't compressed, like MP3s.
 
-So, actually, when loading your 3:30 track into an ALLEGRO_SAMPLE, Allegro will actually be allocating something like 37MB of memory. Scale this up to multiple tracks, and you're into the *hundreds* of megabytes. Things aren't looking so fresh now.
+So, actually, when loading your 3:30 track into an ALLEGRO_SAMPLE, Allegro will actually be allocating something more like **37MB** of RAM. Scale this up to multiple tracks, and you're easily into the *hundreds* of megabytes; safe to say that things aren't looking so fresh now.
+
+If only there was an easy way to load in a bit of the music at a time, play it, discard it, and then move onto the next bit?
+
+### Using streams
+
+
 
 
 > **TODO**
 
 ---
 
-```
 So here is the resulting code:
 
 <details>
@@ -365,14 +373,14 @@ int main()
     must_init(al_install_audio(),     "audio");
     must_init(al_init_acodec_addon(), "audio codec");
     must_init(al_reserve_samples(5),  "reserve 5 samples");
-    
+
     // set the soundpath
     g_pSoundPath = al_get_standard_path(ALLEGRO_RESOURCES_PATH);
     al_append_path_component(g_pSoundPath, "sound");
 
     // load the soundfile
-    al_set_path_filename(g_pSoundPath,"sound.wav"); 
-    g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP)); 
+    al_set_path_filename(g_pSoundPath,"sound.wav");
+    g_pSound  = al_load_sample(al_path_cstr(g_pSoundPath, ALLEGRO_NATIVE_PATH_SEP));
     if (g_pSound == NULL)
     {
        printf("couldn't load sound");
@@ -444,8 +452,8 @@ int main()
                                    ALLEGRO_AUDIO_PAN_NONE,  // The panning
                                    1.0,                     // playing speed
                                    ALLEGRO_PLAYMODE_ONCE,   // play just once
-                                   NULL);                   // pointer to a ALLEGRO_SAMPLE_ID, 
-                                                            // not needed in this case 
+                                   NULL);                   // pointer to a ALLEGRO_SAMPLE_ID,
+                                                            // not needed in this case
 
                 for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
                     key[i] &= KEY_SEEN;
@@ -490,12 +498,7 @@ int main()
 
 ```
 </details>
- 
+
 ### Epilogue
 All verry nice, but there is a problem here.
 If we keep stuffing all setupcode in the beginning of main() we will end up with a big mess. So the next thing I'll add is a sort of intermezzo about writing some clean setup code. until then...
-
-
-
-
-
