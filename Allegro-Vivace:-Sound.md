@@ -140,7 +140,7 @@ The only thing of note here is the call to [`al_reserve_samples`](https://liball
 
 ## Load sample, play sample
 
-You'll need a sound to play, which should obviously be [this elephant](http://www.wavsource.com/snds_2018-06-03_5106726768923853/animals/elephant.wav). It's [WavSource](http://www.wavsource.com/)'s finest.
+You'll need a sound to play, which should obviously be [this elephant](audio/elephant.wav). It's [WavSource](http://www.wavsource.com/)'s finest.
 
 Download it and put it in your program's directory as `elephant.wav`. Once you've done that, use [`al_load_sample`](https://liballeg.org/a5docs/trunk/audio.html#al_load_sample) to do just that. Add this to your init code:
 
