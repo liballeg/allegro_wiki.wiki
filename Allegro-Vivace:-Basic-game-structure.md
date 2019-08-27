@@ -275,7 +275,7 @@ int main()
     ALLEGRO_EVENT event;
 
     al_start_timer(timer);
-    while(!done)
+    while(1)
     {
         al_wait_for_event(queue, &event);
 
@@ -291,7 +291,10 @@ int main()
                 done = true;
                 break;
         }
-        
+
+        if(done)
+            break;
+
         if(redraw && al_is_event_queue_empty(queue))
         {
             al_clear_to_color(al_map_rgb(0, 0, 0));
