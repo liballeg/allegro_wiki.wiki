@@ -27,7 +27,6 @@ This tutorial is based on an ancient (but brilliant) tutorial of the same name, 
 
 *Allegro*, as you may know, is also a musical tempo marking - meaning *fast, quick, lively*. *Vivace* (vee-vah-chay) is the tempo marking just above *allegro*, and *allegro vivace* is even faster. You might see where we're going with this...
 </details>
-<br>
 
 The conductor is now raising his baton, so you should probably click the below link.
 
