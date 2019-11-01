@@ -43,6 +43,8 @@ Now we just register our handler : ``al_register_assert_handler(CrashAndBurn);``
 
 And voila, now when we run our program in a debugger, and allegro triggers an assert, the debugger catches the crash and we can get a backtrace!
 
+If your game only supports Windows, you can also use Windows-specific function [__debugbreak](https://docs.microsoft.com/en-us/cpp/intrinsics/debugbreak) to acheive same result without dividing by zero.
+
 ### Debugging with GDB
 
 This section soon to come!
