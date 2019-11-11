@@ -7,7 +7,6 @@
 1. [[Graphics|Allegro Vivace: Graphics]]
 1. [[Input|Allegro Vivace: Input]]
 1. [[Sound|Allegro Vivace: Sound]]
-1. [[Advanced game structure|Allegro Vivace: Advanced game structure]]
 1. [[Gameplay|Allegro Vivace: Gameplay]]
 1. [[Epilogue|Allegro Vivace: Epilogue]]
 
