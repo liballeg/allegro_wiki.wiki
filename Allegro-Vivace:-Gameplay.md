@@ -6,7 +6,7 @@ The hour is late. The skies grow dark; the people grow restless. Brother pitted 
 
 ## Setting things up (again)
 
-We're going to be using things we've learnt from all of the previous sections, along with a couple of new tricks. Before any of this, though, we're going to strip back our code once more:
+We're going to be using things we've learnt from all of the previous sections, along with a couple of new tricks. Before any of this, though, we're going to strip back our code once more - albeit retaining all of the addons we've used previously:
 
 <details>
 <summary>View source</summary>
