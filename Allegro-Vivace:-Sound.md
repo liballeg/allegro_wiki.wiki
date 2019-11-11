@@ -501,6 +501,4 @@ Once again, we've Covered A Lot Of Ground And Yet Barely Scratched The Surface�
 
 And on the subject of simple games... shall we make one?
 
-...eh, maybe in a bit.
-
-[[Advanced game structure ▶|Allegro Vivace: Advanced game structure]]
+[[Gameplay ▶|Allegro Vivace: Gameplay]]
