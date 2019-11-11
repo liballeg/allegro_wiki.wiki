@@ -1,4 +1,4 @@
-> **Incomplete:** 'Advanced game structure' and 'Gameplay' still todo.
+> **Incomplete:** 'Gameplay' is WIP; 'Epilogue' needs proofreading.
 
 ### Contents
 
