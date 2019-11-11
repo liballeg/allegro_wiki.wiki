@@ -19,6 +19,7 @@ We're going to be using things we've learnt from all of the previous sections, a
 #include <allegro5/allegro_primitives.h>
 #include <allegro5/allegro_audio.h>
 #include <allegro5/allegro_acodec.h>
+#include <allegro5/allegro_image.h>
 
 void must_init(bool test, const char *description)
 {
