@@ -131,7 +131,15 @@ To summarize:
 * The image, primitives, font and audio addons are back, but we're not loading any images or audio into our program just yet.
 * We're back to using the [["better method"|Allegro Vivace: Input#a-better-method]] of handling keyboard input, to make sure we never miss a keypress between frames.
 
+With this, we're actually in a good place to start coding our gameplay. There is *one* more thing to do, though:
 
+```c
+ALLEGRO_TIMER* timer = al_create_timer(1.0 / 60.0);
+```
+
+Increase your FPS to 60. You won't be pulling your punches from now on.
+
+## 
 
 > **TODO**
 
