@@ -137,7 +137,7 @@ With this, we're actually in a good place to start coding our gameplay. There is
 ALLEGRO_TIMER* timer = al_create_timer(1.0 / 60.0);
 ```
 
-Increase your FPS to 60. You won't be pulling your punches from now on.
+Increase your FPS to 60. No more half measures.
 
 ## 
 
