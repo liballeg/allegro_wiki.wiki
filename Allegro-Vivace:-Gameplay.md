@@ -56,7 +56,7 @@ int main()
 
     must_init(al_install_audio(), "audio");
     must_init(al_init_acodec_addon(), "audio codecs");
-    must_init(al_reserve_samples(16), "reserve samples");
+    must_init(al_reserve_samples(32), "reserve samples");
 
     al_register_event_source(queue, al_get_keyboard_event_source());
     al_register_event_source(queue, al_get_display_event_source(disp));
@@ -125,6 +125,13 @@ int main()
 ```
 </details>
 <br>
+
+To summarize:
+
+* The image, primitives, font and audio addons are back, but we're not loading any images or audio into our program just yet.
+* We're back to using the [["better method"|Allegro Vivace: Input#a-better-method]] of handling keyboard input, to make sure we never miss a keypress between frames.
+
+
 
 > **TODO**
 
