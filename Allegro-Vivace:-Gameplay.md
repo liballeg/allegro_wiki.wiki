@@ -139,7 +139,7 @@ ALLEGRO_TIMER* timer = al_create_timer(1.0 / 60.0);
 
 Increase your FPS to 60. No more half measures.
 
-## 
+## The trial of boxes
 
 > **TODO**
 
