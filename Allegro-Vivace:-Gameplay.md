@@ -4,7 +4,13 @@
 
 The hour is late. The skies grow dark; the people grow restless. Brother pitted against brother. A nation at war. The rise of a hero. Also, you'll be programming a game now.
 
-## Lighting the Beacons
+## The Lighting of the Beacons
+
+The plan is to create a simple space shooter which increases in difficulty the longer it's played.
+
+Back in the days of Allegro version 4, the first port of call for your average aspiring DOS game programmer would be the demo game that came with the library - and as it happens, we're going to make something quite similar.
+
+*If you're interested, gameplay footage of the old demo has [found its way onto YouTube](https://www.youtube.com/watch?v=vKtf6b5I6To).*
 
 We're going to be using things we've learnt from all of the previous sections, along with a couple of new tricks. Before any of this, though, we're going to strip back our code once more - albeit retaining all of the addons we've used previously:
 
@@ -139,15 +145,27 @@ ALLEGRO_TIMER* timer = al_create_timer(1.0 / 60.0);
 
 Increase your FPS to 60. No more half measures.
 
-> **TODO**
+## The Hero's Welcome
 
-## The Trial of Boxes
+We're now going to bring back our old friend: the red box. The up/down/left/right keyboard movement we gave it is exactly what we need to get the player's spaceship moving around the screen.
 
-## The Great Calamity
+> **TODO:** adapt code for box
 
 ## The Empowerment of the Ancient Symbols
 
+> Load sprites
+
+## The Great Calamity
+
+> Introduce aliens
+
+## The Trial of Boxes
+
+> Collision detection
+
 ## The Reunification of Spirits
+
+> Polishing: stars etc.
 
 ---
 
