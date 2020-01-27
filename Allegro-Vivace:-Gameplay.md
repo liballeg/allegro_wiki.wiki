@@ -4,15 +4,14 @@
 
 The hour is late. The skies grow dark; the people grow restless. Brother pitted against brother. A nation at war. The rise of a hero. Also, you'll be programming a game now.
 
-## The Lighting of the Beacons
+> **TODO 2020-01-27:** add foreward from other laptop
 
-The plan is to create a simple space shooter which increases in difficulty the longer it's played.
+So, while we'll be putting everything into a single file here, this really is the limit.
 
-Back in the days of Allegro version 4, the first port of call for your average aspiring DOS game programmer would be the demo game that came with the library - and as it happens, we're going to make something quite similar.
+We'll get started now. The first bit shouldn't surprise you too much:
 
-*If you're interested, gameplay footage of the old demo has [found its way onto YouTube](https://www.youtube.com/watch?v=vKtf6b5I6To).*
 
-We're going to be using things we've learnt from all of the previous sections, along with a couple of new tricks. Before any of this, though, we're going to strip back our code once more - albeit retaining all of the addons we've used previously:
+## Headers
 
 <details>
 <summary>View source</summary>
@@ -26,6 +25,24 @@ We're going to be using things we've learnt from all of the previous sections, a
 #include <allegro5/allegro_audio.h>
 #include <allegro5/allegro_acodec.h>
 #include <allegro5/allegro_image.h>
+```
+
+</details>
+<br>
+
+We'll using every addon we've come across so far. That's all there is to say here.
+
+
+## General stuff
+
+Time for some global variables and helper functions:
+
+<details>
+<summary>View source</summary>
+
+```c
+long frames;
+long score;
 
 void must_init(bool test, const char *description)
 {
@@ -35,137 +52,82 @@ void must_init(bool test, const char *description)
     exit(1);
 }
 
-int main()
+int between(int lo, int hi)
 {
-    must_init(al_init(), "allegro");
-    must_init(al_install_keyboard(), "keyboard");
+    return lo + (rand() % (hi - lo));
+}
 
-    ALLEGRO_TIMER* timer = al_create_timer(1.0 / 30.0);
-    must_init(timer, "timer");
+float between_f(float lo, float hi)
+{
+    return lo + ((float)rand() / (float)RAND_MAX) * (hi - lo);
+}
 
-    ALLEGRO_EVENT_QUEUE* queue = al_create_event_queue();
-    must_init(queue, "queue");
+bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2)
+{
+    if(ax1 > bx2) return false;
+    if(ax2 < bx1) return false;
+    if(ay1 > by2) return false;
+    if(ay2 < by1) return false;
 
-    al_set_new_display_option(ALLEGRO_SAMPLE_BUFFERS, 1, ALLEGRO_SUGGEST);
-    al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
-    al_set_new_bitmap_flags(ALLEGRO_MIN_LINEAR | ALLEGRO_MAG_LINEAR);
-
-    ALLEGRO_DISPLAY* disp = al_create_display(640, 480);
-    must_init(disp, "display");
-
-    must_init(al_init_image_addon(), "image");
-
-    ALLEGRO_FONT* font = al_create_builtin_font();
-    must_init(font, "font");
-
-    must_init(al_init_primitives_addon(), "primitives");
-
-    must_init(al_install_audio(), "audio");
-    must_init(al_init_acodec_addon(), "audio codecs");
-    must_init(al_reserve_samples(32), "reserve samples");
-
-    al_register_event_source(queue, al_get_keyboard_event_source());
-    al_register_event_source(queue, al_get_display_event_source(disp));
-    al_register_event_source(queue, al_get_timer_event_source(timer));
-
-    bool done = false;
-    bool redraw = true;
-    ALLEGRO_EVENT event;
-
-    #define KEY_SEEN     1
-    #define KEY_RELEASED 2
-    unsigned char key[ALLEGRO_KEY_MAX];
-    memset(key, 0, sizeof(key));
-
-    al_start_timer(timer);
-    while(1)
-    {
-        al_wait_for_event(queue, &event);
-
-        switch(event.type)
-        {
-            case ALLEGRO_EVENT_TIMER:
-                // game logic goes here.
-
-                if(key[ALLEGRO_KEY_ESCAPE])
-                    done = true;
-
-                for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-                    key[i] &= KEY_SEEN;
-
-                redraw = true;
-                break;
-
-            case ALLEGRO_EVENT_KEY_DOWN:
-                key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
-                break;
-            case ALLEGRO_EVENT_KEY_UP:
-                key[event.keyboard.keycode] &= KEY_RELEASED;
-                break;
-
-            case ALLEGRO_EVENT_DISPLAY_CLOSE:
-                done = true;
-                break;
-        }
-
-        if(done)
-            break;
-
-        if(redraw && al_is_event_queue_empty(queue))
-        {
-            al_clear_to_color(al_map_rgb(0, 0, 0));
-
-            al_flip_display();
-
-            redraw = false;
-        }
-    }
-
-    al_destroy_font(font);
-    al_destroy_display(disp);
-    al_destroy_timer(timer);
-    al_destroy_event_queue(queue);
-
-    return 0;
+    return true;
 }
 ```
+
 </details>
 <br>
 
-To summarize:
-
-* The image, primitives, font and audio addons are back, but we're not loading any images or audio into our program just yet.
-* We're back to using the [["better method"|Allegro Vivace: Input#a-better-method]] of handling keyboard input, to make sure we never miss a keypress between frames.
-
-With this, we're actually in a good place to start coding our gameplay. There is *one* more thing to do, though:
+Other than the usual `must_init`, this is where things start getting interesting. Firstly:
 
 ```c
-ALLEGRO_TIMER* timer = al_create_timer(1.0 / 60.0);
+long frames;
+long score;
 ```
 
-Increase your FPS to 60. No more half measures.
+Seems we'll be keeping track of the player's score for a start, but we'll also be counting the total number of frames that have elapsed. There are a few reasons for this! (but we'll get to that later.)
 
-## The Hero's Welcome
+### Randomness
 
-We're now going to bring back our old friend: the red box. The up/down/left/right keyboard movement we gave it is exactly what we need to get the player's spaceship moving around the screen.
+```c
+int between(int lo, int hi)
+{
+    return lo + (rand() % (hi - lo));
+}
 
-> **TODO:** adapt code for box
+float between_f(float lo, float hi)
+{
+    return lo + ((float)rand() / (float)RAND_MAX) * (hi - lo);
+}
+```
 
-## The Empowerment of the Ancient Symbols
+We've defined a cheeky couple of functions here to get random numbers within a given range. We'll be using these a lot!
 
-> Load sprites
+On a more general note, randomness in games is very important - Game Maker's Toolkit has a [video on the subject](https://youtu.be/dwI5b-wRLic) that's worth a watch.
 
-## The Great Calamity
+### Collision detection
 
-> Introduce aliens
+```c
+bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2)
+{
+    if(ax1 > bx2) return false;
+    if(ax2 < bx1) return false;
+    if(ay1 > by2) return false;
+    if(ay2 < by1) return false;
 
-## The Trial of Boxes
+    return true;
+}
+```
 
-> Collision detection
+If you've gone anywhere near games development, you'll know well of the nightmare that is [collision detection](https://en.wikipedia.org/wiki/Collision_detection#Video_games). To the uninitiated, collision detection is just that: the mechanism by which we know whether two on-screen objects are colliding. Generally, it's a pain. We are thus going to keep this quick.
 
-## The Reunification of Spirits
+The simplest way of implementing collision detection is by using *bounding boxes*. If you've come across the term 'hitbox' in gaming, this is its origin; we consider boxes drawn around the two objects we want to check for collision, and then we consider whether the boxes overlap.
 
-> Polishing: stars etc.
+The `collide` function does just that. Given two boxes `a` and `b`, with their corresponding top-left (`x1`, `y1`) and bottom-right (`x2`, `y2`) points, it first aims to prove that the boxes *aren't* overlapping.
+
+We can check this mathematically by considering whether any edge of box `a` is outside of its opposing edge on box `b`. If this is the case (for any of the edges), the boxes aren't overlapping. Otherwise, we have a collision.
+
+If this sounds confusing, don't force yourself to understand it just yet - especially if you've never looked at collision detection before! Come back to it later on; we've got more important stuff to do.
+
+> **TODO**
 
 ---
 
