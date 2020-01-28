@@ -4,9 +4,23 @@
 
 The hour is late. The skies grow dark; the people grow restless. Brother pitted against brother. A nation at war. The rise of a hero. Also, you'll be programming a game now.
 
-> **TODO 2020-01-27:** add foreward from other laptop
+To be precise, you'll be making a space shooter. These are generally a good choice for a first game because it's <small>*kinda*</small> easy to program a system things move around the screen and shoot at each other - but, if you want to extend the system to make it [ludicrously complex](https://en.wikipedia.org/wiki/Shoot_%27em_up#Bullet_hell_and_niche_appeal), you can go right ahead later on. (provided you've not flipped your desk by then.)
 
-So, while we'll be putting everything into a single file here, this really is the limit.
+## Achtung, kid.
+
+Just so you're aware, things are about to kick up a gear. We're going to be using everything we've learnt so far - in addition to a fair amount of new stuff - to make a program that has a multitude of responsibilities. For our (relatively simple) game, we'll be ending up with **just shy of 1,000 lines of code** and so - in order to keep things simple - we're going to talk through the code top-to-bottom, rather than adding snippets here and there.
+
+### How we'll do this
+
+Make a new `main.c` file. As we progress, copy & paste each block of code in the *View Source* dropdowns into your file. Then, read what we've written about that code.
+
+### Files'r'us
+
+This actually brings us onto the more general point of how to structure large C/C++ programs: you should split them up into multiple files, because big files can be quite easy to get lost in.
+
+If you've not dabbled in this art, see [this Stack Overflow question](https://stackoverflow.com/q/5128664/1993313) for an example; we won't go any further into it here, as we'll still be putting all of our code into a single file. This really is the limit though!
+
+---
 
 We'll get started now. The first bit shouldn't surprise you too much:
 
