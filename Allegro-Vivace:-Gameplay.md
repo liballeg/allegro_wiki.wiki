@@ -236,11 +236,87 @@ void disp_post_draw()
 
 </details>
 
-Back near the beginning of this tutorial, you may recall that we mentioned that our program's window is pretty small - especially if you're using a retina display.
+Back near the beginning of this tutorial, we mentioned that our program's window is pretty small - especially if you're using a retina display - and that we'd sort this out later.
 
-So, while we set up our `ALLEGRO_DISPLAY` above, we finally got around to dealing with this.
+We've finally dealt with this problem in the above code. It's now possible to **scale up** the display - giving us a nice pixelated look.
 
-*nb. there's more discussion of this on the [[Resolution Independence]] article.
+*If you're interested, there's an in-depth discussion of this on the [[Resolution Independence]] article.*
+
+### How it works
+
+We start by defining some kooky-lookin' constants:
+
+```c
+#define BUFFER_W 320
+#define BUFFER_H 240
+
+#define DISP_SCALE 2
+#define DISP_W (BUFFER_W * DISP_SCALE)
+#define DISP_H (BUFFER_H * DISP_SCALE)
+```
+
+The `BUFFER` we're referring to here has a relatively small size: 320x240. Regardless of the size of the player's screen, this is the size of the play area we want to present to them:
+
+<p align="center">
+[[img/hello-10-unscaled.png]]
+</p>
+
+Next, we define our `DISP`lay's size as a multiple of `BUFFER_W` and `BUFFER_H`. We then initialize both the display and this mysterious `BUFFER` in the `disp_init` function:
+
+```c
+ALLEGRO_DISPLAY* disp;
+ALLEGRO_BITMAP* buffer;
+
+void disp_init()
+{
+    disp = al_create_display(DISP_W, DISP_H);
+    must_init(disp, "display");
+
+    buffer = al_create_bitmap(BUFFER_W, BUFFER_H);
+    must_init(buffer, "bitmap buffer");
+}
+
+void disp_deinit()
+{
+    al_destroy_bitmap(buffer);
+    al_destroy_display(disp);
+}
+```
+
+The last time we created an `ALLEGRO_BITMAP`, we used the image addon. This time, not so! We've just gone ahead and created one with nothing in particular on it. <small>Yet.</small>
+
+And, like the lawful neutrals we are, we've also added a `display_deinit` ('display deinitialize') function to destroy these before the program ends.
+
+Now comes the kicker:
+
+```c
+void disp_pre_draw()
+{
+    al_set_target_bitmap(buffer);
+}
+
+void disp_post_draw()
+{
+    al_set_target_backbuffer(disp);
+    al_draw_scaled_bitmap(buffer, 0, 0, BUFFER_W, BUFFER_H, 0, 0, DISP_W, DISP_H, 0);
+
+    al_flip_display();
+}
+```
+
+We're going to call these functions before and after we draw a frame. Here's what's going on:
+
+* [`al_set_target_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_set_target_bitmap) tells Allegro that we want to draw to our `buffer` rather than to the screen.
+  * Yes, this is something you can do.
+* Later on, [`al_set_target_backbuffer`](https://liballeg.org/a5docs/trunk/graphics.html#al_set_target_backbuffer) tells Allegro that we want to draw to the screen again.
+* We then use [`al_draw_scaled_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_scaled_bitmap) to scale up our small `buffer` to fill the screen.
+* We then [`al_flip_display`](https://liballeg.org/a5docs/trunk/display.html#al_flip_display) as per usual.
+
+### Show me!
+
+Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will be scaled up to fill a 640x480 screen:
+
+[[img/hello-11-scaled.png]]
 
 > **TODO**
 
