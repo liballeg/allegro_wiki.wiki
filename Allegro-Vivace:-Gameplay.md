@@ -314,9 +314,321 @@ We're going to call these functions before and after we draw a frame. Here's wha
 
 ### Show me!
 
-Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will be scaled up to fill a 640x480 screen:
+Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will be scaled up to fill a 640x480 window:
 
 [[img/hello-11-scaled.png]]
+
+### Why do we need `buffer`?
+
+The simple answer is: *you can't draw a bitmap to itself.*
+
+In we *could* do that, we could create an `ALLEGRO_DISPLAY` of any size we liked, draw our play area in the top-left corner, then scale-up the display's [backbuffer](https://liballeg.org/a5docs/trunk/display.html#al_get_backbuffer) onto itself.
+
+Unfortunately, this isn't possible, and as a result, you've had to sit through this explanation. Sorry again.
+
+
+## Keyboard stuff
+
+<details>
+<summary>View source</summary>
+
+```c
+#define KEY_SEEN     1
+#define KEY_RELEASED 2
+unsigned char key[ALLEGRO_KEY_MAX];
+
+void keyboard_init()
+{
+    memset(key, 0, sizeof(key));
+}
+
+void keyboard_update(ALLEGRO_EVENT* event)
+{
+    switch(event->type)
+    {
+        case ALLEGRO_EVENT_TIMER:
+            for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
+                key[i] &= KEY_SEEN;
+            break;
+
+        case ALLEGRO_EVENT_KEY_DOWN:
+            key[event->keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+            break;
+        case ALLEGRO_EVENT_KEY_UP:
+            key[event->keyboard.keycode] &= KEY_RELEASED;
+            break;
+    }
+}
+```
+
+</details>
+
+A relief for us both, as there's basically nothing new here:
+
+* We've used the 'right way' of doing keyboard input, [[as discussed earlier|Allegro Vivace: Input]].
+* We'll be calling `keyboard_update` once per game logic loop to make sure the keys are updated.
+
+
+## Come out, ye sprites!
+
+Remember that `spritesheet.png` you downloaded? Time to put it to good use. Be warned, this is a big'un:
+
+<details>
+<summary>View source</summary>
+
+```c
+#define SHIP_W 12
+#define SHIP_H 13
+
+#define SHIP_SHOT_W 2
+#define SHIP_SHOT_H 9
+
+#define LIFE_W 6
+#define LIFE_H 6
+
+const int ALIEN_W[] = {14, 13, 45};
+const int ALIEN_H[] = { 9, 10, 27};
+
+#define ALIEN_BUG_W      ALIEN_W[0]
+#define ALIEN_BUG_H      ALIEN_H[0]
+#define ALIEN_ARROW_W    ALIEN_W[1]
+#define ALIEN_ARROW_H    ALIEN_H[1]
+#define ALIEN_THICCBOI_W ALIEN_W[2]
+#define ALIEN_THICCBOI_H ALIEN_H[2]
+
+#define ALIEN_SHOT_W 4
+#define ALIEN_SHOT_H 4
+
+#define EXPLOSION_FRAMES 4
+#define SPARKS_FRAMES    3
+
+
+typedef struct SPRITES
+{
+    ALLEGRO_BITMAP* _sheet;
+
+    ALLEGRO_BITMAP* ship;
+    ALLEGRO_BITMAP* ship_shot[2];
+    ALLEGRO_BITMAP* life;
+
+    ALLEGRO_BITMAP* alien[3];
+    ALLEGRO_BITMAP* alien_shot;
+
+    ALLEGRO_BITMAP* explosion[EXPLOSION_FRAMES];
+    ALLEGRO_BITMAP* sparks[SPARKS_FRAMES];
+
+    ALLEGRO_BITMAP* powerup[4];
+} SPRITES;
+SPRITES sprites;
+
+ALLEGRO_BITMAP* sprite_grab(int x, int y, int w, int h)
+{
+    ALLEGRO_BITMAP* sprite = al_create_sub_bitmap(sprites._sheet, x, y, w, h);
+    must_init(sprite, "sprite grab");
+    return sprite;
+}
+
+void sprites_init()
+{
+    sprites._sheet = al_load_bitmap("../spritesheet.png");
+    must_init(sprites._sheet, "spritesheet");
+
+    sprites.ship = sprite_grab(0, 0, SHIP_W, SHIP_H);
+
+    sprites.life = sprite_grab(0, 14, LIFE_W, LIFE_H);
+
+    sprites.ship_shot[0] = sprite_grab(13, 0, SHIP_SHOT_W, SHIP_SHOT_H);
+    sprites.ship_shot[1] = sprite_grab(16, 0, SHIP_SHOT_W, SHIP_SHOT_H);
+
+    sprites.alien[0] = sprite_grab(19, 0, ALIEN_BUG_W, ALIEN_BUG_H);
+    sprites.alien[1] = sprite_grab(19, 10, ALIEN_ARROW_W, ALIEN_ARROW_H);
+    sprites.alien[2] = sprite_grab(0, 21, ALIEN_THICCBOI_W, ALIEN_THICCBOI_H);
+
+    sprites.alien_shot = sprite_grab(13, 10, ALIEN_SHOT_W, ALIEN_SHOT_H);
+
+    sprites.explosion[0] = sprite_grab(33, 10, 9, 9);
+    sprites.explosion[1] = sprite_grab(43, 9, 11, 11);
+    sprites.explosion[2] = sprite_grab(46, 21, 17, 18);
+    sprites.explosion[3] = sprite_grab(46, 40, 17, 17);
+
+    sprites.sparks[0] = sprite_grab(34, 0, 10, 8);
+    sprites.sparks[1] = sprite_grab(45, 0, 7, 8);
+    sprites.sparks[2] = sprite_grab(54, 0, 9, 8);
+
+    sprites.powerup[0] = sprite_grab(0, 49, 9, 12);
+    sprites.powerup[1] = sprite_grab(10, 49, 9, 12);
+    sprites.powerup[2] = sprite_grab(20, 49, 9, 12);
+    sprites.powerup[3] = sprite_grab(30, 49, 9, 12);
+}
+
+void sprites_deinit()
+{
+    al_destroy_bitmap(sprites.ship);
+
+    al_destroy_bitmap(sprites.ship_shot[0]);
+    al_destroy_bitmap(sprites.ship_shot[1]);
+
+    al_destroy_bitmap(sprites.alien[0]);
+    al_destroy_bitmap(sprites.alien[1]);
+    al_destroy_bitmap(sprites.alien[2]);
+
+    al_destroy_bitmap(sprites.sparks[0]);
+    al_destroy_bitmap(sprites.sparks[1]);
+    al_destroy_bitmap(sprites.sparks[2]);
+
+    al_destroy_bitmap(sprites.explosion[0]);
+    al_destroy_bitmap(sprites.explosion[1]);
+    al_destroy_bitmap(sprites.explosion[2]);
+    al_destroy_bitmap(sprites.explosion[3]);
+
+    al_destroy_bitmap(sprites.powerup[0]);
+    al_destroy_bitmap(sprites.powerup[1]);
+    al_destroy_bitmap(sprites.powerup[2]);
+    al_destroy_bitmap(sprites.powerup[3]);
+
+    al_destroy_bitmap(sprites._sheet);
+}
+```
+
+</details>
+
+For those unaware, [sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)) are small graphics that are often loaded from a **spritesheet** - a larger bitmap that has all of the sprites packed into it. Hence, our `spritesheet.png`.
+
+The vast majority of graphics shown by older consoles - not least the NES and Sega Genesis - are sprites. And, believe it or not, using spritesheets is *still* far more efficient than loading in graphics from separate image files - even in the Fortnite age.
+
+Again, we could go into a huge amount of discussion about this - but we're going to leave it there. At the time of writing, there aren't any proper tutorials on this wiki regarding spritesheets - but hopefully that'll change soon.
+
+Anyway: that explanation aside, the above isn't as complicated as you might think:
+
+* We define the dimensions of the player, three types of aliens, and shots.
+* All of the `ALLEGRO_BITMAP`s we need to load are shoved into `struct SPRITES`.
+* At the start of our program, we'll call `sprites_init`. This first loads `sprites._sheet`.
+* It then repeatedly calls `sprite_grab`, which [dices up](https://liballeg.org/a5docs/trunk/graphics.html#al_create_sub_bitmap) `sprites._sheet`, pulling the individual sprites into their separate bitmaps.
+* There's a `deinit` function to destroy all of the bitmaps when the program ends too.
+
+
+## Audio stuff
+
+We don't have much to do here other than load (and later destroy) the sound effects:
+
+<details>
+<summary>View source</summary>
+
+```c
+ALLEGRO_SAMPLE* sample_shot;
+ALLEGRO_SAMPLE* sample_explode[2];
+
+void audio_init()
+{
+    al_install_audio();
+    al_init_acodec_addon();
+    al_reserve_samples(128);
+
+    sample_shot = al_load_sample("../shot.flac");
+    must_init(sample_shot, "shot sample");
+
+    sample_explode[0] = al_load_sample("../explode1.flac");
+    must_init(sample_explode[0], "explode[0] sample");
+    sample_explode[1] = al_load_sample("../explode2.flac");
+    must_init(sample_explode[1], "explode[1] sample");
+}
+
+void audio_deinit()
+{
+    al_destroy_sample(sample_shot);
+    al_destroy_sample(sample_explode[0]);
+    al_destroy_sample(sample_explode[1]);
+}
+```
+
+</details>
+
+You might be seeing a pattern emerge now: we define a bunch of variables, maybe add some constants, write an `init` function (and sometimes a `deinit` too), and then anything else we might need to call while we're playing the game.
+
+That said, none of the code we've added so far has actually drawn anything to the screen! This is frankly ridiculous and must be remedied.
+
+
+## Effects, FX, and explosion-related stuff
+
+<details>
+<summary>View source</summary>
+
+```c
+typedef struct FX
+{
+    int x, y;
+    int frame;
+    bool spark;
+    bool used;
+} FX;
+
+#define FX_N 128
+FX fx[FX_N];
+
+void fx_init()
+{
+    for(int i = 0; i < FX_N; i++)
+        fx[i].used = false;
+}
+
+void fx_add(bool spark, int x, int y)
+{
+    if(!spark)
+        al_play_sample(sample_explode[between(0, 2)], 0.75, 0, 1, ALLEGRO_PLAYMODE_ONCE, NULL);
+
+    for(int i = 0; i < FX_N; i++)
+    {
+        if(fx[i].used)
+            continue;
+
+        fx[i].x = x;
+        fx[i].y = y;
+        fx[i].frame = 0;
+        fx[i].spark = spark;
+        fx[i].used = true;
+        return;
+    }
+}
+
+void fx_update()
+{
+    for(int i = 0; i < FX_N; i++)
+    {
+        if(!fx[i].used)
+            continue;
+
+        fx[i].frame++;
+
+        if((!fx[i].spark && (fx[i].frame == (EXPLOSION_FRAMES * 2)))
+        || ( fx[i].spark && (fx[i].frame == (SPARKS_FRAMES * 2)))
+        )
+            fx[i].used = false;
+    }
+}
+
+void fx_draw()
+{
+    for(int i = 0; i < FX_N; i++)
+    {
+        if(!fx[i].used)
+            continue;
+
+        int frame_display = fx[i].frame / 2;
+        ALLEGRO_BITMAP* bmp =
+            fx[i].spark
+            ? sprites.sparks[frame_display]
+            : sprites.explosion[frame_display]
+        ;
+
+        int x = fx[i].x - (al_get_bitmap_width(bmp) / 2);
+        int y = fx[i].y - (al_get_bitmap_height(bmp) / 2);
+        al_draw_bitmap(bmp, x, y, 0);
+    }
+}
+```
+
+</details>
+
 
 > **TODO**
 
