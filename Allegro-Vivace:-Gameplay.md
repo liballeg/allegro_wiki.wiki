@@ -40,9 +40,7 @@ Let's get started. First: the fun stuff.
 
 [[Here's some assorted space-related imagery.|img/spritesheet.png]] Download and save it in the same directory as `game.c`, making sure it's named `spritesheet.png`.
 
-Next up, some sound effects that absolutely, definitely have never been used in any game before.
-
-Again, save them in the same directory, making sure they're named as shown:
+Next up, some sound effects that absolutely, definitely have never been used in any game before. Again, save them in the same directory, making sure they're named as shown:
 
 * [`shot.flac`](audio/shot.flac)
 * [`explode1.flac`](audio/explode1.flac)
