@@ -38,7 +38,7 @@ Let's get started. First: the fun stuff.
 
 ## Assets
 
-Here's some assorted space-related imagery. [[Download and save it|img/spritesheet.png]] in the same directory as `game.c`, making sure it's named `spritesheet.png`.
+[[Here's some assorted space-related imagery.|img/spritesheet.png]] Download and save it in the same directory as `game.c`, making sure it's named `spritesheet.png`.
 
 Next up, some sound effects that absolutely, definitely have never been used in any game before.
 
