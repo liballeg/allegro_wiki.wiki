@@ -4,6 +4,7 @@
 
 The hour is late. The skies grow dark; the people grow restless. Brother pitted against brother. A nation at war. The rise of a hero. Also, you'll be programming a game now.
 
+
 ## It's pew pew time
 
 To be precise, you'll be making a **space shooter**: this is good for a first game, because the movement of the objects - spaceships, aliens, bullets et al - can be pretty simple to program.
@@ -13,19 +14,23 @@ We'll be making a game that's relatively easy to build on. So - if you want to m
 Pong and Tetris are also good newbie-programmer games for the same reasons (provided you're not planning on a [battle royale](https://en.wikipedia.org/wiki/Tetris_99)).
 
 
-## Achtung, kid.
+## Achtung!
 
-Just so you're aware, things are about to kick up a gear. We're going to be using everything we've learnt so far - in addition to a fair amount of new stuff - to make a program that has a multitude of responsibilities. For our (relatively simple) game, we'll be ending up with **just shy of 1,000 lines of code** and so - in order to keep things simple - we're going to talk through the code top-to-bottom, rather than adding snippets here and there.
+> **TLDR:** this part of the tutorial boils down to repeatedly adding some code to the bottom of a file, then reading our discussion of that code. [Skip ahead](#headers) if you don't care why.
+
+Just so you're aware, things are about to kick up a gear. We're going to be using everything we've learnt so far - in addition to a fair amount of new stuff.
+
+Previously, we've talked through the process of *building up* our programs, examining the obstacles as we go. However, this time, we'll be ending up with just shy of 1,000 lines of code.
+
+With that much code, asking you to add a line here and there would be a long, difficult-to-debug process. So, to keep things simple, we're instead going to be talking through the program top-to-bottom.
 
 ### How we'll do this
 
-Make a new `main.c` file. As we progress, copy & paste each block of code in the *View Source* dropdowns into your file. Then, read what we've written about that code.
+Make a new `game.c` file. As we progress, copy-and-paste each block of code in the *View Source* dropdowns into your file. Then, read what we've written about that code.
 
-### Files'r'us
+<!-- ### Files'r'us
 
-This actually brings us onto the more general point of how to structure large C/C++ programs: you should split them up into multiple files, because big files can be quite easy to get lost in.
-
-If you've not dabbled in this art, see [this Stack Overflow question](https://stackoverflow.com/q/5128664/1993313) for an example; we won't go any further into it here, as we'll still be putting all of our code into a single file. This really is the limit though!
+Aside: 1,000 lines of code is a lot to put into one file. If you've not dabbled in the art of using multiple `.c` files, [this Stack Overflow question](https://stackoverflow.com/q/5128664/1993313) is a good place to start. -->
 
 ---
 
