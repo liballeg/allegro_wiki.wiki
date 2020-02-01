@@ -8,7 +8,7 @@ The hour is late. The skies grow dark; the people grow restless. Brother pitted 
 ## It's pew pew time
 
 <p align="center">
-[[img/hello-08-collision.png]]
+[[img/hello-08-game-logo.png]]
 </p>
 
 To be precise, you'll be making a **space shooter**: this is good for a first game, because the movement of the objects - spaceships, aliens, bullets et al - can be pretty simple to program.
