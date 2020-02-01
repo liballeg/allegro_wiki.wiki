@@ -184,6 +184,64 @@ In the example on the left, `collide` would return `false`; on the right, it'd r
 For the moment, we'll leave it at that. Don't worry if this is puzzling; it's absolutely fine for you to treat the `collide` function as a mysterious black box for now.
 
 
+## Display stuff
+
+Let's add some code to set up and use an `ALLEGRO_DISPLAY`:
+
+<details>
+<summary>View source</summary>
+
+```c
+#define BUFFER_W 320
+#define BUFFER_H 240
+
+#define DISP_SCALE 2
+#define DISP_W (BUFFER_W * DISP_SCALE)
+#define DISP_H (BUFFER_H * DISP_SCALE)
+
+ALLEGRO_DISPLAY* disp;
+ALLEGRO_BITMAP* buffer;
+
+void disp_init()
+{
+    al_set_new_display_option(ALLEGRO_SAMPLE_BUFFERS, 1, ALLEGRO_SUGGEST);
+    al_set_new_display_option(ALLEGRO_SAMPLES, 8, ALLEGRO_SUGGEST);
+
+    disp = al_create_display(DISP_W, DISP_H);
+    must_init(disp, "display");
+
+    buffer = al_create_bitmap(BUFFER_W, BUFFER_H);
+    must_init(buffer, "bitmap buffer");
+}
+
+void disp_deinit()
+{
+    al_destroy_bitmap(buffer);
+    al_destroy_display(disp);
+}
+
+void disp_pre_draw()
+{
+    al_set_target_bitmap(buffer);
+}
+
+void disp_post_draw()
+{
+    al_set_target_backbuffer(disp);
+    al_draw_scaled_bitmap(buffer, 0, 0, BUFFER_W, BUFFER_H, 0, 0, DISP_W, DISP_H, 0);
+
+    al_flip_display();
+}
+```
+
+</details>
+
+Back near the beginning of this tutorial, you may recall that we mentioned that our program's window is pretty small - especially if you're using a retina display.
+
+So, while we set up our `ALLEGRO_DISPLAY` above, we finally got around to dealing with this.
+
+*nb. there's more discussion of this on the [[Resolution Independence]] article.
+
 > **TODO**
 
 ---
