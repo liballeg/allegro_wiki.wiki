@@ -40,7 +40,7 @@ Let's get started. First: the fun stuff.
 
 Here's some assorted space-related imagery. Download and save it in the same directory as `game.c`, making sure it's named `spritesheet.png`:
 
-[[img/hello-08-spritesheet.png]]
+[[img/spritesheet.png]]
 
 Next up, some sound effects that absolutely, definitely have never been used in any game before.
 
