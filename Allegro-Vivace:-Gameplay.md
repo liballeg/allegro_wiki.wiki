@@ -69,7 +69,6 @@ Time for some code. Here's our first copy-paste of the day:
 ```
 
 </details>
-<br>
 
 We'll be using every addon we've come across so far:
 
@@ -120,7 +119,6 @@ bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
 ```
 
 </details>
-<br>
 
 Other than the usual `must_init`, this is where things start getting interesting.
 
