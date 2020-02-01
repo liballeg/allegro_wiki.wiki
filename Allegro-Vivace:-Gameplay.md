@@ -261,7 +261,7 @@ The `BUFFER` we're referring to here has a relatively small size: 320x240. Regar
 [[img/hello-10-unscaled.png]]
 </p>
 
-Next, we define our `DISP`lay's size as a multiple of `BUFFER_W` and `BUFFER_H`. We then initialize both the display and this mysterious `BUFFER` in the `disp_init` function:
+Next, we define our `DISP`lay's size as a multiple of `BUFFER_W` and `BUFFER_H`. We then initialize both the display and the buffer in our `disp_init` function:
 
 ```c
 ALLEGRO_DISPLAY* disp;
