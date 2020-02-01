@@ -4,7 +4,14 @@
 
 The hour is late. The skies grow dark; the people grow restless. Brother pitted against brother. A nation at war. The rise of a hero. Also, you'll be programming a game now.
 
-To be precise, you'll be making a space shooter. These are generally a good choice for a first game because it's <small>*kinda*</small> easy to program a system things move around the screen and shoot at each other - but, if you want to extend the system to make it [ludicrously complex](https://en.wikipedia.org/wiki/Shoot_%27em_up#Bullet_hell_and_niche_appeal), you can go right ahead later on. (provided you've not flipped your desk by then.)
+## It's pew pew time
+
+To be precise, you'll be making a **space shooter**: this is good for a first game, because the movement of the objects - spaceships, aliens, bullets et al - can be pretty simple to program.
+
+We'll be making a game that's relatively easy to build on. So - if you want to make it [ludicrously complex](https://en.wikipedia.org/wiki/Shoot_%27em_up#Bullet_hell_and_niche_appeal) once we've finished - you can go right ahead, provided you've not flipped your desk by then.
+
+Pong and Tetris are also good newbie-programmer games for the same reasons (provided you're not planning on a [battle royale](https://en.wikipedia.org/wiki/Tetris_99)).
+
 
 ## Achtung, kid.
 
