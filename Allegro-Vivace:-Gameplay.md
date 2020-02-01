@@ -16,7 +16,7 @@ Pong and Tetris are also good newbie-programmer games for the same reasons (prov
 
 ## Achtung!
 
-> **TLDR:** this part of the tutorial boils down to repeatedly adding some code to the bottom of a file, then reading our discussion of that code. [Skip ahead](#headers) if you don't care why.
+> **TLDR:** this part of the tutorial boils down to repeatedly adding some code to the bottom of a file, then reading our discussion of that code. [Skip ahead](#assets) if you don't care why.
 
 Just so you're aware, things are about to kick up a gear. We're going to be using everything we've learnt so far - in addition to a fair amount of new stuff.
 
@@ -26,7 +26,7 @@ With that much code, asking you to add a line here and there would be a long, di
 
 ### How we'll do this
 
-Make a new `game.c` file. As we progress, copy-and-paste each block of code in the *View Source* dropdowns into your file. Then, read what we've written about that code.
+Make a new `game.c` file. As we progress, copy-and-paste each block of code in the *View Source* dropdowns at the bottom of your file. Then, read what we've written about that code.
 
 <!-- ### Files'r'us
 
@@ -34,10 +34,29 @@ Aside: 1,000 lines of code is a lot to put into one file. If you've not dabbled 
 
 ---
 
-We'll get started now. The first bit shouldn't surprise you too much:
+Let's get started. First: the fun stuff.
 
+## Assets
+
+Here's some assorted space-related imagery. Download and save it in the same directory as `game.c`, making sure it's named `spritesheet.png`:
+
+[[img/hello-08-spritesheet.png]]
+
+Next up, some sound effects that absolutely, definitely have never been used in any game before.
+
+Again, save them in the same directory, making sure they're named as shown:
+
+* [`shot.flac`](audio/shot.flac)
+* [`explode1.flac`](audio/explode1.flac)
+* [`explode2.flac`](audio/explode2.flac)
+
+You'll notice that these are [FLAC files](https://xiph.org/flac/). Generally, FLAC is a good format for short samples of the pew-pew or kaboom persuasion, because the files are smaller (but of the same quality) as WAVs. There's info aplenty on their website if you're interested in why.
+
+If you want to listen to those sound effects now, [VLC Player](https://www.videolan.org/vlc/index.en-GB.html) will do the trick.
 
 ## Headers
+
+Time for some code. Here's our first copy-paste of the day:
 
 <details>
 <summary>View source</summary>
@@ -56,7 +75,12 @@ We'll get started now. The first bit shouldn't surprise you too much:
 </details>
 <br>
 
-We'll using every addon we've come across so far. That's all there is to say here.
+We'll be using every addon we've come across so far:
+
+* `font`: for displaying the player's score, and showing a humiliating 'game over' when they fail.
+* `primitives`: always useful to have, but we're only going to use it to draw some stars.
+* `audio` and `acodec`: for the aforementioned pew-pew sounds.
+* `image`: we've already got an image to load, so we'll need this.
 
 
 ## General stuff
@@ -102,14 +126,16 @@ bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
 </details>
 <br>
 
-Other than the usual `must_init`, this is where things start getting interesting. Firstly:
+Other than the usual `must_init`, this is where things start getting interesting.
+
+### Ubiquitous variables
 
 ```c
 long frames;
 long score;
 ```
 
-Seems we'll be keeping track of the player's score for a start, but we'll also be counting the total number of frames that have elapsed. There are a few reasons for this! (but we'll get to that later.)
+*Of course* the player has a score, but we're also interested in the number of frames we've rendered so far. More on this later.
 
 ### Randomness
 
@@ -125,11 +151,13 @@ float between_f(float lo, float hi)
 }
 ```
 
-We've defined a cheeky couple of functions here to get random numbers within a given range. We'll be using these a lot!
+We've added a cheeky couple of functions here to generate random numbers within a range (`lo` and `hi`).
 
-On a more general note, randomness in games is very important - Game Maker's Toolkit has a [video on the subject](https://youtu.be/dwI5b-wRLic) that's worth a watch.
+[As you may be aware](https://youtu.be/dwI5b-wRLic), most games rely on a degree of randomness. Ours will be no different.
 
 ### Collision detection
+
+Apologies in advance for what you're about to read.
 
 ```c
 bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2)
@@ -143,15 +171,20 @@ bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
 }
 ```
 
-If you've gone anywhere near games development, you'll know well of the nightmare that is [collision detection](https://en.wikipedia.org/wiki/Collision_detection#Video_games). To the uninitiated, collision detection is just that: the mechanism by which we know whether two on-screen objects are colliding. Generally, it's a pain. We are thus going to keep this quick.
+If you've gone anywhere near games development before, you'll likely know well of the nightmare that is [collision detection](https://en.wikipedia.org/wiki/Collision_detection#Video_games).
 
-The simplest way of implementing collision detection is by using *bounding boxes*. If you've come across the term 'hitbox' in gaming, this is its origin; we consider boxes drawn around the two objects we want to check for collision, and then we consider whether the boxes overlap.
+In simple terms, this is how we know whether the things in our game - the player, the enemies, the bullets - have hit each other. If we didn't do this, nobody would be able to kill anybody else. How awful!
 
-The `collide` function does just that. Given two boxes `a` and `b`, with their corresponding top-left (`x1`, `y1`) and bottom-right (`x2`, `y2`) points, it first aims to prove that the boxes *aren't* overlapping.
+There are [[plenty of ways|Collision Detection 2D]] to do collision detection, but in the interests of not driving you completely mad, we're going with the simplest method: **bounding boxes**.
 
-We can check this mathematically by considering whether any edge of box `a` is outside of its opposing edge on box `b`. If this is the case (for any of the edges), the boxes aren't overlapping. Otherwise, we have a collision.
+How does this work, <abbr title="I know you didn't ask. Apologies.">you ask?</abbr> Well, imagine we want to check whether two objects - A and B - are hitting each other. We give each object a box, and then - in our `collide` function - we do a nifty bit of maths to check whether the two boxes overlap:
 
-If this sounds confusing, don't force yourself to understand it just yet - especially if you've never looked at collision detection before! Come back to it later on; we've got more important stuff to do.
+[[img/hello-08-collision.png]]
+
+In the example on the left, `collide` would return `false`; on the right, it'd return `true`.
+
+For the moment, we'll leave it at that. Don't worry if this is puzzling; it's absolutely fine for you to treat the `collide` function as a mysterious black box for now.
+
 
 > **TODO**
 

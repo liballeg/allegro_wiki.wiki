@@ -9,4 +9,3 @@
 [[Rectangle collision 2D]]
 
 [[Circle collision 2D]]
-
