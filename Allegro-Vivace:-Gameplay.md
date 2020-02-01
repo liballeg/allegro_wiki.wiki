@@ -283,7 +283,7 @@ void disp_deinit()
 }
 ```
 
-The last time we created an `ALLEGRO_BITMAP`, we used the image addon. This time, not so! We've just gone ahead and created one with nothing in particular on it. <small>Yet.</small>
+The last time we created an `ALLEGRO_BITMAP`, we used the image addon. This time, not so! We've just gone ahead and created one with nothing in particular on it. <sub>Yet.</sub>
 
 And, like the lawful neutrals we are, we've also added a `display_deinit` ('display deinitialize') function to destroy these before the program ends.
 
