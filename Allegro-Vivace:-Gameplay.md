@@ -7,6 +7,10 @@ The hour is late. The skies grow dark; the people grow restless. Brother pitted 
 
 ## It's pew pew time
 
+<p align="center">
+[[img/hello-08-collision.png]]
+</p>
+
 To be precise, you'll be making a **space shooter**: this is good for a first game, because the movement of the objects - spaceships, aliens, bullets et al - can be pretty simple to program.
 
 We'll be making a game that's relatively easy to build on. So - if you want to make it [ludicrously complex](https://en.wikipedia.org/wiki/Shoot_%27em_up#Bullet_hell_and_niche_appeal) once we've finished - you can go right ahead, provided you've not flipped your desk by then.
@@ -26,7 +30,7 @@ With that much code, asking you to add a line here and there would be a long, di
 
 ### How we'll do this
 
-Make a new `game.c` file. As we progress, copy-and-paste each block of code in the *View Source* dropdowns at the bottom of your file. Then, read what we've written about that code.
+Make a new `game.c` file. As we progress, copy-and-paste each block of code from the *View Source* dropdowns to the bottom of your file. Then, read what we've written about that code.
 
 <!-- ### Files'r'us
 
@@ -173,7 +177,7 @@ There are [[plenty of ways|Collision Detection 2D]] to do collision detection, b
 
 How does this work, <abbr title="I know you didn't ask. Apologies.">you ask?</abbr> Well, imagine we want to check whether two objects - A and B - are hitting each other. We give each object a box, and then - in our `collide` function - we do a nifty bit of maths to check whether the two boxes overlap:
 
-[[img/hello-08-collision.png]]
+[[img/hello-09-collision.png]]
 
 In the example on the left, `collide` would return `false`; on the right, it'd return `true`.
 
