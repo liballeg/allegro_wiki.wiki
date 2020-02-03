@@ -662,7 +662,9 @@ void fx_init()
 }
 ```
 
-That's all well and good, but what if you *do* want explosions on screen? Well, `fx_add` will sort you out:
+That's all well and good, but what if you *do* want explosions on screen?
+
+### Spawning the effects
 
 ```c
 void fx_add(bool spark, int x, int y)
@@ -687,16 +689,20 @@ void fx_add(bool spark, int x, int y)
 
 Firstly, we should talk about `spark`. We want to show two types of effects: sparks and explosions. Sparks are smaller and appear when shots hit their target; explosions are bigger and indicate that something has actually blown up.
 
+We've already got sparks and explosions loaded into our `sprites` struct, ready to be animated:
+
 <p align="center">
 [[img/hello-12-fx.png]]
 <br>
-<sub><em>Fig. 1: the terrible graphics you'll shortly be subjected to.<br>Frames for the sparks at the top, explosions below.</em>
+<sub><em>Fig. 12a: the terrible graphics you'll shortly be subjected to.<br>Frames for the sparks are at the top, frames for explosions are below.</em>
 </sub>
 </p>
 
 So, in `fx_add`, we're looping through the `fx` array until we find one that isn't `used`. Once we do, we set it up with the given coordinates, and whether it's to be a `spark` or not.
 
 In the case of explosions, we also take the opportunity to play either `explode1.flac` or `explode2.flac`.
+
+### Cycling through our frames
 
 ```c
 void fx_update()
@@ -715,6 +721,81 @@ void fx_update()
     }
 }
 ```
+
+`fx_update` is to run every frame, and makes sure that `used` effects' `frame` variable increases. Once the effect has run its course, it is returned to being un-`used`.
+
+Note that we defined `EXPLOSION_FRAMES` and `SPARKS_FRAMES` back when we dealt with our sprites - and on that subject...
+
+### Drawing them
+
+```c
+void fx_draw()
+{
+    for(int i = 0; i < FX_N; i++)
+    {
+        if(!fx[i].used)
+            continue;
+
+        int frame_display = fx[i].frame / 2;
+        ALLEGRO_BITMAP* bmp =
+            fx[i].spark
+            ? sprites.sparks[frame_display]
+            : sprites.explosion[frame_display]
+        ;
+
+        int x = fx[i].x - (al_get_bitmap_width(bmp) / 2);
+        int y = fx[i].y - (al_get_bitmap_height(bmp) / 2);
+        al_draw_bitmap(bmp, x, y, 0);
+    }
+}
+```
+
+`fx_draw` loops through the `fx` array yet again - but this time, with the intent of drawing `used` effects to the screen.
+
+Firstly - if you happened to wonder why, in `fx_update`, we *doubled* the number of frames of explosions and sparks - here's your answer:
+
+```c
+int frame_display = fx[i].frame / 2;
+```
+
+We're actually cutting `frame` in half. Why? Well, this is purely out of laziness; otherwise, we'd have to have twice as many frames in our spritesheet for our effects. I'm afraid that's all there is to it: your wiki authors are lazy.
+
+We could draw the 3 or 4 frames we have without the `/2`, but the effect would disappear pretty quickly. So, there you have it: this is the programming equivalent of filler material!
+
+Next up, we pick the `ALLEGRO_BITMAP` to draw (depending on `spark` and `frame`), and finally get to the business of calling [`al_draw_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_bitmap):
+
+```c
+ALLEGRO_BITMAP* bmp =
+    fx[i].spark
+    ? sprites.sparks[frame_display]
+    : sprites.explosion[frame_display]
+;
+
+int x = fx[i].x - (al_get_bitmap_width(bmp) / 2);
+int y = fx[i].y - (al_get_bitmap_height(bmp) / 2);
+al_draw_bitmap(bmp, x, y, 0);
+```
+
+You'll notice that we're centering the bitmap on `x` and `y` here; this is because the size of the bitmap varies depending on the frame, so it's easier to just say `x` and `y` are the center of the effect.
+
+---
+
+We mentioned earlier that a pattern was emerging with our code - and from this point on, that pattern's going to get even more rigid.
+
+For the rest of the objects in the game, we're going to be doing *very* similar things to what we've just done with our effects:
+
+* Define a `struct`, like `FX`.
+* Instantiate a big array - like our 128 `FX` structs above.
+* Write an `init` function, which sets everything up for the start of the game.
+* Write an `add` function, which finds a space in the array for a new object.
+* Write an `update` function to be called once per frame, updating every object we've added.
+* Write a `draw` function to draw all of the objects we've added.
+
+Confused? We certainly are! Let's continue.
+
+## The actual pew-pew bit
+
+Time to add some code for our shots.
 
 
 > **TODO**
