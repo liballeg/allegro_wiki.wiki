@@ -689,7 +689,9 @@ Firstly, we should talk about `spark`. We want to show two types of effects: spa
 
 <center>
 [[img/hello-12-fx.png]]
+</center>
 
+<center>
 <sub>*Fig. 1: the terrible graphics you'll shortly be subjected to.<br>Frames for the sparks at the top, explosions below.*</sub>
 </center>
 
