@@ -637,6 +637,84 @@ void fx_draw()
 
 </details>
 
+As Adam Sandler once quipped in a poor Israeli accent, it is time to *make the bang boom*. We begin by defining a `struct` that stores everything we could need to know about our bangs/booms:
+
+```c
+typedef struct FX
+{
+    int x, y;
+    int frame;
+    bool spark;
+    bool used;
+} FX;
+
+#define FX_N 128
+FX fx[FX_N];
+```
+
+We've got 128 of these bad bois ready to go in our `fx` array. In `fx_init`, we then mark all of them as not `used`:
+
+```c
+void fx_init()
+{
+    for(int i = 0; i < FX_N; i++)
+        fx[i].used = false;
+}
+```
+
+That's all well and good, but what if you *do* want explosions on screen? Well, `fx_add` will sort you out:
+
+```c
+void fx_add(bool spark, int x, int y)
+{
+    if(!spark)
+        al_play_sample(sample_explode[between(0, 2)], 0.75, 0, 1, ALLEGRO_PLAYMODE_ONCE, NULL);
+
+    for(int i = 0; i < FX_N; i++)
+    {
+        if(fx[i].used)
+            continue;
+
+        fx[i].x = x;
+        fx[i].y = y;
+        fx[i].frame = 0;
+        fx[i].spark = spark;
+        fx[i].used = true;
+        return;
+    }
+}
+```
+
+Firstly, we should talk about `spark`. We want to show two types of effects: sparks and explosions. Sparks are smaller and appear when shots hit their target; explosions are bigger and indicate that something has actually blown up.
+
+<center>
+[[img/hello-12-fx.png]]
+
+<sub>*Fig. 1: the terrible graphics you'll shortly be subjected to.<br>Frames for the sparks at the top, explosions below.*</sub>
+</center>
+
+So, in `fx_add`, we're looping through the `fx` array until we find one that isn't `used`. Once we do, we set it up with the given coordinates, and whether it's to be a `spark` or not.
+
+In the case of explosions, we also take the opportunity to play either `explode1.flac` or `explode2.flac`.
+
+```c
+void fx_update()
+{
+    for(int i = 0; i < FX_N; i++)
+    {
+        if(!fx[i].used)
+            continue;
+
+        fx[i].frame++;
+
+        if((!fx[i].spark && (fx[i].frame == (EXPLOSION_FRAMES * 2)))
+        || ( fx[i].spark && (fx[i].frame == (SPARKS_FRAMES * 2)))
+        )
+            fx[i].used = false;
+    }
+}
+```
+
 
 > **TODO**
 
