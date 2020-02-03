@@ -314,7 +314,7 @@ We're going to call these functions before and after we draw a frame. Here's wha
 
 ### Show me!
 
-Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will be scaled up to fill a 640x480 window:
+Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will be scaled up - in all of its chunky, pixelated glory - to fill a 640x480 window:
 
 [[img/hello-11-scaled.png]]
 
@@ -500,10 +500,18 @@ Again, we could go into a huge amount of discussion about this - but we're going
 
 Anyway: that explanation aside, the above isn't as complicated as you might think:
 
-* We define the dimensions of the player, three types of aliens, and shots.
 * All of the `ALLEGRO_BITMAP`s we need to load are shoved into `struct SPRITES`.
 * At the start of our program, we'll call `sprites_init`. This first loads `sprites._sheet`.
-* It then repeatedly calls `sprite_grab`, which [dices up](https://liballeg.org/a5docs/trunk/graphics.html#al_create_sub_bitmap) `sprites._sheet`, pulling the individual sprites into their separate bitmaps.
+* It then repeatedly calls `sprite_grab`, which [dices up](https://liballeg.org/a5docs/trunk/graphics.html#al_create_sub_bitmap) `sprites._sheet`, pulling the individual sprites into their separate bitmaps. For example:
+
+    ```c
+    sprites.explosion[0] = sprite_grab(33, 10, 9, 9);
+    ```
+
+  * Here, we're grabbing `sprites.explosion[0]` from our spritesheet.
+  * *33,10* are the coordinates of the explosion sprite's top-left pixel, and its size is *9x9*.
+  * You can check this by opening `spritesheet.png` in an image editor and drawing a box from *33,10* to *42,19*.
+
 * There's a `deinit` function to destroy all of the bitmaps when the program ends too.
 
 
