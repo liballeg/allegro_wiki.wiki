@@ -722,7 +722,7 @@ void fx_update()
 }
 ```
 
-`fx_update` is to run every frame, and makes sure that `used` effects' `frame` variable increases. Once the effect has run its course, it is returned to being un-`used`.
+`fx_update` is to run every frame, and makes sure that the `frame` variables of `used` effects are incremented. Once the effect has run its course, it is returned to being un-`used`.
 
 Note that we defined `EXPLOSION_FRAMES` and `SPARKS_FRAMES` back when we dealt with our sprites - and on that subject...
 
