@@ -690,7 +690,7 @@ Firstly, we should talk about `spark`. We want to show two types of effects: spa
 <p align="center">
 [[img/hello-12-fx.png]]
 
-<sub>*Fig. 1: the terrible graphics you'll shortly be subjected to.<br>Frames for the sparks at the top, explosions below.*</sub>
+<sub align="center">*Fig. 1: the terrible graphics you'll shortly be subjected to.<br>Frames for the sparks at the top, explosions below.*</sub>
 </p>
 
 So, in `fx_add`, we're looping through the `fx` array until we find one that isn't `used`. Once we do, we set it up with the given coordinates, and whether it's to be a `spark` or not.
