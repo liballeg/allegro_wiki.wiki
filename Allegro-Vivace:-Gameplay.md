@@ -986,7 +986,7 @@ SHOT shots[SHOTS_N];
 
 ...although there are a few additions, and no <abbr title="Projectiles have no romance.">`spark`</abbr>:
 
-* You might remember `dx` / `dy` idiom from earlier, when we bounced assorted things around the screen: they represent the speed of the shot.
+* You might remember the `dx` / `dy` idiom from earlier in the tutorial, when we bounced assorted things around the screen; they represent the speed of the shot.
 * If `ship` is true, the player's ship fired this shot. Otherwise, it belonged to an alien.
 
 Next up, some choice cuts from `shot_add`, which is predictably called when the player or an alien wants to shoot:
@@ -1026,7 +1026,7 @@ else
 }
 ```
 
-There's a small chance that, when doing this, we'll create a shot with `dx = 0` and `dy = 0`. In this case, we just give up:
+There's a small chance that - with these calls to `between` - we'll create a shot with `dx = 0` and `dy = 0`. In this case, we just give up:
 
 ```c
 // if the shot has no speed, don't bother
@@ -1034,7 +1034,7 @@ if(!shots[i].dx && !shots[i].dy)
     return true;
 ```
 
-That's it for notable stuff in `shot_add`.
+...and that's it for notable stuff in `shot_add`.
 
 Onto `shot_update` - what happens to a live shot on every frame? Well, that depends whether it's the player's or not:
 
@@ -1051,7 +1051,7 @@ if(shots[i].ship)
 }
 ```
 
-Those of an eagle-eyed persuasion will have noticed that, back in `shot_add`, we didn't bother setting `dx` and `dy` for shots from the player's ship; this is because they always move at the same speed (5 pixels per frame).
+Those of an eagle-eyed persuasion will have noticed that, back in `shot_add`, we didn't bother setting `dx` and `dy` for shots from the player's ship; this is because they always move at the same speed (upwards at 5 pixels per frame).
 
 Once shots are completely out-of-view, they're removed from play. As player shots only travel upwards, this is a bit easier to detect than with alien shots, which we'll look at next:
 
@@ -1076,7 +1076,7 @@ Nothing surprising in how these are moved, then: we add the shot's speed to its 
 
 ### Clash of the pew-pew titans
 
-Next, we need a way of checking whether any shot has hit something. You'll recall the fun we had with the `collide` function earlier on; time to give it a go:
+Next, we need a way of checking whether any shot has hit something. You'll recall the fun we had with the `collide` function earlier on - time to give it a go:
 
 ```c
 bool shots_collide(bool ship, int x, int y, int w, int h)
@@ -1121,7 +1121,7 @@ Despite our earlier protestations, this function isn't the most terrible of the 
 * Then we run `collide` (after figuring out the size of the box around this shot).
 * If `collide` returns `true`, we've got stuff to do:
   * A call to our old friend `fx_add` to make some sparks.
-  * Removal of the shot from the playfield.
+  * Removal of the shot from play.
   * A `return true`, so that whatever called `shots_collide` knows some damage has been done.
 
 You'll see `shots_collide` called a couple of times later on. (10 points for each correct guess as to where.)
@@ -1137,11 +1137,13 @@ ALLEGRO_COLOR tint =
 al_draw_tinted_bitmap(sprites.alien_shot, tint, shots[i].x, shots[i].y, 0);
 ```
 
-For the player's shots, we use the `frame` variable to choose a bitmap (either `sprites.ship_shot[0]` or `[1]`). In the case of aliens, though, there's only one: `sprites.alien_shot`. To give this some pizzazz, then, we flash it in and out with [`al_draw_tinted_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_tinted_bitmap).
+For the player's shots, we use the `frame` variable to choose a bitmap (either `sprites.ship_shot[0]` or `[1]`). In the case of aliens, though, there's only one: `sprites.alien_shot`.
+
+To give this some pizzazz, then, we flash it in and out with [`al_draw_tinted_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_tinted_bitmap).
 
 ---
 
-As we cover more and more of the same patterns here, we hope you'll forgive the increased pace. Remember to grab a coffee / beer at some point, or perhaps go outside if you're feeling adventurous. We anticipate that readers' desks are beginning to be flipped at this point, so yeah.
+As we cover more and more of the same patterns here, we hope you'll forgive the increased pace; we anticipate that readers' desks are beginning to be flipped at this point. Remember to grab a coffee / beer at some point. <small>Deodorant is good too.</small>
 
 Otherwise, let's push on. Next up, it's the star of the show.
 
