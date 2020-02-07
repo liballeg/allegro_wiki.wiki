@@ -1575,6 +1575,405 @@ void aliens_draw()
 
 </details>
 
+This time, we've had something else to define before our `struct`: the three types we mentioned.
+
+```c
+typedef enum ALIEN_TYPE
+{
+    ALIEN_TYPE_BUG = 0,
+    ALIEN_TYPE_ARROW,
+    ALIEN_TYPE_THICCBOI,
+    ALIEN_TYPE_N
+} ALIEN_TYPE;
+
+typedef struct ALIEN
+{
+    int x, y;
+    ALIEN_TYPE type;
+    int shot_timer;
+    int blink;
+    int life;
+    bool used;
+} ALIEN;
+
+#define ALIENS_N 16
+ALIEN aliens[ALIENS_N];
+```
+
+Lots of familiar variables here, but with some fun additions: `type`, `blink` and `life`.
+
+`life` is the number of hits the alien can take before it explodes, and `blink`'s purpose will become clear shortly - though you can probably make an educated guess.
+
+### Filling the quota
+
+In `aliens_update`, there's some odd stuff going on right off the bat:
+
+```c
+void aliens_update()
+{
+    int new_quota =
+        (frames % 120)
+        ? 0
+        : between(2, 4)
+    ;
+    int new_x = between(10, BUFFER_W-50);
+
+    // ...
+```
+
+This is part of the mechanism for adding aliens to the playfield. Remember that global `frames` variable we declared years ago? Well, this is one of its uses: every 120 frames, we're saying we want a fresh batch of aliens to appear.
+
+So, if it's time, `new_quota` will be set, along with that mysterious `new_x` attribute. Either way, we now set off looping through the `aliens` array.
+
+```c
+for(int i = 0; i < ALIENS_N; i++)
+    {
+        if(!aliens[i].used)
+        {
+            // if this alien is unused, should it spawn?
+            if(new_quota > 0)
+            {
+                new_x += between(40, 80);
+                if(new_x > (BUFFER_W - 60))
+                    new_x -= (BUFFER_W - 60);
+
+                aliens[i].x = new_x;
+
+                aliens[i].y = between(-40, -30);
+                aliens[i].type = between(0, ALIEN_TYPE_N);
+                aliens[i].shot_timer = between(1, 99);
+                aliens[i].blink = 0;
+                aliens[i].used = true;
+
+                switch(aliens[i].type)
+                {
+                    case ALIEN_TYPE_BUG:
+                        aliens[i].life = 4;
+                        break;
+                    case ALIEN_TYPE_ARROW:
+                        aliens[i].life = 2;
+                        break;
+                    case ALIEN_TYPE_THICCBOI:
+                        aliens[i].life = 12;
+                        break;
+                }
+
+                new_quota--;
+            }
+            continue;
+        }
+
+        // ...
+```
+
+A bit more happening than the usual `if(used) continue` then eh? Here, if we come across an unused alien - one that normally wouldn't be updated - we're taking the opportunity to spawn it onto the playfield.
+
+The spawned alien's `x` is then set, and `new_x` is nudged by a random amount towards the edge of the screen. Once it goes past a certain point, it's pushed back towards the left, like some kind of ephemeral typewriter.
+
+All this does is ensure an even spread of aliens across the top of the screen. We'd prefer that two aliens didn't arrive on top of each other, because this could look a bit silly (or confusing) to the player.
+
+All other fields of `struct ALIEN` are then set, other than `life`, whose initial value depends on the alien's type; we want it such that bigger, slower-moving aliens can take more of a walloping from the player.
+
+With that, our `new_quota` drops by 1, and we continue looping.
+
+### They live
+
+As for the aliens that are *already* alive at this point, it's time for an update. Firstly, how fast should they move?
+
+```c
+switch(aliens[i].type)
+{
+    case ALIEN_TYPE_BUG:
+        if(frames % 2)
+            aliens[i].y++;
+        break;
+
+    case ALIEN_TYPE_ARROW:
+        aliens[i].y++;
+        break;
+
+    case ALIEN_TYPE_THICCBOI:
+        if(!(frames % 4))
+            aliens[i].y++;
+        break;
+}
+```
+
+We're using `frames` here to dictate how fast each type of alien moves. `ARROW`s are fastest and move down a pixel every frame; `BUG`s and `THICCBOI`s move every second and fourth frame respectively.
+
+```c
+if(shots_collide(false, aliens[i].x, aliens[i].y, ALIEN_W[aliens[i].type], ALIEN_H[aliens[i].type]))
+{
+    aliens[i].life--;
+    aliens[i].blink = 4;
+}
+```
+
+Later, we've got our obligatory call to `shots_collide`. If the alien is hit, it (perhaps sadly) doesn't explode immediately, but its `life` does decrease. `blink` is also set (which, again, we'll explain later).
+
+We then need to consider whether said alien might be out of luck:
+
+```c
+if(aliens[i].life <= 0)
+{
+    fx_add(false, cx, cy);
+
+    switch(aliens[i].type)
+    {
+        case ALIEN_TYPE_BUG:
+            score += 200;
+            break;
+
+        case ALIEN_TYPE_ARROW:
+            score += 150;
+            break;
+
+        case ALIEN_TYPE_THICCBOI:
+            score += 800;
+            fx_add(false, cx-10, cy-4);
+            fx_add(false, cx+4, cy+10);
+            fx_add(false, cx+8, cy+8);
+            break;
+    }
+
+    aliens[i].used = false;
+    continue;
+}
+```
+
+If this is indeed the case, `type` is called upon once again; it's finally time to add to the `score`! The number of points added depends on its type, as does the number of explosions produced: most aliens produce a single meager explosion, while `THICCBOI`s add an extra 3.
+
+On the other hand - if this alien is to live to fight another day - it may well want to fight *now*. Time to add some shots:
+
+```c
+aliens[i].shot_timer--;
+if(aliens[i].shot_timer == 0)
+{
+    switch(aliens[i].type)
+    {
+        case ALIEN_TYPE_BUG:
+            shots_add(false, false, cx, cy);
+            aliens[i].shot_timer = 150;
+            break;
+        case ALIEN_TYPE_ARROW:
+            shots_add(false, true, cx, aliens[i].y);
+            aliens[i].shot_timer = 80;
+            break;
+        case ALIEN_TYPE_THICCBOI:
+            shots_add(false, true, cx-5, cy);
+            shots_add(false, true, cx+5, cy);
+            shots_add(false, true, cx-5, cy + 8);
+            shots_add(false, true, cx+5, cy + 8);
+            aliens[i].shot_timer = 200;
+            break;
+    }
+}
+```
+
+More `type`-dependent stuff here, both for the number of shots fired, and the amount of time before the next batch.
+
+With that, the aliens are up-to-speed. Compared to that, `aliens_draw` is pretty minimal:
+
+```c
+void aliens_draw()
+{
+    for(int i = 0; i < ALIENS_N; i++)
+    {
+        if(!aliens[i].used)
+            continue;
+        if(aliens[i].blink > 2)
+            continue;
+
+        al_draw_bitmap(sprites.alien[aliens[i].type], aliens[i].x, aliens[i].y, 0);
+    }
+}
+```
+
+However, we finally see `blink` come into its own here. Because it's set to `4` when an alien is hit, it flickers the alien out for a couple of frames, which should do the trick as a further indicator to the player that they were on target.
+
+---
+
+Most of the difficult stuff is out of the way now. If you're still reading, you deserve a medal. Or how about some stars?
+
+## Shiny stuff
+
+<details>
+<summary>View source</summary>
+
+```c
+typedef struct STAR
+{
+    float y;
+    float speed;
+} STAR;
+
+#define STARS_N ((BUFFER_W / 2) - 1)
+STAR stars[STARS_N];
+
+void stars_init()
+{
+    for(int i = 0; i < STARS_N; i++)
+    {
+        stars[i].y = between_f(0, BUFFER_H);
+        stars[i].speed = between_f(0.1, 1);
+    }
+}
+
+void stars_update()
+{
+    for(int i = 0; i < STARS_N; i++)
+    {
+        stars[i].y += stars[i].speed;
+        if(stars[i].y >= BUFFER_H)
+        {
+            stars[i].y = 0;
+            stars[i].speed = between_f(0.1, 1);
+        }
+    }
+}
+
+void stars_draw()
+{
+    float star_x = 1.5;
+    for(int i = 0; i < STARS_N; i++)
+    {
+        float l = stars[i].speed * 0.8;
+        al_draw_pixel(star_x, stars[i].y, al_map_rgb_f(l,l,l));
+        star_x += 2;
+    }
+}
+```
+
+</details>
+
+Here we go: our first bit of polish. Compared to the behemothic structs we've seen so far, stars are pretty simple:
+
+```c
+typedef struct STAR
+{
+    float y;
+    float speed;
+} STAR;
+
+#define STARS_N ((BUFFER_W / 2) - 1)
+STAR stars[STARS_N];
+```
+
+There's no `used` this time, because all of the stars are permanently displayed. What a treat for you.
+
+Note the odd definition of `STARS_N` here: this means there's one star for almost every other horizontal pixel on the playfield.
+
+So, in `stars_init`, we scatter the stars across the y-axis randomly:
+
+```c
+void stars_init()
+{
+    for(int i = 0; i < STARS_N; i++)
+    {
+        stars[i].y = between_f(0, 240);
+        stars[i].speed = between_f(0.1, 1);
+    }
+}
+```
+
+`stars_update` then (perhaps predictably) adds `speed` to `y` on every frame. If a star goes out of view, it's nudged back to the top and given a different (but still random) speed.
+
+```c
+void stars_update()
+{
+    for(int i = 0; i < STARS_N; i++)
+    {
+        stars[i].y += stars[i].speed;
+        if(stars[i].y >= BUFFER_H)
+        {
+            stars[i].y = 0;
+            stars[i].speed = between_f(0.1, 1);
+        }
+    }
+}
+```
+
+And, to finish:
+
+```c
+void stars_draw()
+{
+    float star_x = 1;
+    for(int i = 0; i < STARS_N; i++)
+    {
+        float l = stars[i].speed * 0.8;
+        al_draw_pixel(star_x, stars[i].y, al_map_rgb_f(l,l,l));
+        star_x += 2;
+    }
+}
+```
+
+This is why we defined `STARS_N` as we did: in order to get a nice, evenly distributed set of stars on the screen, we draw one on every other pixel on the X-axis. Cool? No? Okay.
+
+
+## Heads up
+
+<details>
+<summary>View source</summary>
+
+```c
+ALLEGRO_FONT* font;
+long score_display;
+
+void hud_init()
+{
+    font = al_create_builtin_font();
+    must_init(font, "font");
+
+    score_display = 0;
+}
+
+void hud_deinit()
+{
+    al_destroy_font(font);
+}
+
+void hud_update()
+{
+    if(frames % 2)
+        return;
+
+    for(long i = 5; i > 0; i--)
+    {
+        long diff = 1 << i;
+        if(score_display <= (score - diff))
+            score_display += diff;
+    }
+}
+
+void hud_draw()
+{
+    al_draw_textf(
+        font,
+        al_map_rgb_f(1,1,1),
+        1, 1,
+        0,
+        "%06ld",
+        score_display
+    );
+
+    int spacing = LIFE_W + 1;
+    for(int i = 0; i < ship.lives; i++)
+        al_draw_bitmap(sprites.life, 1 + (i * spacing), 10, 0);
+
+    if(ship.lives < 0)
+        al_draw_text(
+            font,
+            al_map_rgb_f(1,1,1),
+            BUFFER_W / 2, BUFFER_H / 2,
+            ALLEGRO_ALIGN_CENTER,
+            "G A M E  O V E R"
+        );
+}
+```
+
+</details>
+
 
 > **TODO**
 
