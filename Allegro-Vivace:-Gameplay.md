@@ -984,7 +984,7 @@ typedef struct SHOT
 SHOT shots[SHOTS_N];
 ```
 
-...although there are a few additions, and <attr title="Projectiles have no romance.">no `spark`</attr>:
+...although there are a few additions, and <abbr title="Projectiles have no romance.">no `spark`</abbr>:
 
 * You might remember `dx` / `dy` idiom from earlier, when we bounced assorted things around the screen: they represent the speed of the shot.
 * If `ship` is true, the player's ship fired this shot. Otherwise, it belonged to an alien.
