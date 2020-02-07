@@ -1147,7 +1147,7 @@ As we cover more and more of the same patterns here, we hope you'll forgive the 
 
 Otherwise, let's push on. Next up, it's the star of the show.
 
-## The player's ship
+## Shippy McShipFace
 
 <details>
 <summary>View source</summary>
@@ -1211,7 +1211,7 @@ void ship_update()
         ship.invincible_timer--;
     else
     {
-        if(shots_collide(true, ship.x, ship.y, al_get_bitmap_width(sprites.ship), al_get_bitmap_height(sprites.ship)))
+        if(shots_collide(true, ship.x, ship.y, SHIP_W, SHIP_H))
         {
             int x = ship.x + (SHIP_W / 2);
             int y = ship.y + (SHIP_H / 2);
@@ -1250,6 +1250,124 @@ void ship_draw()
 ```
 
 </details>
+
+The player is different from our `FX` and `SHOT`s, because there's only one `SHIP` - so no looping needed. Let's have a look at how they start out:
+
+```c
+typedef struct SHIP
+{
+    int x, y;
+    int shot_timer;
+    int lives;
+    int respawn_timer;
+    int invincible_timer;
+} SHIP;
+SHIP ship;
+
+void ship_init()
+{
+    ship.x = (BUFFER_W / 2) - (SHIP_W / 2);
+    ship.y = (BUFFER_H / 2) - (SHIP_H / 2);
+    ship.shot_timer = 0;
+    ship.lives = 3;
+    ship.respawn_timer = 0;
+    ship.invincible_timer = 120;
+}
+```
+
+So, they start with 3 lives, centred on the screen, and *invincible* - at least for a couple of seconds, because the `timer`s are measured in frames. These variables should be relatively self-explanatory, but we'll see how they work shortly.
+
+Now let's head straight onto `ship_update`:
+
+```c
+void ship_update()
+{
+    if(ship.lives < 0)
+        return;
+
+    // ...
+```
+
+Erk, that's an frosty reception. Necessary, though, unless we're planning on the player living forever.
+
+Life ain't fair, though - so if the player has totally run out of lives, there's no `ship_update`-ing to do. Likewise, if they've just been blown up, they might be waiting to respawn, constituting another early `return`:
+
+```c
+if(ship.respawn_timer)
+{
+    ship.respawn_timer--;
+    return;
+}
+```
+
+Next, we move the ship around according to the keys pressed:
+
+```c
+    if(key[ALLEGRO_KEY_LEFT])
+        ship.x -= SHIP_SPEED;
+    if(key[ALLEGRO_KEY_RIGHT])
+        ship.x += SHIP_SPEED;
+    if(key[ALLEGRO_KEY_UP])
+        ship.y -= SHIP_SPEED;
+    if(key[ALLEGRO_KEY_DOWN])
+        ship.y += SHIP_SPEED;
+
+    if(ship.x < 0)
+        ship.x = 0;
+    if(ship.y < 0)
+        ship.y = 0;
+
+    if(ship.x > SHIP_MAX_X)
+        ship.x = SHIP_MAX_X;
+    if(ship.y > SHIP_MAX_Y)
+        ship.y = SHIP_MAX_Y;
+```
+
+There's also some hemming-in of the player's movements going on here, because we don't want them flying out of the playfield. That's because it'd make it too easy for them to avoid what comes next:
+
+```c
+if(ship.invincible_timer)
+    ship.invincible_timer--;
+else
+{
+    if(shots_collide(true, ship.x, ship.y, SHIP_W, SHIP_H))
+    {
+        int x = ship.x + (SHIP_W / 2);
+        int y = ship.y + (SHIP_H / 2);
+        fx_add(false, x, y);
+        fx_add(false, x+4, y+2);
+        fx_add(false, x-2, y-4);
+        fx_add(false, x+1, y-5);
+
+        ship.lives--;
+        ship.respawn_timer = 90;
+        ship.invincible_timer = 180;
+    }
+}
+```
+
+At this point - if they've not got some invincibility to spare - we're checking whether the player is dodging the aliens' barrage successfully by making our first call to `shots_collide`. If that comes back positive, it's bad news:
+
+* `fx_add` gets spammed with new explosions to add.
+* `ship.lives--` probably speaks for itself.
+* `respawn_timer` and `invincible_timer` are set, to give the player some <abbr title="Or, time to think about their terrible performance.">breathing space</abbr>.
+
+However, if they were lucky enough to dodge every alien shot currently on the field, they'll be able to fire some shots of their own:
+
+```c
+if(ship.shot_timer)
+    ship.shot_timer--;
+if(key[ALLEGRO_KEY_X] && !ship.shot_timer)
+{
+    int x = ship.x + (SHIP_W / 2);
+    if(shots_add(true, false, x, ship.y))
+        ship.shot_timer = 5;
+}
+```
+
+We use `shot_timer` to space out the shots a bit; having one appear on every single frame would be a tad excessive. On the other hand, if we're ready to shoot, the `X` key will trigger it, with `shots_add` doing most of the heavy lifting.
+
+
 
 
 > **TODO**
