@@ -795,7 +795,459 @@ Confused? We certainly are! Let's continue.
 
 ## The actual pew-pew bit
 
-Time to add some code for our shots.
+Time to add some code for shots, because space shooters involve shooting.
+
+<details>
+<summary>View source</summary>
+
+```c
+typedef struct SHOT
+{
+    int x, y, dx, dy;
+    int frame;
+    bool ship;
+    bool used;
+} SHOT;
+
+#define SHOTS_N 128
+SHOT shots[SHOTS_N];
+
+void shots_init()
+{
+    for(int i = 0; i < SHOTS_N; i++)
+        shots[i].used = false;
+}
+
+bool shots_add(bool ship, bool straight, int x, int y)
+{
+    al_play_sample(
+        sample_shot,
+        0.3,
+        0,
+        ship ? 1.0 : between_f(1.5, 1.6),
+        ALLEGRO_PLAYMODE_ONCE,
+        NULL
+    );
+
+    for(int i = 0; i < SHOTS_N; i++)
+    {
+        if(shots[i].used)
+            continue;
+
+        shots[i].ship = ship;
+
+        if(ship)
+        {
+            shots[i].x = x - (SHIP_SHOT_W / 2);
+            shots[i].y = y;
+        }
+        else // alien
+        {
+            shots[i].x = x - (ALIEN_SHOT_W / 2);
+            shots[i].y = y - (ALIEN_SHOT_H / 2);
+
+            if(straight)
+            {
+                shots[i].dx = 0;
+                shots[i].dy = 2;
+            }
+            else
+            {
+
+                shots[i].dx = between(-2, 2);
+                shots[i].dy = between(-2, 2);
+            }
+
+            // if the shot has no speed, don't bother
+            if(!shots[i].dx && !shots[i].dy)
+                return true;
+
+            shots[i].frame = 0;
+        }
+
+        shots[i].frame = 0;
+        shots[i].used = true;
+
+        return true;
+    }
+    return false;
+}
+
+void shots_update()
+{
+    for(int i = 0; i < SHOTS_N; i++)
+    {
+        if(!shots[i].used)
+            continue;
+
+        if(shots[i].ship)
+        {
+            shots[i].y -= 5;
+
+            if((shots[i].y < -SHIP_SHOT_H)
+            ) {
+                shots[i].used = false;
+                continue;
+            }
+        }
+        else // alien
+        {
+            shots[i].x += shots[i].dx;
+            shots[i].y += shots[i].dy;
+
+            if((shots[i].x < -ALIEN_SHOT_W)
+            || (shots[i].x > BUFFER_W)
+            || (shots[i].y < -ALIEN_SHOT_H)
+            || (shots[i].y > BUFFER_H)
+            ) {
+                shots[i].used = false;
+                continue;
+            }
+        }
+
+        shots[i].frame++;
+    }
+}
+
+bool shots_collide(bool ship, int x, int y, int w, int h)
+{
+    for(int i = 0; i < SHOTS_N; i++)
+    {
+        if(!shots[i].used)
+            continue;
+
+        // don't collide with one's own shots
+        if(shots[i].ship == ship)
+            continue;
+
+        int sw, sh;
+        if(ship)
+        {
+            sw = ALIEN_SHOT_W;
+            sh = ALIEN_SHOT_H;
+        }
+        else
+        {
+            sw = SHIP_SHOT_W;
+            sh = SHIP_SHOT_H;
+        }
+
+        if(collide(x, y, x+w, y+h, shots[i].x, shots[i].y, shots[i].x+sw, shots[i].y+sh))
+        {
+            fx_add(true, shots[i].x + (sw / 2), shots[i].y + (sh / 2));
+            shots[i].used = false;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void shots_draw()
+{
+    for(int i = 0; i < SHOTS_N; i++)
+    {
+        if(!shots[i].used)
+            continue;
+
+        int frame_display = (shots[i].frame / 2) % 2;
+
+        if(shots[i].ship)
+            al_draw_bitmap(sprites.ship_shot[frame_display], shots[i].x, shots[i].y, 0);
+        else // alien
+        {
+            ALLEGRO_COLOR tint =
+                frame_display
+                ? al_map_rgb_f(1, 1, 1)
+                : al_map_rgb_f(0.5, 0.5, 0.5)
+            ;
+            al_draw_tinted_bitmap(sprites.alien_shot, tint, shots[i].x, shots[i].y, 0);
+        }
+    }
+}
+```
+
+</details>
+
+We'll start with a quick look at our `struct SHOT`. It's pretty similar to `struct FX`:
+
+```c
+typedef struct SHOT
+{
+    int x, y, dx, dy;
+    int frame;
+    bool ship;
+    bool used;
+} SHOT;
+
+#define SHOTS_N 128
+SHOT shots[SHOTS_N];
+```
+
+...although there are a few additions, and <attr title="Projectiles have no romance.">no `spark`</attr>:
+
+* You might remember `dx` / `dy` idiom from earlier, when we bounced assorted things around the screen: they represent the speed of the shot.
+* If `ship` is true, the player's ship fired this shot. Otherwise, it belonged to an alien.
+
+Next up, some choice cuts from `shot_add`, which is predictably called when the player or an alien wants to shoot:
+
+```c
+bool shots_add(bool ship, bool straight, int x, int y)
+{
+    al_play_sample(
+        sample_shot,
+        0.3,
+        0,
+        ship ? 1.0 : between_f(1.5, 1.6),
+        ALLEGRO_PLAYMODE_ONCE,
+        NULL
+    );
+
+    // ...
+```
+
+`shot.flac` is played in all its bloopy glory here, but is tweaked depending on the context: alien shots crank up the `speed` of the sample, making their shots sound higher-pitched.
+
+What's that `straight` function argument, I hear you cry? Well, as you'll see later on, we want some of our aliens to shoot *straight* ahead, while others are capable of sending shots anywhere.
+
+While positioning the shot, we therefore use this to set its `dx` and `dy`:
+
+```c
+if(straight)
+{
+    shots[i].dx = 0;
+    shots[i].dy = 2;
+}
+else
+{
+
+    shots[i].dx = between(-2, 2);
+    shots[i].dy = between(-2, 2);
+}
+```
+
+There's a small chance that, when doing this, we'll create a shot with `dx = 0` and `dy = 0`. In this case, we just give up:
+
+```c
+// if the shot has no speed, don't bother
+if(!shots[i].dx && !shots[i].dy)
+    return true;
+```
+
+That's it for notable stuff in `shot_add`.
+
+Onto `shot_update` - what happens to a live shot on every frame? Well, that depends whether it's the player's or not:
+
+```c
+if(shots[i].ship)
+{
+    shots[i].y -= 5;
+
+    if((shots[i].y < -SHIP_SHOT_H)
+    ) {
+        shots[i].used = false;
+        continue;
+    }
+}
+```
+
+Those of an eagle-eyed persuasion will have noticed that, back in `shot_add`, we didn't bother setting `dx` and `dy` for shots from the player's ship; this is because they always move at the same speed (5 pixels per frame).
+
+Once shots are completely out-of-view, they're removed from play. As player shots only travel upwards, this is a bit easier to detect than with alien shots, which we'll look at next:
+
+```c
+else // alien
+{
+    shots[i].x += shots[i].dx;
+    shots[i].y += shots[i].dy;
+
+    if((shots[i].x < -ALIEN_SHOT_W)
+    || (shots[i].x > BUFFER_W)
+    || (shots[i].y < -ALIEN_SHOT_H)
+    || (shots[i].y > BUFFER_H)
+    ) {
+        shots[i].used = false;
+        continue;
+    }
+}
+```
+
+Nothing surprising in how these are moved, then: we add the shot's speed to its position. Likewise, because they can move in any direction, there's more `<` and `>`ing to be done, so to speak.
+
+### Clash of the pew-pew titans
+
+Next, we need a way of checking whether any shot has hit something. You'll recall the fun we had with the `collide` function earlier on; time to give it a go:
+
+```c
+bool shots_collide(bool ship, int x, int y, int w, int h)
+{
+    for(int i = 0; i < SHOTS_N; i++)
+    {
+        if(!shots[i].used)
+            continue;
+
+        // don't collide with one's own shots
+        if(shots[i].ship == ship)
+            continue;
+
+        int sw, sh;
+        if(ship)
+        {
+            sw = ALIEN_SHOT_W;
+            sh = ALIEN_SHOT_H;
+        }
+        else
+        {
+            sw = SHIP_SHOT_W;
+            sh = SHIP_SHOT_H;
+        }
+
+        if(collide(x, y, x+w, y+h, shots[i].x, shots[i].y, shots[i].x+sw, shots[i].y+sh))
+        {
+            fx_add(true, shots[i].x + (sw / 2), shots[i].y + (sh / 2));
+            shots[i].used = false;
+            return true;
+        }
+    }
+
+    return false;
+}
+```
+
+Despite our earlier protestations, this function isn't the most terrible of the bunch:
+
+* The `x`, `y`, `w` and `h` arguments refer to the box around the object we're checking for collision with any shots.
+* First, we make sure the player's shots don't collide with their ship (and vice versa for aliens).
+* Then we run `collide` (after figuring out the size of the box around this shot).
+* If `collide` returns `true`, we've got stuff to do:
+  * A call to our old friend `fx_add` to make some sparks.
+  * Removal of the shot from the playfield.
+  * A `return true`, so that whatever called `shots_collide` knows some damage has been done.
+
+You'll see `shots_collide` called a couple of times later on. (10 points for each correct guess as to where.)
+
+Lastly we have `shots_draw`, which is *mostly* trivial at this point: it just draws the graphic for each shot on the playfield. There is one thing to note when drawing alien shots, though:
+
+```c
+ALLEGRO_COLOR tint =
+    frame_display
+    ? al_map_rgb_f(1, 1, 1)
+    : al_map_rgb_f(0.5, 0.5, 0.5)
+;
+al_draw_tinted_bitmap(sprites.alien_shot, tint, shots[i].x, shots[i].y, 0);
+```
+
+For the player's shots, we use the `frame` variable to choose a bitmap (either `sprites.ship_shot[0]` or `[1]`). In the case of aliens, though, there's only one: `sprites.alien_shot`. To give this some pizzazz, then, we flash it in and out with [`al_draw_tinted_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_tinted_bitmap).
+
+---
+
+As we cover more and more of the same patterns here, we hope you'll forgive the increased pace. Remember to grab a coffee / beer at some point, or perhaps go outside if you're feeling adventurous. We anticipate that readers' desks are beginning to be flipped at this point, so yeah.
+
+Otherwise, let's push on. Next up, it's the star of the show.
+
+## The player's ship
+
+<details>
+<summary>View source</summary>
+
+```c
+#define SHIP_SPEED 3
+#define SHIP_MAX_X (BUFFER_W - SHIP_W)
+#define SHIP_MAX_Y (BUFFER_H - SHIP_H)
+
+typedef struct SHIP
+{
+    int x, y;
+    int shot_timer;
+    int lives;
+    int respawn_timer;
+    int invincible_timer;
+} SHIP;
+SHIP ship;
+
+void ship_init()
+{
+    ship.x = (BUFFER_W / 2) - (SHIP_W / 2);
+    ship.y = (BUFFER_H / 2) - (SHIP_H / 2);
+    ship.shot_timer = 0;
+    ship.lives = 3;
+    ship.respawn_timer = 0;
+    ship.invincible_timer = 120;
+}
+
+void ship_update()
+{
+    if(ship.lives < 0)
+        return;
+
+    if(ship.respawn_timer)
+    {
+        ship.respawn_timer--;
+        return;
+    }
+
+    if(key[ALLEGRO_KEY_LEFT])
+        ship.x -= SHIP_SPEED;
+    if(key[ALLEGRO_KEY_RIGHT])
+        ship.x += SHIP_SPEED;
+    if(key[ALLEGRO_KEY_UP])
+        ship.y -= SHIP_SPEED;
+    if(key[ALLEGRO_KEY_DOWN])
+        ship.y += SHIP_SPEED;
+
+    if(ship.x < 0)
+        ship.x = 0;
+    if(ship.y < 0)
+        ship.y = 0;
+
+    if(ship.x > SHIP_MAX_X)
+        ship.x = SHIP_MAX_X;
+    if(ship.y > SHIP_MAX_Y)
+        ship.y = SHIP_MAX_Y;
+
+    if(ship.invincible_timer)
+        ship.invincible_timer--;
+    else
+    {
+        if(shots_collide(true, ship.x, ship.y, al_get_bitmap_width(sprites.ship), al_get_bitmap_height(sprites.ship)))
+        {
+            int x = ship.x + (SHIP_W / 2);
+            int y = ship.y + (SHIP_H / 2);
+            fx_add(false, x, y);
+            fx_add(false, x+4, y+2);
+            fx_add(false, x-2, y-4);
+            fx_add(false, x+1, y-5);
+
+            ship.lives--;
+            ship.respawn_timer = 90;
+            ship.invincible_timer = 180;
+        }
+    }
+
+    if(ship.shot_timer)
+        ship.shot_timer--;
+    if(key[ALLEGRO_KEY_X] && !ship.shot_timer)
+    {
+        int x = ship.x + (SHIP_W / 2);
+        if(shots_add(true, false, x, ship.y))
+            ship.shot_timer = 5;
+    }
+}
+
+void ship_draw()
+{
+    if(ship.lives < 0)
+        return;
+    if(ship.respawn_timer)
+        return;
+    if(((ship.invincible_timer / 2) % 3) == 1)
+        return;
+
+    al_draw_bitmap(sprites.ship, ship.x, ship.y, 0);
+}
+```
+
+</details>
 
 
 > **TODO**
