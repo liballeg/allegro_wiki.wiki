@@ -81,6 +81,8 @@ We'll be using every addon we've come across so far:
 * `audio` and `acodec`: for the aforementioned pew-pew sounds.
 * `image`: we've already got an image to load, so we'll need this.
 
+Visual Studio users will want to enable those addons now. For everyone else, we'll run through the `gcc` flags later on.
+
 
 ## General stuff
 
@@ -1910,8 +1912,12 @@ void stars_draw()
 
 This is why we defined `STARS_N` as we did: in order to get a nice, evenly distributed set of stars on the screen, we draw one on every other pixel on the X-axis. Cool? No? Okay.
 
+<!-- possible TODO: add explanation (possibly visually) as to why we do it this way. -->
+
 
 ## Heads up
+
+Y'all heard of a [HUD](https://en.wikipedia.org/wiki/Head-up_display)? This is where we display info to the player like their score and lives.
 
 <details>
 <summary>View source</summary>
@@ -1974,8 +1980,222 @@ void hud_draw()
 
 </details>
 
+Before we display anything of this variety, we've got some setup to do. Firstly, we haven't created a font yet; secondly, how about animating the score a bit?
 
-> **TODO**
+```c
+ALLEGRO_FONT* font;
+long score_display;
+
+void hud_init()
+{
+    font = al_create_builtin_font();
+    must_init(font, "font");
+
+    score_display = 0;
+}
+
+void hud_deinit()
+{
+    al_destroy_font(font);
+}
+```
+
+No surprises here. Next, let's see how that `score_display` works:
+
+```c
+void hud_update()
+{
+    if(frames % 2)
+        return;
+
+    for(long i = 5; i > 0; i--)
+    {
+        long diff = 1 << i;
+        if(score_display <= (score - diff))
+            score_display += diff;
+    }
+}
+```
+
+What's happening here is that we're gradually increasing `score_display` until it matches `score`. However, as with many other things in our game, we're only going to do this every other frame - lest it look frantically fast.
+
+As for *how* it's increased: there's some bit-shifting trickery at work here. In short, if `score_display` is a long way behind `score`, <abbr title="If you've ever played Mario Kart, you'll understand this feeling.">it increases faster</abbr>. As for *how*, read the following aside if you're interested - but, if we're being honest, this is more code-flagellation than important knowledge.
+
+> The more experienced C neckbeards amount you may know that `1 << i` is a computationally cheap way of calculating 2<sup>i</sup>. In the `for` loop above, we are checking whether `score_display` is at least 2<sup>i</sup> behind `score` (where `i` starts at 5 and decreases to 1), and - if this is true - adds 2<sup>i</sup> to `score_display`. This happens to give us a nicely adaptive 'rolling' score animation for the numbers we're dealing with.
+
+At long last, we've got everything in place to draw the HUD. Let's example each piece of `hud_draw` in turn:
+
+```c
+void hud_draw()
+{
+    al_draw_textf(
+        font,
+        al_map_rgb_f(1,1,1),
+        1, 1,
+        0,
+        "%06ld",
+        score_display
+    );
+
+    // ...
+```
+
+First, we add the score in the upper-left corner. The `%06ld` format ensures we have lots of leading zeroes - [6 seems to be a good number](https://upload.wikimedia.org/wikipedia/en/5/50/NES_Super_Mario_Bros.png).
+
+```c
+int spacing = LIFE_W + 1;
+for(int i = 0; i < ship.lives; i++)
+    al_draw_bitmap(sprites.life, 1 + (i * spacing), 10, 0);
+```
+
+Next, the player's remaining lives - one tiny ship sprite for each.
+
+```c
+if(ship.lives < 0)
+    al_draw_text(
+        font,
+        al_map_rgb_f(1,1,1),
+        BUFFER_W / 2, BUFFER_H / 2,
+        ALLEGRO_ALIGN_CENTER,
+        "G A M E  O V E R"
+    );
+```
+
+Finishing as we started (on a grave note), we let the player know if they're out of lives.
+
+---
+
+Somehow, we've now got everything in place. We hope you're as relieved as us. All that remains is to put it all together...
+
+
+## Finale
+
+<details>
+<summary>View source</summary>
+
+```c
+int main()
+{
+    must_init(al_init(), "allegro");
+    must_init(al_install_keyboard(), "keyboard");
+
+    ALLEGRO_TIMER* timer = al_create_timer(1.0 / 60.0);
+    must_init(timer, "timer");
+
+    ALLEGRO_EVENT_QUEUE* queue = al_create_event_queue();
+    must_init(queue, "queue");
+
+    disp_init();
+
+    audio_init();
+
+    must_init(al_init_image_addon(), "image");
+    sprites_init();
+
+    hud_init();
+
+    must_init(al_init_primitives_addon(), "primitives");
+
+    must_init(al_install_audio(), "audio");
+    must_init(al_init_acodec_addon(), "audio codecs");
+    must_init(al_reserve_samples(16), "reserve samples");
+
+    al_register_event_source(queue, al_get_keyboard_event_source());
+    al_register_event_source(queue, al_get_display_event_source(disp));
+    al_register_event_source(queue, al_get_timer_event_source(timer));
+
+    keyboard_init();
+    fx_init();
+    shots_init();
+    ship_init();
+    aliens_init();
+    stars_init();
+
+    frames = 0;
+    score = 0;
+
+    bool done = false;
+    bool redraw = true;
+    ALLEGRO_EVENT event;
+
+    al_start_timer(timer);
+
+    while(1)
+    {
+        al_wait_for_event(queue, &event);
+
+        switch(event.type)
+        {
+            case ALLEGRO_EVENT_TIMER:
+                fx_update();
+                shots_update();
+                stars_update();
+                ship_update();
+                aliens_update();
+                hud_update();
+
+                if(key[ALLEGRO_KEY_ESCAPE])
+                    done = true;
+
+                redraw = true;
+                frames++;
+                break;
+
+            case ALLEGRO_EVENT_DISPLAY_CLOSE:
+                done = true;
+                break;
+        }
+
+        if(done)
+            break;
+
+        keyboard_update(&event);
+
+        if(redraw && al_is_event_queue_empty(queue))
+        {
+            disp_pre_draw();
+            al_clear_to_color(al_map_rgb(0,0,0));
+
+            stars_draw();
+            aliens_draw();
+            shots_draw();
+            fx_draw();
+            ship_draw();
+
+            hud_draw();
+
+            disp_post_draw();
+            redraw = false;
+        }
+    }
+
+    sprites_deinit();
+    hud_deinit();
+    audio_deinit();
+    disp_deinit();
+    al_destroy_timer(timer);
+    al_destroy_event_queue(queue);
+
+    return 0;
+}
+```
+
+</details>
+
+The crazy thing about our `main` function is that there's barely anything to say about it. It's just a standard Allegro event loop, of which you've seen plenty in this tutorial, with all of your hard work from above slotted into it.
+
+### Compile & run
+
+For Linux and macOS users:
+
+```bash
+gcc game.c -o game $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 allegro_audio-5 allegro_acodec-5 allegro_image-5 --libs --cflags)
+./game
+```
+
+Visual Studio users should already be good to go.
+
+> **TODO**: tasks left for the reader
 
 ---
 
