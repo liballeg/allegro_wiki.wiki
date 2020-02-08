@@ -432,7 +432,7 @@ ALLEGRO_BITMAP* sprite_grab(int x, int y, int w, int h)
 
 void sprites_init()
 {
-    sprites._sheet = al_load_bitmap("../spritesheet.png");
+    sprites._sheet = al_load_bitmap("spritesheet.png");
     must_init(sprites._sheet, "spritesheet");
 
     sprites.ship = sprite_grab(0, 0, SHIP_W, SHIP_H);
@@ -534,12 +534,12 @@ void audio_init()
     al_init_acodec_addon();
     al_reserve_samples(128);
 
-    sample_shot = al_load_sample("../shot.flac");
+    sample_shot = al_load_sample("shot.flac");
     must_init(sample_shot, "shot sample");
 
-    sample_explode[0] = al_load_sample("../explode1.flac");
+    sample_explode[0] = al_load_sample("explode1.flac");
     must_init(sample_explode[0], "explode[0] sample");
-    sample_explode[1] = al_load_sample("../explode2.flac");
+    sample_explode[1] = al_load_sample("explode2.flac");
     must_init(sample_explode[1], "explode[1] sample");
 }
 
@@ -2186,6 +2186,8 @@ The crazy thing about our `main` function is that there's barely anything to say
 
 ### Compile & run
 
+Visual Studio users should already be good to go (if they were [paying attention earlier](#headers)).
+
 For Linux and macOS users:
 
 ```bash
@@ -2193,9 +2195,7 @@ gcc game.c -o game $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 al
 ./game
 ```
 
-Visual Studio users should already be good to go.
-
-> **TODO**: tasks left for the reader
+> **TODO**: tasks left for the reader, more graphics, lead-in to epilogue
 
 ---
 
