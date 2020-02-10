@@ -46,7 +46,7 @@ With that much code, asking you to add a line here and there would be a long, di
 
 ### How we'll do this
 
-Make a new `game.c` file. As we progress, copy-and-paste each block of code from the *View Source* dropdowns to the bottom of your file. Then, read our walkthrough of that code.
+Make a new `game.c` file. As we progress, copy-and-paste each block of code from the *View source* dropdowns to the bottom of your file. Then, read our walkthrough of that code.
 
 ---
 
@@ -2051,7 +2051,7 @@ What's happening here is that we're gradually increasing `score_display` until i
 
 As for *how* it's increased: there's some bit-shifting trickery at work here. In short, if `score_display` is a long way behind `score`, <abbr title="If you've ever played Mario Kart, you'll understand this feeling.">it increases faster</abbr>. As for *how*, read the following if you're interested - but, if we're being honest, this is more code-flagellation than important knowledge.
 
-> The more experienced C neckbeards amount you may know that `1 << i` is a computationally cheap way of calculating 2<sup>i</sup>. In the `for` loop above, we are checking whether `score_display` is at least 2<sup>i</sup> behind `score` (where `i` starts at 5 and decreases to 1), and - if this is true - we add 2<sup>i</sup> to `score_display`. This happens to give us a nicely adaptive 'rolling' score animation for the numbers we're dealing with.
+> The C neckbeards amount you may know that `1 << i` is a computationally cheap way of calculating 2<sup>i</sup>. In the `for` loop above, we are checking whether `score_display` is at least 2<sup>i</sup> behind `score` (where `i` starts at 5 and decreases to 1), and - if this is true - we add 2<sup>i</sup> to `score_display`. This happens to give us a nicely adaptive 'rolling' score animation for the numbers we're dealing with.
 
 At long last, we've got everything in place to draw the HUD. Let's examine each piece of `hud_draw` in turn:
 
@@ -2095,7 +2095,7 @@ Finishing as we started (on a grave note), we let the player know if they're out
 
 ---
 
-Somehow, we've now got everything in place. We hope you're as relieved as us. All that remains is to put it all together...
+We've now got everything in place. All that remains is to put it all together...
 
 
 ## Finale
@@ -2212,18 +2212,26 @@ int main()
 
 </details>
 
-The crazy thing about our `main` function is that there's barely anything to say about it. It's just a standard Allegro event loop, of which you've seen plenty in this tutorial, with all of your hard work from above slotted into it.
+The crazy thing about our `main` function is that there's barely anything to say about it. It's just a standard Allegro event loop - of which you've seen plenty in this tutorial - but with all of our hard work from above slotted into it.
 
 ### Compile & run
 
 Visual Studio users should already be good to go (if they were [paying attention earlier](#headers)).
 
-For Linux and macOS users:
+For everyone else, here's your final compile-and-run command:
 
 ```bash
 gcc game.c -o game $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 allegro_audio-5 allegro_acodec-5 allegro_image-5 --libs --cflags)
 ./game
 ```
+
+At long last - providing everything's in place (or should we say 'in paste') - you should be greeted with a functional game.
+
+<p align="center">
+[[img/hello-17-complete.png]]
+</p>
+
+
 
 > **TODO**: tasks left for the reader, more graphics, lead-in to epilogue
 
