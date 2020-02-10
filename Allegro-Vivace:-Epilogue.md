@@ -6,7 +6,7 @@ Well done for getting this far. But now, the bad news: reading only this tutoria
 
 ### Learning more
 
-Firstly, we'd recommend messing around with the code you assembled in this tutorial (far more than you've been urged to do already); try to make it your own. Things learnt by experience aren't easily forgotten! 
+Firstly, we'd recommend messing around with the code you assembled in this tutorial (far more than you've been urged to do already); try to make it your own. Things learnt by experience aren't easily forgotten!
 
 This wiki also has several more in-depth [[tutorials & guides|Tutorials and guides]]. Give the ones that interest you a read.
 
@@ -14,9 +14,9 @@ Additionally, Allegro's [example programs](https://github.com/liballeg/allegro5/
 
 ### Don't overexert yourself
 
-**Start small.** For goodness sake, start small! Don't aim to create a complete game at first; begin with the parts that make up a game, like making things move, responding to user input, etc. just like we've done in this tutorial.
+**Start small.** For goodness sake, start small! Don't aim to create a complete game at first; begin with the parts that make up a game, like making things move, responding to user input, etc. just like we've done in this tutorial. You'll note the huge amount of code that went into making even a simple space shooter!
 
-The first games you create should be simple, but they don't necessarily have to be clones of Pong or Tetris (though implementing either of those games is a fantastic exercise for beginners). Otherwise, try to think of a fun game mechanic and implement that - and when the core gameplay is done, only then should you focus your attention on the details and polishing.
+So, moving forward: the games you go on to create should be simple, but they don't necessarily have to be clones of Pong or Tetris (though implementing either of those games is another fantastic exercise for beginners). Otherwise, try to think of a fun game mechanic and implement that - and when the core gameplay is done, only then should you focus your attention on the details and polishing.
 
 A common mistake is to try to create an RPG (or worse, an MMORPG) as your first serious attempt at a game. Don't do this! We've seen *countless* examples of novice programmers buckling under the weight of these genres in the forums. Massive projects are often just too hard to take on by yourself without a good degree of experience; the newbie's eyes are too often bigger than his stomach, and even if you've got the motivation to keep going when the sheer scale of your project becomes apparent, you could end up rehashing your game again and again until you land yourself in [development hell](https://en.wikipedia.org/wiki/Development_hell). If you don't believe us, [ask Phil Fish](http://buy.indiegamethemovie.com/).
 
