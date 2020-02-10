@@ -1420,7 +1420,7 @@ This unwieldy equation evaluates to *"don't show the ship on the 2nd and 3rd fra
 [[img/hello-14-aliens.png]]
 </p>
 
-We're going to implement those aliens now. If you look at `spritesheet.png` under a magnifying glass, you'll see 3 distinct types - and while they all behave pretty similarly, it's the differences between them that bulk out the code here. So, be warned, this is the largest of the sections.
+We're going to implement those aliens now. If you look at `spritesheet.png` under a magnifying glass, you'll have seen the 3 distinct types above - and while they all behave pretty similarly, it's the differences between them that bulk out the code here. So, be warned, this is the largest of the sections.
 
 <details>
 <summary>View source</summary>
