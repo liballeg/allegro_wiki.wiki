@@ -1,5 +1,3 @@
-> **Incomplete:** 'Gameplay' is WIP; 'Epilogue' needs proofreading.
-
 ### Contents
 
 1. [Introduction](#introduction)
