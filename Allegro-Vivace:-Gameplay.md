@@ -2231,6 +2231,14 @@ At long last - providing everything's in place (or should we say 'in paste') - y
 [[img/hello-17-complete.png]]
 </p>
 
+For those who've forgotten the controls amidst the sea of code:
+
+* Up/down/left/right to move.
+* X to shoot.
+* Esc to quit.
+
+## Where to next?
+
 
 
 > **TODO**: tasks left for the reader, more graphics, lead-in to epilogue
