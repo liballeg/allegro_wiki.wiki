@@ -1876,7 +1876,7 @@ void stars_draw()
 
 </details>
 
-Here's our first bit of polish. Compared with the behemothic structs we've seen so far, stars are simple:
+Here's our first bit of polish. Compared with the behemothic `struct`s we've seen so far, stars are simple:
 
 ```c
 typedef struct STAR
@@ -1906,7 +1906,7 @@ void stars_init()
 }
 ```
 
-`stars_update()` then (perhaps predictably) adds `speed` to `y` on every frame. If a star goes out of view, it's nudged back to the top and given a different (but still random) speed.
+`stars_update()` then (perhaps predictably) adds `speed` to `y` on every frame. If a star goes out of view, it's nudged back to the top and given a different (but still random) speed:
 
 ```c
 void stars_update()
@@ -1938,14 +1938,16 @@ void stars_draw()
 }
 ```
 
-This is why we defined `STARS_N` as we did: in order to get a nice, evenly distributed set of stars on the screen, we draw one on every other pixel on the X-axis. Cool? No? Okay.
-
-<!-- possible TODO: add explanation (possibly visually) as to why we do it this way. -->
+This is why we defined `STARS_N` as we did: in order to get a nice, evenly-distributed set of stars on the screen, we draw one on every other pixel on the X-axis. Cool? No? Okay.
 
 
 ## Heads up
 
-Y'all heard of a [HUD](https://en.wikipedia.org/wiki/Head-up_display)? This is where we display info to the player like their score and lives.
+<p align="center">
+[[img/hello-16-hud.png]]
+</p>
+
+Y'all heard of a [HUD](https://en.wikipedia.org/wiki/Head-up_display)? This is where we display info to the player on their progress - like their score and remaining lives.
 
 <details>
 <summary>View source</summary>
@@ -2047,11 +2049,11 @@ void hud_update()
 
 What's happening here is that we're gradually increasing `score_display` until it matches `score`. However, as with many other things in our game, we're only going to do this every other frame - lest it look frantically fast.
 
-As for *how* it's increased: there's some bit-shifting trickery at work here. In short, if `score_display` is a long way behind `score`, <abbr title="If you've ever played Mario Kart, you'll understand this feeling.">it increases faster</abbr>. As for *how*, read the following aside if you're interested - but, if we're being honest, this is more code-flagellation than important knowledge.
+As for *how* it's increased: there's some bit-shifting trickery at work here. In short, if `score_display` is a long way behind `score`, <abbr title="If you've ever played Mario Kart, you'll understand this feeling.">it increases faster</abbr>. As for *how*, read the following if you're interested - but, if we're being honest, this is more code-flagellation than important knowledge.
 
-> The more experienced C neckbeards amount you may know that `1 << i` is a computationally cheap way of calculating 2<sup>i</sup>. In the `for` loop above, we are checking whether `score_display` is at least 2<sup>i</sup> behind `score` (where `i` starts at 5 and decreases to 1), and - if this is true - adds 2<sup>i</sup> to `score_display`. This happens to give us a nicely adaptive 'rolling' score animation for the numbers we're dealing with.
+> The more experienced C neckbeards amount you may know that `1 << i` is a computationally cheap way of calculating 2<sup>i</sup>. In the `for` loop above, we are checking whether `score_display` is at least 2<sup>i</sup> behind `score` (where `i` starts at 5 and decreases to 1), and - if this is true - we add 2<sup>i</sup> to `score_display`. This happens to give us a nicely adaptive 'rolling' score animation for the numbers we're dealing with.
 
-At long last, we've got everything in place to draw the HUD. Let's example each piece of `hud_draw` in turn:
+At long last, we've got everything in place to draw the HUD. Let's examine each piece of `hud_draw` in turn:
 
 ```c
 void hud_draw()
@@ -2068,7 +2070,7 @@ void hud_draw()
     // ...
 ```
 
-First, we add the score in the upper-left corner. The `%06ld` format ensures we have lots of leading zeroes - [6 seems to be a good number](https://upload.wikimedia.org/wikipedia/en/5/50/NES_Super_Mario_Bros.png).
+First, we draw the score in the upper-left corner. The `%06ld` format ensures we have lots of leading zeroes - [6 seems to be a good number](https://upload.wikimedia.org/wikipedia/en/5/50/NES_Super_Mario_Bros.png).
 
 ```c
 int spacing = LIFE_W + 1;
