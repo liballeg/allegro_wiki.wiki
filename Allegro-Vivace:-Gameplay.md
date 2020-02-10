@@ -2231,7 +2231,7 @@ At long last - providing everything's in place (or should we say 'in paste') - y
 [[img/hello-17-complete.png]]
 </p>
 
-If it doesn't compile, [[grab a complete copy of the source|src/game.c]].
+If it doesn't compile, try [[grabbing a complete copy of the source|src/game.c]].
 
 For those who've forgotten the controls amidst the sea of code:
 
@@ -2244,16 +2244,16 @@ For those who've forgotten the controls amidst the sea of code:
 Seriously!? Okay, well while we imagine you'll have already staggered off to the bar by this point, there's a ton of stuff that can be improved with what we've already done. To name a few:
 
 * First off, everything's black & white! Add some color; edit the spritesheet, [tint](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_tinted_bitmap) what's already there, or make the stars random colors.
-* Add some music. As we mentioned in the [[sound section|Allegro Vivace: Sound]], [The Mod Archive](https://modarchive.org/) has tons of ol'skool music that Allegro will happily play.
+* Add some music. As we mentioned back in the [[sound section|Allegro Vivace: Sound]], [The Mod Archive](https://modarchive.org/) has tons of ol'skool music that Allegro will happily play.
 * Add *high score* functionality; find a way for the program to remember the best score it's seen after it restarts.
-* At the moment, the player can fly into aliens and nothing happens. Use `collide()` to check for this, and blow up both the player and the alien in question when it happens.
-* Make more aliens (and perhaps *stronger* aliens) appear as time goes on, so the game gets progressively more difficult.
-* When the player's ship - and `THICCBOI` aliens - explode, `fx_add()` plays the same sounds multiple times. This is inefficient; figure out how we can avoid this (there are a few ways).
-  * The same happens when `THICCBOI` aliens shoot, as they spawn 4 shots at a time. Try applying a similar fix there.
+* At the moment, the player can fly into aliens and nothing happens. Use `collide()` to check for this, and blow up both the player and the alien in question.
+* Make more aliens (and perhaps *stronger* aliens) appear as time goes on, so the game gets progressively harder.
+* When the player's ship (and `THICCBOI` aliens) explode, `fx_add()` plays the same sounds multiple times. This is inefficient; figure out how we can avoid this. There are a few ways to do it.
+  * The same problem occurs when `THICCBOI` aliens shoot, as they spawn 4 shots at a time. Try applying a similar fix there.
   * Once you've done that, our call to `al_reserve_samples()` can be given a significantly smaller number.
-* By following the instructions on [[Resolution Independence]] article, make the game fullscreen, and adaptively scale-up the graphics to fill the player's entire display (rather than having `DISP_SCALE` locked at 3).
+* By following the instructions on [[Resolution Independence]] article, make the game [fullscreen](https://liballeg.org/a5docs/trunk/display.html#al_set_new_display_flags), and adaptively scale-up the graphics to fill the entire display (rather than having a window with `DISP_SCALE` locked at 3).
 * Split up that absolutely huge `game.c` file. If you've not dabbled in the art of using multiple `.c` files, [this Stack Overflow question](https://stackoverflow.com/q/5128664/1993313) is a good place to start.
-* Add an optional second player with different controls and score.
+* Add an optional second player with separate controls and score.
 
 ---
 
