@@ -904,8 +904,8 @@ void shots_update()
         {
             shots[i].y -= 5;
 
-            if((shots[i].y < -SHIP_SHOT_H)
-            ) {
+            if(shots[i].y < -SHIP_SHOT_H)
+            {
                 shots[i].used = false;
                 continue;
             }
@@ -1009,7 +1009,7 @@ SHOT shots[SHOTS_N];
 * You might remember the `dx` / `dy` idiom from earlier in the tutorial, when we bounced assorted things around the screen; these variables hold the velocity of the shot.
 * If `ship` is true, the player's ship fired this shot. Otherwise, it belonged to an alien.
 
-Next up, some choice cuts from `shot_add`, which is predictably called when the player or an alien wants to shoot:
+Next up, some choice cuts from `shots_add()`, which is predictably called when the player or an alien wants to shoot:
 
 ```c
 bool shots_add(bool ship, bool straight, int x, int y)
@@ -1046,7 +1046,7 @@ else
 }
 ```
 
-There's a small chance that - with these calls to `between` - we'll create a shot with `dx = 0` and `dy = 0`. In this case, we just give up:
+There's a small chance that - with these calls to `between()` - we'll create a shot with `dx = 0` and `dy = 0`. In this case, we just give up:
 
 ```c
 // if the shot has no speed, don't bother
@@ -1054,24 +1054,24 @@ if(!shots[i].dx && !shots[i].dy)
     return true;
 ```
 
-...and that's it for notable stuff in `shot_add`.
+...and that's it for notable stuff in `shots_add()`.
 
-Onto `shot_update` - what happens to a live shot on every frame? Well, that depends whether it's the player's or not:
+Onto `shots_update()` - what happens to a live shot on every frame? Well, that depends whether it's the player's or not:
 
 ```c
 if(shots[i].ship)
 {
     shots[i].y -= 5;
 
-    if((shots[i].y < -SHIP_SHOT_H)
-    ) {
+    if(shots[i].y < -SHIP_SHOT_H)
+    {
         shots[i].used = false;
         continue;
     }
 }
 ```
 
-Those of an eagle-eyed persuasion will have noticed that, back in `shot_add`, we didn't bother setting `dx` and `dy` for shots from the player's ship; this is because they always move at the same speed (upwards at 5 pixels per frame).
+Those of an eagle-eyed persuasion will have noticed that, back in `shots_add()`, we didn't bother setting `dx` and `dy` for shots from the player's ship; this is because they always move at the same speed (upwards at 5 pixels per frame).
 
 Once shots are completely out-of-view, they're removed from play. As player shots only travel upwards, this is a bit easier to detect than with alien shots, which we'll look at next:
 
@@ -1092,11 +1092,11 @@ else // alien
 }
 ```
 
-Nothing surprising in how these are moved, then: we add the shot's speed to its position. Likewise, because they can move in any direction, there's more `<` and `>`ing to be done, so to speak.
+Nothing surprising in how these are moved, then: we add the shot's velocity to its position. Likewise, because they can move in any direction, there's more `<` and `>`ing to be done, so to speak.
 
 ### Clash of the pew-pew titans
 
-Next, we need a way of checking whether any shot has hit something. You'll recall the fun we had with the `collide` function earlier on - time to give it a go:
+Next, we need a way of checking whether any shot has hit something. You'll recall the fun we had with `collide()` earlier on - time to give it a go:
 
 ```c
 bool shots_collide(bool ship, int x, int y, int w, int h)
@@ -1137,16 +1137,18 @@ bool shots_collide(bool ship, int x, int y, int w, int h)
 Despite our earlier protestations, this function isn't the most terrible of the bunch:
 
 * The `x`, `y`, `w` and `h` arguments refer to the box around the object we're checking for collision with any shots.
-* First, we make sure the player's shots don't collide with their ship (and vice versa for aliens).
+* First, we make sure the player's shots don't collide with their own ship (and vice versa for aliens).
 * Then we run `collide` (after figuring out the size of the box around this shot).
 * If `collide` returns `true`, we've got stuff to do:
   * A call to our old friend `fx_add` to make some sparks.
   * Removal of the shot from play.
-  * A `return true`, so that whatever called `shots_collide` knows some damage has been done.
+  * A `return true`, so that whatever called `shots_collide()` knows some damage has been done.
 
-You'll see `shots_collide` called a couple of times later on. (10 points for each correct guess as to where.)
+You'll see `shots_collide()` called *twice* later on. 10 points for each correct guess as to where.
 
-Lastly we have `shots_draw`, which is *mostly* trivial at this point: it just draws the graphic for each shot on the playfield. There is one thing to note when drawing alien shots, though:
+### A quick draw
+
+Lastly we have `shots_draw()`, which is *mostly* trivial at this point: it just draws the bitmap for every active shot. There is one thing to note when drawing alien shots, though:
 
 ```c
 ALLEGRO_COLOR tint =
@@ -1165,9 +1167,9 @@ To give this some pizzazz, then, we flash it in and out with [`al_draw_tinted_bi
 
 As we cover more and more of the same patterns here, we hope you'll forgive the increased pace; we anticipate that readers' desks are beginning to be flipped at this point. Remember to grab a coffee / beer at some point. <sub>Deodorant is good too.</sub>
 
-Otherwise, let's push on. Next up, it's the star of the show.
+Otherwise, let's push on. Next up, we give the protagonist so well-needed attention.
 
-## Shippy McShipFace
+## Ready Player 1
 
 <details>
 <summary>View source</summary>
@@ -1248,7 +1250,7 @@ void ship_update()
 
     if(ship.shot_timer)
         ship.shot_timer--;
-    if(key[ALLEGRO_KEY_X] && !ship.shot_timer)
+    else if(key[ALLEGRO_KEY_X])
     {
         int x = ship.x + (SHIP_W / 2);
         if(shots_add(true, false, x, ship.y))
@@ -1271,7 +1273,7 @@ void ship_draw()
 
 </details>
 
-The player is different from our `FX` and `SHOT`s, because there's only one `SHIP` - so no looping needed. Let's have a look at how they start out:
+The player is different from our `FX` and `SHOT`s, because there's only one `SHIP` - so no looping needed. Let's have a look at how things start out:
 
 ```c
 typedef struct SHIP
@@ -1295,9 +1297,9 @@ void ship_init()
 }
 ```
 
-So, they start with 3 lives, centred on the screen, and *invincible* - at least for a couple of seconds, because the `timer`s are measured in frames. These variables should be relatively self-explanatory, but we'll see how they work shortly.
+So, they get 3 lives, are centred on the screen, and are *invincible* - at least for a couple of seconds. These variables might be relatively self-explanatory at this point, but we'll see how they work shortly.
 
-Now let's head straight onto `ship_update`:
+Now let's head onto `ship_update()`:
 
 ```c
 void ship_update()
@@ -1308,9 +1310,9 @@ void ship_update()
     // ...
 ```
 
-Erk, that's an frosty reception. Necessary, though, unless we're planning on the player living forever.
+A frosty reception. Necessary, though, unless we're planning on the player living forever.
 
-Life ain't fair, though - so if the player has totally run out of lives, there's no `ship_update`-ing to do. Likewise, if they've just been blown up, they might be waiting to respawn, constituting another early `return`:
+Life ain't fair, though - so if the player has totally run out of lives, there's no `ship_update()` to do. Likewise, if they've just been blown up, they might be waiting to respawn, constituting another early `return`:
 
 ```c
 if(ship.respawn_timer)
@@ -1343,7 +1345,7 @@ Next, we move the ship around according to the keys pressed:
         ship.y = SHIP_MAX_Y;
 ```
 
-There's also some hemming-in of the player's movements going on here, because we don't want them flying out of the playfield. That's because it'd make it too easy for them to avoid what comes next:
+There's some hemming-in of the player's movements going on here, because we don't want them flying out of the playfield. That's because it'd make it too easy for them to avoid what comes next:
 
 ```c
 if(ship.invincible_timer)
@@ -1366,9 +1368,9 @@ else
 }
 ```
 
-At this point - if they've not got some invincibility to spare - we're checking whether the player is dodging the aliens' barrage successfully by making our first call to `shots_collide`. If that comes back positive, it's bad news:
+At this point - if they've not got some invincibility to spare - we're checking whether the player is dodging the aliens' barrage successfully by making our first call to `shots_collide()`. If that comes back positive, it's bad news:
 
-* `fx_add` gets spammed with new explosions to add.
+* `fx_add()` gets spammed with new explosions.
 * `ship.lives--` probably speaks for itself.
 * `respawn_timer` and `invincible_timer` are set, to give the player some <abbr title="Or, time to think about their terrible performance.">breathing space</abbr>.
 
@@ -1377,7 +1379,7 @@ However, if they were lucky enough to dodge every alien shot currently on the fi
 ```c
 if(ship.shot_timer)
     ship.shot_timer--;
-if(key[ALLEGRO_KEY_X] && !ship.shot_timer)
+else if(key[ALLEGRO_KEY_X])
 {
     int x = ship.x + (SHIP_W / 2);
     if(shots_add(true, false, x, ship.y))
@@ -1385,7 +1387,7 @@ if(key[ALLEGRO_KEY_X] && !ship.shot_timer)
 }
 ```
 
-We use `shot_timer` to space out the shots a bit; having one appear on every single frame would be a tad excessive. On the other hand, if we're ready to shoot, the `X` key will trigger it, with `shots_add` doing most of the heavy lifting.
+We use `shot_timer` to space out the shots a bit; having one appear on every single frame would be a tad excessive. On the other hand, if we're ready to shoot, the `X` key will trigger it, with `shots_add()` doing most of the heavy lifting.
 
 Believe it or not, that's almost all there is to say here. All that's left is to draw the ship itself:
 
@@ -1403,16 +1405,20 @@ void ship_draw()
 }
 ```
 
-No real feat of engineering, other than to say that the ship obviously isn't drawn when there's a game over (or it's just been blown up), and that it characteristically flickers when invincible:
+No real feat of engineering, other than to say that the ship obviously isn't drawn when there's a game over (or it's just been blown up), and that it characteristically blinks when invincible:
 
 ```c
 if(((ship.invincible_timer / 2) % 3) == 1)
 ```
 
-This unwieldy equation evaluates to *"don't show the ship on the 2nd and 3rd frame in every 6 frames"*, which happens to be a good balance for a flickering effect.
+This unwieldy equation evaluates to *"don't show the ship on the 2nd and 3rd frame in every 6 frames"*, which happens to be a good balance for a blinking effect.
 
 
 ## The villains appear
+
+<p align="center">
+[[img/hello-14-aliens.png]]
+</p>
 
 We're going to implement those aliens now. If you look at `spritesheet.png` under a magnifying glass, you'll see 3 distinct types - and while they all behave pretty similarly, it's the differences between them that bulk out the code here. So, be warned, this is the largest of the sections.
 
