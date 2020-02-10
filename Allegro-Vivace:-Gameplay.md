@@ -565,6 +565,8 @@ void audio_deinit()
 
 </details>
 
+---
+
 You might be seeing a pattern emerge now: we define a bunch of variables, maybe add some constants, write an `init` function (and sometimes a `deinit` too), and then anything else we might need to call while we're playing the game.
 
 That said, none of the code we've added so far has actually drawn anything to the screen! This is frankly ridiculous and must be remedied.
@@ -666,7 +668,7 @@ typedef struct FX
 FX fx[FX_N];
 ```
 
-We've got 128 of these bad bois ready to go in our `fx` array. In `fx_init`, we then mark all of them as not `used`:
+We've got 128 of these bad bois ready to go in our `fx` array. In `fx_init()`, we then mark all of them as not `used`:
 
 ```c
 void fx_init()
@@ -712,7 +714,7 @@ We've already got sparks and explosions loaded into our `sprites` struct, ready 
 </sub>
 </p>
 
-So, in `fx_add`, we're looping through the `fx` array until we find one that isn't `used`. Once we do, we set it up with the given coordinates, and whether it's to be a `spark` or not.
+So, in `fx_add()`, we're looping through the `fx` array until we find one that isn't `used`. Once we do, we set it up with the given coordinates, and whether it's to be a `spark` or not.
 
 In the case of explosions, we also take the opportunity to play either `explode1.flac` or `explode2.flac`.
 
@@ -736,7 +738,7 @@ void fx_update()
 }
 ```
 
-`fx_update` is to run every frame, and makes sure that the `frame` variables of `used` effects are incremented. Once the effect has run its course, it is returned to being un-`used`.
+`fx_update()` is to run every frame, and makes sure that the `frame` variables of `used` effects are incremented. Once the effect has run its course, it is returned to being un-`used`.
 
 Note that we defined `EXPLOSION_FRAMES` and `SPARKS_FRAMES` back when we dealt with our sprites - and on that subject...
 
@@ -764,9 +766,9 @@ void fx_draw()
 }
 ```
 
-`fx_draw` loops through the `fx` array yet again - but this time, with the intent of drawing `used` effects to the screen.
+`fx_draw()` loops through the `fx` array yet again - but this time, with the intent of drawing `used` effects to the screen.
 
-Firstly - if you happened to wonder why, in `fx_update`, we *doubled* the number of frames of explosions and sparks - here's your answer:
+Firstly - if you happened to wonder why, in `fx_update()`, we *doubled* the number of frames of explosions and sparks - here's your answer:
 
 ```c
 int frame_display = fx[i].frame / 2;
@@ -774,9 +776,9 @@ int frame_display = fx[i].frame / 2;
 
 We're actually cutting `frame` in half. Why? Well, this is purely out of laziness; otherwise, we'd have to have twice as many frames in our spritesheet for our effects. I'm afraid that's all there is to it: your wiki authors are lazy.
 
-We could draw the 3 or 4 frames we have without the `/2`, but the effect would disappear pretty quickly. So, there you have it: this is the programming equivalent of filler material!
+We could draw the 3 or 4 frames we have without the `/2`, but the effect would disappear pretty quickly. So, there you have it: this is the programming equivalent of polyfiller.
 
-Next up, we pick the `ALLEGRO_BITMAP` to draw (depending on `spark` and `frame`), and finally get to the business of calling [`al_draw_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_bitmap):
+Next, we pick the `ALLEGRO_BITMAP` to draw (depending on `spark` and `frame`), and finally get to the business of calling [`al_draw_bitmap()`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_bitmap):
 
 ```c
 ALLEGRO_BITMAP* bmp =
@@ -790,13 +792,13 @@ int y = fx[i].y - (al_get_bitmap_height(bmp) / 2);
 al_draw_bitmap(bmp, x, y, 0);
 ```
 
-You'll notice that we're centering the bitmap on `x` and `y` here; this is because the size of the bitmap varies depending on the frame, so it's easier to just say `x` and `y` are the center of the effect.
+You'll notice that we're centering the bitmap on `x` and `y` here; this is because the size of the effect's bitmap varies depending on the frame, so it's easier to just say `x` and `y` are the center of the effect.
 
 ---
 
-We mentioned earlier that a pattern was emerging with our code - and from this point on, that pattern's going to get even more rigid.
+We mentioned earlier that a pattern was emerging with our code. From this point on, that pattern is going to get even more rigid.
 
-For the rest of the objects in the game, we're going to be doing *very* similar things to what we've just done with our effects:
+For the rest of the objects in the game, we're going to be doing *very* similar things to what we've just done:
 
 * Define a `struct`, like `FX`.
 * Instantiate a big array - like our 128 `FX` structs above.
@@ -805,9 +807,13 @@ For the rest of the objects in the game, we're going to be doing *very* similar 
 * Write an `update` function to be called once per frame, updating every object we've added.
 * Write a `draw` function to draw all of the objects we've added.
 
-Confused? We certainly are! Let's continue.
+Confused? Pretend you're not! Let's continue.
 
-## The actual pew-pew bit
+## Pew-pew actualization
+
+<p align="center">
+[[img/hello-13-bullets.png]]
+</p>
 
 Time to add some code for shots, because space shooters involve shooting.
 
@@ -1000,7 +1006,7 @@ SHOT shots[SHOTS_N];
 
 ...although there are a few additions, and no <abbr title="Projectiles have no romance.">`spark`</abbr>:
 
-* You might remember the `dx` / `dy` idiom from earlier in the tutorial, when we bounced assorted things around the screen; they represent the speed of the shot.
+* You might remember the `dx` / `dy` idiom from earlier in the tutorial, when we bounced assorted things around the screen; these variables hold the velocity of the shot.
 * If `ship` is true, the player's ship fired this shot. Otherwise, it belonged to an alien.
 
 Next up, some choice cuts from `shot_add`, which is predictably called when the player or an alien wants to shoot:
@@ -1020,9 +1026,9 @@ bool shots_add(bool ship, bool straight, int x, int y)
     // ...
 ```
 
-`shot.flac` is played in all its bloopy glory here, but is tweaked depending on the context: alien shots crank up the `speed` of the sample, making their shots sound higher-pitched.
+`shot.flac` is played in all its bloopy glory here, but is tweaked depending on the context: alien shots crank up the speed of the sample, making them sound higher-pitched.
 
-What's that `straight` function argument, I hear you cry? Well, as you'll see later on, we want some of our aliens to shoot *straight* ahead, while others are capable of sending shots anywhere.
+What's that `straight` function argument, I hear you cry? Well, as you'll see later on, we want some of our aliens to shoot *straight* ahead, while others are capable of sending shots anywhere. Its value makes no difference to player shots, which always fly straight ahead.
 
 While positioning the shot, we therefore use this to set its `dx` and `dy`:
 
