@@ -1420,7 +1420,7 @@ This unwieldy equation evaluates to *"don't show the ship on the 2nd and 3rd fra
 [[img/hello-14-aliens.png]]
 </p>
 
-We're going to implement those aliens now. If you look at `spritesheet.png` under a magnifying glass, you'll have seen the 3 distinct types above - and while they all behave pretty similarly, it's the differences between them that bulk out the code here. So, be warned, this is the largest of the sections.
+We're going to implement those aliens now. If you looked at `spritesheet.png` under a magnifying glass, you'll have seen the 3 distinct types above - and while they all behave pretty similarly, it's the differences between them that bulk out the code here. So, be warned, this is the largest of the sections.
 
 <details>
 <summary>View source</summary>
@@ -1632,7 +1632,7 @@ Lots of familiar variables here, but with some fun additions: `type`, `blink` an
 
 ### Filling the quota
 
-In `aliens_update`, there's some odd stuff going on right off the bat:
+In `aliens_update()`, there's some odd stuff going on right off the bat:
 
 ```c
 void aliens_update()
@@ -1698,11 +1698,11 @@ The spawned alien's `x` is then set, and `new_x` is nudged by a random amount to
 
 All this does is ensure an even spread of aliens across the top of the screen. We'd prefer that two aliens didn't arrive on top of each other, because this could look a bit silly (or confusing) to the player.
 
-All other fields of `struct ALIEN` are then set, other than `life`, whose initial value depends on the alien's type; we want it such that bigger, slower-moving aliens can take more of a walloping from the player.
+All other fields of `struct ALIEN` are then set - other than `life`, whose initial value depends on the alien's type; we want it such that bigger, slower-moving aliens can take more of a walloping from the player.
 
 With that, our `new_quota` drops by 1, and we continue looping.
 
-### They live
+### They live!
 
 As for the aliens that are *already* alive at this point, it's time for an update. Firstly, how fast should they move?
 
@@ -1735,7 +1735,7 @@ if(shots_collide(false, aliens[i].x, aliens[i].y, ALIEN_W[aliens[i].type], ALIEN
 }
 ```
 
-Later, we've got our obligatory call to `shots_collide`. If the alien is hit, it (perhaps sadly) doesn't explode immediately, but its `life` does decrease. `blink` is also set (which, again, we'll explain later).
+Later, we've got our obligatory call to `shots_collide()`. If the alien is hit, it (perhaps sadly) doesn't explode immediately, but its `life` does decrease. `blink` is also set (which, again, we'll explain later).
 
 We then need to consider whether said alien might be out of luck:
 
@@ -1767,7 +1767,7 @@ if(aliens[i].life <= 0)
 }
 ```
 
-If this is indeed the case, `type` is called upon once again; it's finally time to add to the `score`! The number of points added depends on its type, as does the number of explosions produced: most aliens produce a single meager explosion, while `THICCBOI`s add an extra 3.
+If this is indeed the case, `type` is called upon once again; it's finally time to add to the `score`! The number of points added depends on the alien's type, as does the number of explosions produced: most aliens produce a meager single explosion, while `THICCBOI`s add an extra 3.
 
 On the other hand - if this alien is to live to fight another day - it may well want to fight *now*. Time to add some shots:
 
@@ -1798,7 +1798,7 @@ if(aliens[i].shot_timer == 0)
 
 More `type`-dependent stuff here, both for the number of shots fired, and the amount of time before the next batch.
 
-With that, the aliens are up-to-speed. Compared to that, `aliens_draw` is pretty minimal:
+With that, the aliens are up-to-speed. Compared to that, `aliens_draw()` is pretty minimal:
 
 ```c
 void aliens_draw()
