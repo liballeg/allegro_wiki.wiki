@@ -1,5 +1,21 @@
 [[◀ Sound|Allegro Vivace: Sound]]
 
+<!--
+
+WARNING TO WIKI EDITORS!
+While this applies to the whole of Vivace, it applies to this file especially.
+
+There's a *lot* of code in this file. If you want to change it, you'll need to make absolutely sure that all instances of the code - in the 'view source' dropdowns, individual code blocks, and the raw .c file linked at the end - are ALL updated.
+
+I'd recommend changing the .c file first, then scouring this file for references to the code you've changed.
+
+Our readers will likely be very confused if you don't ensure things are kept consistent. Edit with care!
+
+Ta,
+@snoopdouglas
+
+-->
+
 ---
 
 The hour is late. The skies grow dark; the people grow restless. Brother pitted against brother. A nation at war. The rise of a hero. Also, you'll be programming a game now.
@@ -22,19 +38,15 @@ Pong and Tetris are also good newbie-programmer games for the same reasons (prov
 
 > **TLDR:** this part of the tutorial boils down to repeatedly adding some code to the bottom of a file, then reading our discussion of that code. [Skip ahead](#assets) if you don't care why.
 
-Just so you're aware, things are about to kick up a gear. We're going to be using everything we've learnt so far - in addition to a fair amount of new stuff.
+Just so you're aware, things are about to kick up a gear. We're going to be using everything we've learnt so far, in addition to a fair amount of new stuff.
 
 Previously, we've talked through the process of *building up* our programs, examining the obstacles as we go. However, this time, we'll be ending up with just shy of 1,000 lines of code.
 
-With that much code, asking you to add a line here and there would be a long, difficult-to-debug process. So, to keep things simple, we're instead going to be talking through the program top-to-bottom.
+With that much code, asking you to add a line here and there would be a long, difficult-to-debug process. So, to keep things simple, we're instead going to be talking through the program top-to-bottom, explaining each section as we go.
 
 ### How we'll do this
 
-Make a new `game.c` file. As we progress, copy-and-paste each block of code from the *View Source* dropdowns to the bottom of your file. Then, read what we've written about that code.
-
-<!-- ### Files'r'us
-
-Aside: 1,000 lines of code is a lot to put into one file. If you've not dabbled in the art of using multiple `.c` files, [this Stack Overflow question](https://stackoverflow.com/q/5128664/1993313) is a good place to start. -->
+Make a new `game.c` file. As we progress, copy-and-paste each block of code from the *View Source* dropdowns to the bottom of your file. Then, read our walkthrough of that code.
 
 ---
 
@@ -42,7 +54,7 @@ Let's get started. First: the fun stuff.
 
 ## Assets
 
-[[Here's some assorted space-related imagery.|img/spritesheet.png]] Download and save it in the same directory as `game.c`, making sure it's named `spritesheet.png`.
+[[Here's some assorted space-related imagery.|img/spritesheet.png]] Curiously, it's all packed into one image; more on that shortly. Download and save it in the same directory as `game.c`, making sure it's named `spritesheet.png`.
 
 Next up, some sound effects that absolutely, definitely have never been used in any game before. Again, save them in the same directory, making sure they're named as shown:
 
@@ -50,7 +62,7 @@ Next up, some sound effects that absolutely, definitely have never been used in 
 * [`explode1.flac`](audio/explode1.flac)
 * [`explode2.flac`](audio/explode2.flac)
 
-You'll notice that these are [FLAC files](https://xiph.org/flac/). Generally, FLAC is a good format for short samples of the pew-pew or kaboom persuasion, because the files are smaller (but of the same quality) as WAVs. There's info aplenty on their website if you're interested in why.
+You'll notice that these are [FLAC files](https://xiph.org/flac/). Generally, FLAC is a good format for short samples of the pew-pew or kaboom persuasion, because they're smaller (but of the same quality) as WAVs. There's info aplenty on their website if you're interested in why.
 
 If you want to listen to those sound effects now, [VLC Player](https://www.videolan.org/vlc/index.en-GB.html) will do the trick.
 
@@ -81,7 +93,7 @@ We'll be using every addon we've come across so far:
 * `audio` and `acodec`: for the aforementioned pew-pew sounds.
 * `image`: we've already got an image to load, so we'll need this.
 
-Visual Studio users will want to enable those addons now. For everyone else, we'll run through the `gcc` flags later on.
+Visual Studio users will want to enable those addons now. For everyone else, we'll run through the `gcc` command later on; there's a lot more to be done before things get compiled!
 
 
 ## General stuff
@@ -126,7 +138,7 @@ bool collide(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int 
 
 </details>
 
-Other than the usual `must_init`, this is where things start getting interesting.
+Other than the usual `must_init()`, this is where things start getting interesting.
 
 ### Ubiquitous variables
 
@@ -135,7 +147,7 @@ long frames;
 long score;
 ```
 
-*Of course* the player has a score, but we're also interested in the number of frames we've rendered so far. More on this later.
+The player has a score, but we're also interested in the number of frames we've rendered so far. More on this later.
 
 ### Randomness
 
@@ -177,13 +189,13 @@ In simple terms, this is how we know whether the things in our game - the player
 
 There are [[plenty of ways|Collision Detection 2D]] to do collision detection, but in the interests of not driving you completely mad, we're going with the simplest method: **bounding boxes**.
 
-How does this work, <abbr title="I know you didn't ask. Apologies.">you ask?</abbr> Well, imagine we want to check whether two objects - A and B - are hitting each other. We give each object a box, and then - in our `collide` function - we do a nifty bit of maths to check whether the two boxes overlap:
+How does this work, <abbr title="I know you didn't ask. Sorry.">you ask?</abbr> Well, imagine we want to check whether two objects - A and B - are hitting each other. We give each object a box, and then - in `collide()` - we do a nifty bit of math to check whether the boxes overlap:
 
 [[img/hello-09-collision.png]]
 
 In the example on the left, `collide` would return `false`; on the right, it'd return `true`.
 
-For the moment, we'll leave it at that. Don't worry if this is puzzling; it's absolutely fine for you to treat the `collide` function as a mysterious black box for now.
+For the moment, we'll leave it at that. Bottom line: `collide()` returns `true` when things overlap.
 
 
 ## Display stuff
@@ -197,7 +209,7 @@ Let's add some code to set up and use an `ALLEGRO_DISPLAY`:
 #define BUFFER_W 320
 #define BUFFER_H 240
 
-#define DISP_SCALE 2
+#define DISP_SCALE 3
 #define DISP_W (BUFFER_W * DISP_SCALE)
 #define DISP_H (BUFFER_H * DISP_SCALE)
 
@@ -257,13 +269,13 @@ We start by defining some kooky-lookin' constants:
 #define DISP_H (BUFFER_H * DISP_SCALE)
 ```
 
-The `BUFFER` we're referring to here has a relatively small size: 320x240. Regardless of the size of the player's screen, this is the size of the play area we want to present to them:
+The `BUFFER` we're referring to here has a relatively small size: 320x240. Regardless of the size of the player's screen, this is the size of the playfield we want to present to them:
 
 <p align="center">
 [[img/hello-10-unscaled.png]]
 </p>
 
-Next, we define our `DISP`lay's size as a multiple of `BUFFER_W` and `BUFFER_H`. We then initialize both the display and the buffer in our `disp_init` function:
+Next, we define our `DISP`lay's size as a multiple of `BUFFER_W` and `BUFFER_H`. We then initialize both the display and the buffer in our `disp_init()` function:
 
 ```c
 ALLEGRO_DISPLAY* disp;
@@ -287,7 +299,7 @@ void disp_deinit()
 
 The last time we created an `ALLEGRO_BITMAP`, we used the image addon. This time, not so! We've just gone ahead and created one with nothing in particular on it. <sub>Yet.</sub>
 
-And, like the lawful neutrals we are, we've also added a `display_deinit` ('display deinitialize') function to destroy these before the program ends.
+And, like the [lawful neutrals](http://easydamus.com/lawfulneutral.html) we are, we've also added a `display_deinit()` ('display deinitialize') function to destroy these before the program ends.
 
 Now comes the kicker:
 
@@ -306,17 +318,17 @@ void disp_post_draw()
 }
 ```
 
-We're going to call these functions before and after we draw a frame. Here's what's going on:
+We're going to call these functions before and after we draw all of our game's graphics. Here's what's going on:
 
-* [`al_set_target_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_set_target_bitmap) tells Allegro that we want to draw to our `buffer` rather than to the screen.
+* [`al_set_target_bitmap()`](https://liballeg.org/a5docs/trunk/graphics.html#al_set_target_bitmap) tells Allegro that we want to draw to our `buffer` rather than to the screen.
   * Yes, this is something you can do.
-* Later on, [`al_set_target_backbuffer`](https://liballeg.org/a5docs/trunk/graphics.html#al_set_target_backbuffer) tells Allegro that we want to draw to the screen again.
-* We then use [`al_draw_scaled_bitmap`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_scaled_bitmap) to scale up our small `buffer` to fill the screen.
-* We then [`al_flip_display`](https://liballeg.org/a5docs/trunk/display.html#al_flip_display) as per usual.
+* Later on, [`al_set_target_backbuffer()`](https://liballeg.org/a5docs/trunk/graphics.html#al_set_target_backbuffer) tells Allegro that we want to draw to the screen again.
+* We then use [`al_draw_scaled_bitmap()`](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_scaled_bitmap) to scale up our small `buffer` to fill the screen.
+* We then [`al_flip_display()`](https://liballeg.org/a5docs/trunk/display.html#al_flip_display) as per usual.
 
 ### Show me!
 
-Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will be scaled up - in all of its chunky, pixelated glory - to fill a 640x480 window:
+But of course. We've set our `DISP_SCALE` to `3`, meaning our 320x240 `buffer` will be scaled up - in all of its chunky, pixelated glory - to fill a 960x720 window:
 
 [[img/hello-11-scaled.png]]
 
@@ -324,9 +336,9 @@ Certainly. We've set our `DISP_SCALE` to `2`, meaning our 320x240 `buffer` will 
 
 The simple answer is: *you can't draw a bitmap to itself.*
 
-In we *could* do that, we could create an `ALLEGRO_DISPLAY` of any size we liked, draw our play area in the top-left corner, then scale-up the display's [backbuffer](https://liballeg.org/a5docs/trunk/display.html#al_get_backbuffer) onto itself.
+In we *could* do that, we could create an `ALLEGRO_DISPLAY` of any size we liked, draw our playfield in the top-left corner, then scale-up the display's [backbuffer](https://liballeg.org/a5docs/trunk/display.html#al_get_backbuffer) onto itself.
 
-Unfortunately, this isn't possible, and as a result, you've had to sit through this explanation. Sorry again.
+Unfortunately, this isn't possible, and as a result, you've had to sit through this explanation. Sad!
 
 
 ## Keyboard stuff
@@ -368,7 +380,7 @@ void keyboard_update(ALLEGRO_EVENT* event)
 A relief for us both, as there's basically nothing new here:
 
 * We've used the 'right way' of doing keyboard input, [[as discussed earlier|Allegro Vivace: Input]].
-* We'll be calling `keyboard_update` once per game logic loop to make sure the keys are updated.
+* We'll be calling `keyboard_update()` once per game logic loop to make sure the keys are updated.
 
 
 ## Come out, ye sprites!
@@ -494,17 +506,17 @@ void sprites_deinit()
 
 </details>
 
-For those unaware, [sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)) are small graphics that are often loaded from a **spritesheet** - a larger bitmap that has all of the sprites packed into it. Hence, our `spritesheet.png`.
+For those unaware, [sprites](https://en.wikipedia.org/wiki/Sprite_(computer_graphics)) are small bitmaps that are often loaded from a **spritesheet** - a larger bitmap that has lots of smaller bitmaps - [sub-bitmaps, if you will](https://liballeg.org/a5docs/trunk/graphics.html#al_create_sub_bitmap) - packed into it. Hence, our `spritesheet.png`.
 
-The vast majority of graphics shown by older consoles - not least the NES and Sega Genesis - are sprites. And, believe it or not, using spritesheets is *still* far more efficient than loading in graphics from separate image files - even in the Fortnite age.
+The vast majority of graphics drawn by older consoles - not least the NES and Sega Genesis - are sprites. And, believe it or not, using spritesheets is *still* far more efficient than loading in graphics from separate image files - even in the Fortnite age.
 
 Again, we could go into a huge amount of discussion about this - but we're going to leave it there. At the time of writing, there aren't any proper tutorials on this wiki regarding spritesheets - but hopefully that'll change soon.
 
-Anyway: that explanation aside, the above isn't as complicated as you might think:
+Anyway, that explanation aside, the above isn't as complicated as you might think:
 
 * All of the `ALLEGRO_BITMAP`s we need to load are shoved into `struct SPRITES`.
-* At the start of our program, we'll call `sprites_init`. This first loads `sprites._sheet`.
-* It then repeatedly calls `sprite_grab`, which [dices up](https://liballeg.org/a5docs/trunk/graphics.html#al_create_sub_bitmap) `sprites._sheet`, pulling the individual sprites into their separate bitmaps. For example:
+* At the start of our program, we'll call `sprites_init()`. This first loads `sprites._sheet`.
+* It then repeatedly calls `sprite_grab()`, which [dices up](https://liballeg.org/a5docs/trunk/graphics.html#al_create_sub_bitmap) `sprites._sheet`, pulling the individual sprites into their separate bitmaps. For example:
 
     ```c
     sprites.explosion[0] = sprite_grab(33, 10, 9, 9);
@@ -514,7 +526,7 @@ Anyway: that explanation aside, the above isn't as complicated as you might thin
   * *33,10* are the coordinates of the explosion sprite's top-left pixel, and its size is *9x9*.
   * You can check this by opening `spritesheet.png` in an image editor and drawing a box from *33,10* to *42,19*.
 
-* There's a `deinit` function to destroy all of the bitmaps when the program ends too.
+* There's a `sprites_deinit()` function to destroy all of the bitmaps when the program ends too.
 
 
 ## Audio stuff
@@ -2196,6 +2208,10 @@ gcc game.c -o game $(pkg-config allegro-5 allegro_font-5 allegro_primitives-5 al
 ```
 
 > **TODO**: tasks left for the reader, more graphics, lead-in to epilogue
+
+<!-- ### Files'r'us
+
+Aside: 1,000 lines of code is a lot to put into one file. If you've not dabbled in the art of using multiple `.c` files, [this Stack Overflow question](https://stackoverflow.com/q/5128664/1993313) is a good place to start. -->
 
 ---
 
