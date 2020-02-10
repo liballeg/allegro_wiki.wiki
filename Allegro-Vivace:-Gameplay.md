@@ -1823,6 +1823,10 @@ Most of the difficult stuff is out of the way now. If you're still reading, you 
 
 ## Shiny stuff
 
+<p align="center">
+[[img/hello-15-stars.png]]
+</p>
+
 <details>
 <summary>View source</summary>
 
@@ -1872,7 +1876,7 @@ void stars_draw()
 
 </details>
 
-Here we go: our first bit of polish. Compared to the behemothic structs we've seen so far, stars are pretty simple:
+Here's our first bit of polish. Compared with the behemothic structs we've seen so far, stars are simple:
 
 ```c
 typedef struct STAR
@@ -1885,11 +1889,11 @@ typedef struct STAR
 STAR stars[STARS_N];
 ```
 
-There's no `used` this time, because all of the stars are permanently displayed. What a treat for you.
+There's no `used` this time, because all of the stars are permanently displayed. What a treat.
 
-Note the odd definition of `STARS_N` here: this means there's one star for almost every other horizontal pixel on the playfield.
+Note the odd definition of `STARS_N` here: this means there's one star for almost every other **horizontal pixel** on the playfield.
 
-So, in `stars_init`, we scatter the stars across the y-axis randomly:
+So, in `stars_init()`, we scatter the stars across the Y-axis randomly:
 
 ```c
 void stars_init()
@@ -1902,7 +1906,7 @@ void stars_init()
 }
 ```
 
-`stars_update` then (perhaps predictably) adds `speed` to `y` on every frame. If a star goes out of view, it's nudged back to the top and given a different (but still random) speed.
+`stars_update()` then (perhaps predictably) adds `speed` to `y` on every frame. If a star goes out of view, it's nudged back to the top and given a different (but still random) speed.
 
 ```c
 void stars_update()
