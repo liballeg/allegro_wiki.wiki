@@ -188,6 +188,8 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_main-5 allegro_font-5 --libs
 ./hello
 ```
 
+See [[Creating-macOS-bundles]] for how to distribute your game as an OSX bundle.
+
 #### Windows (Visual Studio)
 
 [[Configure Allegro for your project|Allegro in Visual Studio#configuration]] and then simply compile and run as normal.
