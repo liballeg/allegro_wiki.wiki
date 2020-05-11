@@ -123,7 +123,7 @@ Now, go back to the directory that contains `App.app` and issue these commands:
 
 ```bash
 export DYLD_LIBRARY_PATH=/usr/local/opt/allegro/lib
-dylibbundler -x App.app/Contents/MacOS/app -b -d App.app/Contents/MacOS -p @executable_path
+dylibbundler -x App.app/Contents/MacOS/app -b -d App.app/Contents/MacOS -p @executable_path -s $DYLD_LIBRARY_PATH
 ```
 
 After it is done, `App.app` should look something like this:
