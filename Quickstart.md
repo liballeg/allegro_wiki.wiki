@@ -22,7 +22,7 @@ sudo add-apt-repository ppa:allegro/5.2
 Then, install Allegro:
 
 ```bash
-sudo apt install liballegro*5.2 liballegro*5-dev
+sudo apt-get install liballegro*5.2 liballegro*5-dev
 ```
 
 #### Fedora
