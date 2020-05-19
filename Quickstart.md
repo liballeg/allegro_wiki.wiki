@@ -174,10 +174,17 @@ int main()
 
 ### Compile and run
 
-#### Linux / Windows (MinGW)
+#### Linux
 
 ```bash
 gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 --libs --cflags)
+./hello
+```
+
+#### Windows (MinGW)
+
+```bash
+gcc hello.c -o hello -lallegro -lallegro_font
 ./hello
 ```
 
