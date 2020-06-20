@@ -1,6 +1,6 @@
-This wiki is being migrated from [the old MediaWiki one](https://wiki.allegro.cc).
+This wiki is being migrated from the old MediaWiki one, which is no longer accessible, but we do have a [dump](data/old_wiki_dump.tar.xz) courtesy of archive.org.
 
-[Here's a list of *all* of the articles.](https://wiki.allegro.cc/index.php?from=&to=&namespace=0&hideredirects=1&title=Special%3AAllPages) We won't want to port all of them; there are plenty of things to be left out:
+We won't want to port all of the old articles; there are plenty of things to be left out:
 
 * Documentation of the library that's been superseded by the official docs
 * Dead projects
