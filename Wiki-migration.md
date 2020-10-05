@@ -1,3 +1,9 @@
+## Status (as of Oct 2020)
+
+While the stuff on this page is still correct, wiki.allegro.cc now just redirects here. The old wiki can still be found on the [Wayback Machine](https://web.archive.org/web/20190303013708/https://wiki.allegro.cc/).
+
+---
+
 This wiki is being migrated from the old MediaWiki one, which is no longer accessible, but we do have a [dump](data/old_wiki_dump.tar.xz) courtesy of archive.org.
 
 We won't want to port all of the old articles; there are plenty of things to be left out:
