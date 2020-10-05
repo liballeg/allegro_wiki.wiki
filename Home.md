@@ -40,7 +40,4 @@ We welcome contributions to Allegro from anyone.
 * [Official list of contributors](https://github.com/liballeg/allegro5/blob/master/CONTRIBUTORS.txt)
 * [Most active contributors](https://github.com/liballeg/allegro5/graphs/contributors)
 * [[Wiki maintenance]]
-
-## Misc
-
-* [Old Allegro.cc wiki](https://wiki.allegro.cc/)
+* [[Wiki migration]] (from the old wiki - https://wiki.allegro.cc/)
