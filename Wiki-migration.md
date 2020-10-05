@@ -1,6 +1,8 @@
 ## Status (as of Oct 2020)
 
-While the stuff on this page is still correct, wiki.allegro.cc now just redirects here. The old wiki can still be found on the [Wayback Machine](https://web.archive.org/web/20190303013708/https://wiki.allegro.cc/).
+While the stuff on this page is still correct, wiki.allegro.cc now just redirects here, making migrating the old articles a pain.
+
+The old wiki can still be found on the [Wayback Machine](https://web.archive.org/web/20190303013708/https://wiki.allegro.cc/).
 
 ---
 
