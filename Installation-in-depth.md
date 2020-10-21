@@ -18,8 +18,8 @@ The latest version 5 binaries may be found [on the official website](https://lib
 * [[Installing with MSYS2]]
 * [[Windows, Visual Studio 2008 and Allegro 5|Install Allegro from binaries for Microsoft Visual Studio 2008]].
 * [[Windows, Visual Studio 2010 and Allegro 5|Install Allegro from binaries for Microsoft Visual Studio 2010]].
-* [[Windows, Code::Blocks and Allegro 5| Install Allegro from binaries for MinGW and Code::Blocks]].
-**[[Hiding the console window with Code::Blocks]] has additional information on using Code::Blocks.
+* [[Windows, Code::Blocks and Allegro 5| Install Allegro from binaries for MinGW and CodeBlocks]].
+**[[Hiding the console window with Code::Blocks]] has additional information on using CodeBlocks.
 
 #### Mac OS
 
