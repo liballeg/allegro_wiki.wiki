@@ -22,7 +22,7 @@ Your binary distribition of Allegro 5 should come with 3 folders inside. These a
 
 You may put these folders anywhere you like, but it is recommended NOT to install them to your compiler folder but to keep them separate.
 
-For purposes of this guide, we will assume you have extracted the folders to c:\allegro. This gives you c:\allegro\include, c:\allegro\lib, and c:\allegro\lib . If you install them somewhere else, you will have to modify the paths given below accordingly.
+For purposes of this guide, we will assume you have extracted the folders to c:\allegro. This gives you c:\allegro\include, c:\allegro\lib, and c:\allegro\bin . If you install them somewhere else, you will have to modify the paths given below accordingly.
 
 Back to the project.
 
