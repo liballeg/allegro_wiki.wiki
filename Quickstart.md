@@ -124,6 +124,7 @@ Create `hello.c` with the below code:
 ```c
 #include <allegro5/allegro5.h>
 #include <allegro5/allegro_font.h>
+#include <stdbool.h>
 
 int main()
 {
