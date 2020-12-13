@@ -52,9 +52,7 @@ These tutorials show how to build Allegro from it's sources, which is necessary 
 * [[Install Allegro5 From Git]]. These instructions will also work on Linux if you skip the OSX specific parts.
 
 #### Linux
-* [[Install Allegro5 From Git/Linux/Debian|Install Allegro from sources on Debian + Ubuntu]].
-* [[Install Allegro5 From Git/Linux/Centos|Install Allegro from sources on CentOS/RHEL]].
-* [[Ubuntu and Allegro_5|Some Ubuntu-specific notes for installing Allegro]].
+* [[Install Allegro from source on Ubuntu]].
 
 #### iOS
 * [[iOS and Allegro 5| Install Allegro on OSX for developing iOS Applications]].
