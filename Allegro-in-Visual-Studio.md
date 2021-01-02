@@ -37,7 +37,7 @@ Allegro package comes with a few options that you can and should configure.
 
 * Select Allegro 5 entry and the Library type item. This is where you configure what type of build of Allegro you'll be using.
   * For now, select Dynamic Debug - Dynamic Runtime. This will use the Debug version of Allegro, which is Dynamic (which means there will be Allegro DLLs next to your program) and it'll be using a Dynamic Runtime (doesn't matter much here, as you're probably not going to distribute your program with the Debug version of Allegro).
-  * Using the Debug version of Allegro is recommended during development as it will have additional checks to make help you make sure you're using Allegro correctly.
+  * Using the Debug version of Allegro is recommended during development as it will have additional checks to help you make sure you're using Allegro correctly.
 
 * Now select the Add-ons item. Here you enable which Allegro addons you'll be using. For this tutorial, we'll be using the Font Addon so change that to Yes. (Most of these add-ons are pretty useful when building a full program - adding them now will save you a trip back)
 
