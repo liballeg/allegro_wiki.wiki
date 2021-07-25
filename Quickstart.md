@@ -48,6 +48,12 @@ Otherwise, select "Something else" below.
 brew install allegro
 ```
 
+You will also need to install pkg-config, if it is not already installed.
+
+```bash
+brew install pkg-config
+```
+
 </details>
 
 <details>
