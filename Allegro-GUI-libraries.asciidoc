@@ -1,0 +1,15 @@
+
+AGUI (jmasterx) : github.com/jmasterx/AGUI
+
+EAGLE (Edgar Reynaldo) : http://members.allegro.cc/EdgarReynaldo/Eagle.html
+
+CGUI (SiegeLord) : 
+
+TGUI (Trent Gamblin) :
+
+GWEN : 
+
+And others like IMGUI, Qt, WxWiodgets.
+
+
+
