@@ -1,9 +1,10 @@
+--Allegro 5 Graphical User Interfaces
 
-AGUI (jmasterx) : http://github.com/jmasterx/AGUI
+AGUI C++ GUI (jmasterx) : http://github.com/jmasterx/AGUI
 
-EAGLE (Edgar Reynaldo) : http://members.allegro.cc/EdgarReynaldo/Eagle.html
+EAGLE C++ GUI (Edgar Reynaldo) : http://members.allegro.cc/EdgarReynaldo/Eagle.html
 
-CGUI (SiegeLord) : 
+WidgetZ, a C GUI (SiegeLord) : https://github.com/SiegeLord/WidgetZ
 
 TGUI (Trent Gamblin) :
 
