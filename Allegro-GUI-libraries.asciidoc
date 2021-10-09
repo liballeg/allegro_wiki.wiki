@@ -1,4 +1,4 @@
-__Allegro 5 Graphical User Interfaces__
+==Allegro 5 Graphical User Interfaces==
 
 AGUI C++ GUI (jmasterx) : http://github.com/jmasterx/AGUI
 
@@ -12,9 +12,13 @@ GWEN :
 
 And others like IMGUI, Qt, WxWiodgets.
 
-__Allegro 4 GUIs__
+==Allegro 4 GUIs==
 
 EAGLE 4 (Classic) C++ GUI https://github.com/EdgarReynaldo/EagleClassic
+
+MaSKING (Miran Amon's skinnable GUI) URL HERE
+
+Others...
 
 ...Lots of others here...add later...
 
