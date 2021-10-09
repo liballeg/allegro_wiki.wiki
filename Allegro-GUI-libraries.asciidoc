@@ -2,18 +2,21 @@
 
 AGUI C++ GUI (jmasterx) : http://github.com/jmasterx/AGUI
 
-EAGLE C++ GUI (Edgar Reynaldo) : http://members.allegro.cc/EdgarReynaldo/Eagle.html
+EAGLE C++11 GUI (Edgar Reynaldo) : http://members.allegro.cc/EdgarReynaldo/Eagle.html
 
 WidgetZ, a C GUI (SiegeLord) : https://github.com/SiegeLord/WidgetZ
 
-TGUI (Trent Gamblin) :
+TGUI (Trent Gamblin) 
 
-GWEN : 
+GWEN (Garry Newman) https://github.com/garrynewman/GWEN 
 
 IMGUI Immediate Mode C++ GUI https://github.com/ocornut/imgui
 
-, Qt, WxWiodgets.
+lgui C++11/14 GUI (frank n) https://github.com/frank256/lgui
 
+Qt
+
+WxWiodgets.
 
 **Allegro 4 GUIs**
 
