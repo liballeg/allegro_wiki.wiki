@@ -10,7 +10,10 @@ TGUI (Trent Gamblin) :
 
 GWEN : 
 
-And others like IMGUI, Qt, WxWiodgets.
+IMGUI Immediate Mode C++ GUI https://github.com/ocornut/imgui
+
+, Qt, WxWiodgets.
+
 
 ==Allegro 4 GUIs==
 
