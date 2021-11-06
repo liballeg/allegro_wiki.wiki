@@ -9,7 +9,9 @@ If the left edge of r1 is farther right than the right edge of r2, there is no c
 We repeat this for the other pairs of sides of the two rectangles. 
 
 The second check is if the top of r1 is lower than the bottom of r2. 
+
 Check 3 is if the right edge of r1 is farther left than the left edge of r2. 
+
 The final check is if the bottom edge of r1 is higher than the top edge of r2. 
 
 If any of these 4 checks are true, the rectangles do not overlap. 
