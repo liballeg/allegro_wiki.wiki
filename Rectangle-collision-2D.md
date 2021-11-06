@@ -1,3 +1,5 @@
+### Axis Aligned Bounding Boxes 
+
 The simplest form of rectangle collision is overlap, and when the rectangles are axis aligned it is the easiest. This is also known as AABB, or axis-aligned bounding boxes. 
 
 Starting with rectangles r1 and r2 we perform 4 exclusion checks. 
