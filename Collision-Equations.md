@@ -39,7 +39,7 @@ A general first degree equation of a line is given by the following form :
 
 ```Ax + By + C = 0``` 
 
-To find the equation of a line from two points separated on the axes by delta x and delta y, use these values for A,B, and C along with any point on the line x1,y1 : 
+To find the equation of a line from two points separated on the axes by delta x and delta y, use these values for A,B, and C along with any point x1,y1 on the line : 
 
 ```A = -dy```
 ```B = dx```
