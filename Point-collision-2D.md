@@ -1,5 +1,10 @@
 ## Point collisions 
 
+### Point versus point
+If two points are the same, they collide. You are probably looking for something with a little more give, like a circle vs circle collision. 
+
+See [[Circle Collision 2D]]
+
 ### Point versus AABB
 To check if a point is within an axis-aligned bounding box is straight forward. To collide it must be within the shape, and hence within the boundaries of the rectangle.
 
@@ -21,6 +26,15 @@ bool PointInsideCircle(double x1 , double y1 , double cx , double cy , double cr
 }
 ```
 
+### Point versus line
+
+
 ### Point versus triangle
 
 
+
+
+
+
+
+Return to [[Collision Detection 2D]]
