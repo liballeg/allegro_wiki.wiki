@@ -33,6 +33,9 @@ a.b = |a||b|cos(theta)
 where theta is the angle between the two vectors and |a| and |b| are the magnitudes of vector a and b respectively. 
 
 ## Cross product
+The cross product can be difficult to explain. Best leave it to wikipedia. See the link below. 
+
+https://en.wikipedia.org/wiki/Cross_product 
 
 ## General first degree line equation
 A general first degree equation of a line is given by the following form : 
