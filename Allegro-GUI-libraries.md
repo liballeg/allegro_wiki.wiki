@@ -24,6 +24,8 @@ EAGLE 4 (Classic) C++ GUI https://github.com/EdgarReynaldo/EagleClassic
 
 MaSKING (Miran Amon's skinnable GUI) http://members.allegro.cc/miran/masking.html
 
+lexgui (Spellcaster) http://www.steinke.net/allegro/
+
 Others...
 
 ...Lots of others here...add later...
