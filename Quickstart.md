@@ -191,9 +191,11 @@ gcc hello.c -o hello $(pkg-config allegro-5 allegro_font-5 --libs --cflags)
 
 #### Windows (MinGW)
 
+Note that on Windows, a terminal window will also appear when you run your program. This is useful for debugging, but can be disabled by using the `-mwindows` flag when compiling.
+
 ```bash
-gcc hello.c -o hello -lallegro -lallegro_font
-./hello
+gcc hello.c -o hello.exe -lallegro -lallegro_font
+hello.exe
 ```
 
 #### macOS
