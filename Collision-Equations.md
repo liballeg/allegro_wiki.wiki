@@ -48,3 +48,10 @@ To find the equation of a line from two points separated on the axes by delta x 
 ```B = dx```
 ```C = x1*dy - y1*dx```
 
+## Circle equation 2D 
+The form of a 2 dimensional circle equation is as follows : 
+
+```(x-j)^2 + (y-k)^2 - R^2 = 0``` 
+
+This defines a circle centered on j,k with radius R.
+
