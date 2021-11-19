@@ -51,7 +51,7 @@ C = (y2 - y1)x1 - (x2 - x1)y1
 ```
 ### From a point and an angle ###
 
-Now we have a single point on the line, x1,y1, and an angle of the line in radians, alpha.
+This time we have a single point on the line, x1,y1, and an angle of the line in radians, alpha.
 
 From the unit circle, we know that the y difference is sin(alpha) and the x difference is cos(alpha). We can simply replace dx and dy with these directly to get the formula : 
 ```
