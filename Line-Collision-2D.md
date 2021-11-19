@@ -88,11 +88,12 @@ You'll notice that the expression BD-AE is common to both x and y. If this value
 
 ### Line segment overlap ###
 
-To check whether two line segments overlap, first check whether the lines themselves intersect using [[Line Collision 2D#line-vs-line-intercept]] . Check the value of the expression BD-AE. If it is non-zero, they intersect. If it is zero, they are parallel, and may be the same line. To see if they are the same line, pick a value for x or y and plug it into the 
+To check whether two line segments overlap, first check whether the lines themselves intersect using [[Line Collision 2D#line-vs-line-intercept]] . Check the value of the expression BD-AE. If it is non-zero, they intersect. If it is zero, they are parallel, and may be the same line. To see if they are the same line, pick a value for x or y on one line and plug it into the equation for the other line. If it is a solution to the second equation, the lines are the same, otherwise they are parallel. 
 
-
+For intersecting lines, now that we have the intersection point, we need to check whether that point is on both line segments. If so, the line segments themselves overlap. Do this using [[Point Collision 2D#point-versus-aabb]], after making an axis aligned bounding box out of the corners of each line segment. 
 
 ### Line segment intercept ###
+TODO : Write me (this is a little more advanced, and requires a sweeping intercept check). 
 
 ## Line vs Circle Intercept ##
 
