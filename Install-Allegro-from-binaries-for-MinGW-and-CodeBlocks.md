@@ -1,5 +1,7 @@
 So, you want to set up Code::Blocks to use MinGW and Allegro 5? Thankfully, it's fairly simple once you get used to configuring a CB project.
 
+*NOTE* Your MinGW version *must* match the version used to build allegro /exactly/.
+
 ### Compiler ###
 
 First make sure your compiler is setup properly and working in a stand alone project. Go to Menu->Settings->Compiler and select the Toolchain Executables tab.
