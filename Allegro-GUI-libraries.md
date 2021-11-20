@@ -26,6 +26,7 @@ MaSKING (Miran Amon's skinnable GUI) http://members.allegro.cc/miran/masking.htm
 
 lexgui (Spellcaster) http://www.steinke.net/allegro/
 
+DLG (Julien Cugniere) DIALOG editor http://uos.free.fr/ https://www.allegro.cc/depot/dlg-agraphicalDIALOGeditor/
 Others...
 
 ...Lots of others here...add later...
