@@ -69,7 +69,7 @@ If this value is positive, the point is on the right side of the line. If negati
 
 ### Point versus triangle
 
-Point versus triangle is made much easier now that we've done point versus line. It consists of 3 point versus line checks using the vertices of the triangle as the points on the lines. 
+Point versus triangle is made much easier now that we've done point versus line. It consists of 3 [[point versus line | Point Collision 2D#point-versus-line]] checks using the vertices of the triangle as the points on the lines. 
 
 Depending on which way you wrap your vertices on your triangle (clockwise or counter clockwise winding order), to the right will be either inside or outside of the triangle. If clockwise, right is inside, and left is outside. If counter clockwise, right will be outside, and left will be inside. 
 
