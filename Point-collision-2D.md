@@ -28,6 +28,33 @@ bool PointInsideCircle(double x1 , double y1 , double cx , double cy , double cr
 
 ### Point versus line
 
+Here we'll take advantage of the dot product to test the scalar projection of the point unto a line perpendicular to the one we want to check. We'll be testing which side of the line a point is on, or whether it is directly on the line. 
+
+Pick two points on your line, call them x1,y1 and x2,y2. The point you want to check against the line will be defined as x3,y3. Now make a vector from point 1 to point 2 and find the relative difference between them. We will consider point 1 to be the origin for simplicity's sake. 
+
+Vector 1 (from point 1 to point 2)
+```
+dx = x2 - x1
+dy = y2 - y1
+``` 
+
+Vector 2 (from point 1 to point 3)
+```
+dx2 = x3 - x1
+dy2 = y3 - y1
+``` 
+
+dx and dy are the magnitudes of the vector components in the x and y direction. We want a line that is perpendicular and rotated 90 degrees to the right. To do this, add dy to x1 and -dx to y1. Vector 3 is the vector from point 2 to point 1 rotated to the right by 90 degrees. 
+
+Vector 3
+```
+dx3 = dy
+dy3 = -dx
+``` 
+
+
+
+
 
 ### Point versus triangle
 
