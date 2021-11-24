@@ -4,3 +4,4 @@
 * [[Documentation|Home#documentation]]
 * [[Getting help|Home#getting-help]]
 * [[Developing Allegro|Home#developing-allegro]]
+* [[Supplementary Libraries | Home#supplementary-libraries]] 
