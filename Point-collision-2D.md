@@ -52,9 +52,20 @@ dx3 = dy
 dy3 = -dx
 ``` 
 
+Now we have our perpendicular vector and our point vector. We use the [[scalar projection | https://en.wikipedia.org/wiki/Scalar_projection]] of vector 2 unto vector 3 to find how much point 3 is to one side or the other of vector 1, our line. This is also known as the scalar rejection of Vector 2 unto Vector 1.
 
+The scalar projection is closely related to the [[Collision Equations#dot-product]]. In fact the scalar projection is defined as the dot product of two vectors divided by the magnitude of the second vector. 
+```
+SP = (a.b)/|b| = (ax*bx + ay*by)/|b|
+```
 
+As long as the second vector is not of zero length, we can safely ignore it because all we want is the sign of the dot product to determine which side of the line the point is on. So we have : 
+```
+Sign(V2.V3) = Sign(dy*dx2 - dx*dy2)
+```
+If this value is positive, the point is on the right side of the line. If negative, on the left, and if zero, directly on the line. 
 
+**NOTE** If you reverse the direction of vector one, the sign is reversed. It entirely depends on your choice of points, and which side of the line you want to designate as "to the right". 
 
 ### Point versus triangle
 
