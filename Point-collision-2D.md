@@ -69,10 +69,11 @@ If this value is positive, the point is on the right side of the line. If negati
 
 ### Point versus triangle
 
+Point versus triangle is made much easier now that we've done point versus line. It consists of 3 point versus line checks using the vertices of the triangle as the points on the lines. 
 
+Depending on which way you wrap your vertices on your triangle (clockwise or counter clockwise winding order), to the right will be either inside or outside of the triangle. If clockwise, right is inside, and left is outside. If counter clockwise, right will be outside, and left will be inside. 
 
-
-
-
+Perform 3 point versus line checks. If the sign of each indicates the point is to the right (for clockwise winding), then it must be inside the triangle. If some are zero, but the rest are to the right, it is on the edge of one of the lines, but still technically inside the triangle. If any of the signs oppose each other or if any points to the left, it is outside of the triangle. 
 
 Return to [[Collision Detection 2D]]
+
