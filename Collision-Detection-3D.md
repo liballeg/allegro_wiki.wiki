@@ -5,3 +5,5 @@ Now we're starting to get complicated. Some checks will be straight forward, oth
 [[Prism Collision 3D]]
 
 [[Sphere Collision 3D]]
+
+Back to [[Collision Detection]] 
