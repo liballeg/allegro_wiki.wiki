@@ -28,3 +28,5 @@ bool RectanglesOverlap(const Rectangle& r1 , const Rectangle& r2) {
              r1.BY() < r2.Y()));
 }
 ```
+
+Back to [[Collision Detection 2D]] 
