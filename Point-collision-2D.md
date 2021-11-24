@@ -46,7 +46,7 @@ dy2 = y3 - y1
 
 dx and dy are the magnitudes of the vector components in the x and y direction. We want a line that is perpendicular and rotated 90 degrees to the right. To do this, add dy to x1 and -dx to y1. Vector 3 is the vector from point 2 to point 1 rotated to the right by 90 degrees. 
 
-Vector 3
+Vector 3 (Vector 1 rotated 90 degrees clockwise) 
 ```
 dx3 = dy
 dy3 = -dx
