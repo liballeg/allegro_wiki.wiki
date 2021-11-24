@@ -55,3 +55,4 @@ The form of a 2 dimensional circle equation is as follows :
 
 This defines a circle centered on j,k with radius R.
 
+Back to [[Collision Detection]] 
