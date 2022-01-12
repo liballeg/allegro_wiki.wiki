@@ -25,6 +25,12 @@ Then, install Allegro:
 sudo apt-get install liballegro*5.2 liballegro*5-dev
 ```
 
+#### Debian-based distributions (Debian, Mint, Ubuntu, etc..)
+
+```bash
+sudo apt-get install liballegro-ttf5-dev
+```
+
 #### Fedora
 
 ```bash
