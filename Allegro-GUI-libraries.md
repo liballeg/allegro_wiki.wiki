@@ -30,6 +30,8 @@ DLG (Julien Cugniere) DIALOG editor
 http://uos.free.fr/ 
 https://www.allegro.cc/depot/dlg-agraphicalDIALOGeditor/ 
  
+AGUP (Allegro GUI UnUnglification Project) http://agup.sourceforge.net/
+
 Others...
 
 ...Lots of others here...add later...
