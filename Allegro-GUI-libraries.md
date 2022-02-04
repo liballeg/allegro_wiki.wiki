@@ -14,9 +14,11 @@ IMGUI Immediate Mode C++ GUI https://github.com/ocornut/imgui
 
 lgui C++11/14 GUI (frank n) https://github.com/frank256/lgui
 
-Qt
+alguichan (C++) (tobing) https://sourceforge.net/projects/alguichan/
 
-WxWiodgets.
+Qt https://www.qt.io/
+
+WxWidgets https://www.wxwidgets.org/
 
 ## Allegro 4 GUIs
 
@@ -31,6 +33,8 @@ http://uos.free.fr/
 https://www.allegro.cc/depot/dlg-agraphicalDIALOGeditor/ 
  
 AGUP (Allegro GUI UnUnglification Project) http://agup.sourceforge.net/
+
+guichan (Olof Naessen and Per Larsson) https://code.google.com/archive/p/guichan/
 
 Others...
 
