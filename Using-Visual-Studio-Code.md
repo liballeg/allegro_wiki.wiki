@@ -154,4 +154,28 @@ Now you can run/debug the program from the "Run" menu or the Debug pane on the l
 
 This is actually easier because VScode has good support for CMake, provided as an extension.
 
-*TO DO*
+If a project already has a `CMakeLists.txt`, then VScode will automatically run the configuration stage when you first open the directory, and a list of targets will appear in the CMake view on the left (looks like a rectangle with a triangle in it.)
+
+To start a new CMake project, a minimal `CMakeLists.txt` would be:
+```cmake
+cmake_minimum_required(VERSION 3.12)
+
+find_package(PkgConfig)
+
+pkg_check_modules(ALLEGRO5 REQUIRED allegro-5 allegro_main-5)
+
+project(AllegroProject) 
+
+add_executable(AllegroTest main.c) 
+target_include_directories(AllegroTest PUBLIC ${ALLEGRO5_INCLUDE_DIRS})
+target_compile_options(AllegroTest PUBLIC ${ALLEGRO5_CFLAGS_OTHER})
+target_link_libraries(AllegroTest ${ALLEGRO5_LIBRARIES})
+target_link_directories(AllegroTest PUBLIC ${ALLEGRO5_LIBRARY_DIRS})
+```
+
+The name of the project is `AllegroProject` set by the `project` line.
+The name of the executable is `AllegroTest` and this can be changed on the `add_executable` line and the ones following.
+The source files that make up the exe should be listed on the `add_executable` line.
+The Allegro library, main library and any add-ons are listed on the `pkg_check_module` line.
+
+Note this requires a working `pkg-config`, which may not be the case on Windows. 
