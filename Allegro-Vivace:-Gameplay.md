@@ -1666,7 +1666,7 @@ for(int i = 0; i < ALIENS_N; i++)
                 aliens[i].x = new_x;
 
                 aliens[i].y = between(-40, -30);
-                aliens[i].type = between(0, ALIEN_TYPE_N);
+                aliens[i].type = ALIEN_TYPE (between(0, ALIEN_TYPE_N));
                 aliens[i].shot_timer = between(1, 99);
                 aliens[i].blink = 0;
                 aliens[i].used = true;
