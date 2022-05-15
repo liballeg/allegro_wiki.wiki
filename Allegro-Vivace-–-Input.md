@@ -1,4 +1,4 @@
-[[◀ Graphics|Allegro Vivace: Graphics]]
+[[◀ Graphics|Allegro Vivace – Graphics]]
 
 ---
 
@@ -701,4 +701,4 @@ That's all for input, though we haven't covered [joysticks](https://liballeg.org
 
 Next up, we'll be giving your game some *a m b i e n c e*.
 
-[[Sound ▶|Allegro Vivace: Sound]]
+[[Sound ▶|Allegro Vivace – Sound]]
