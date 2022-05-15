@@ -1,4 +1,4 @@
-[[◀ Gameplay|Allegro Vivace: Gameplay]]
+[[◀ Gameplay|Allegro Vivace – Gameplay]]
 
 ---
 
