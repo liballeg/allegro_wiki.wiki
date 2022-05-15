@@ -2,11 +2,11 @@
 
 1. [Introduction](#introduction)
 1. [[Basic game structure|Allegro Vivace: Basic game structure]]
-1. [[Graphics|Allegro Vivace: Graphics]]
-1. [[Input|Allegro Vivace: Input]]
-1. [[Sound|Allegro Vivace: Sound]]
-1. [[Gameplay|Allegro Vivace: Gameplay]]
-1. [[Epilogue|Allegro Vivace: Epilogue]]
+1. [[Graphics|Allegro Vivace – Graphics]]
+1. [[Input|Allegro Vivace – Input]]
+1. [[Sound|Allegro Vivace – Sound]]
+1. [[Gameplay|Allegro Vivace – Gameplay]]
+1. [[Epilogue|Allegro Vivace – Epilogue]]
 
 ## Introduction
 
@@ -28,4 +28,4 @@ This tutorial is based on an ancient (but brilliant) tutorial of the same name, 
 
 The conductor is now raising his baton, so you should probably click the below link.
 
-[[Basic game structure ▶|Allegro Vivace: Basic game structure]]
+[[Basic game structure ▶|Allegro Vivace – Basic game structure]]
