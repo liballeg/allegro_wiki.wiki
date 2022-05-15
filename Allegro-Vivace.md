@@ -1,7 +1,7 @@
 ### Contents
 
 1. [Introduction](#introduction)
-1. [[Basic game structure|Allegro Vivace: Basic game structure]]
+1. [[Basic game structure|Allegro Vivace – Basic game structure]]
 1. [[Graphics|Allegro Vivace – Graphics]]
 1. [[Input|Allegro Vivace – Input]]
 1. [[Sound|Allegro Vivace – Sound]]
