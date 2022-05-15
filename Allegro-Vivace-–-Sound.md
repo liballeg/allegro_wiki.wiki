@@ -1,4 +1,4 @@
-[[◀ Input|Allegro Vivace: Input]]
+[[◀ Input|Allegro Vivace – Input]]
 
 ---
 
@@ -501,4 +501,4 @@ Once again, we've Covered A Lot Of Ground And Yet Barely Scratched The Surface�
 
 And on the subject of simple games... shall we make one?
 
-[[Gameplay ▶|Allegro Vivace: Gameplay]]
+[[Gameplay ▶|Allegro Vivace – Gameplay]]
