@@ -322,4 +322,4 @@ We're already up to a beefy 91 lines of code! The eagle-eyed among you may have 
 
 I do hope you're still with us. Read on.
 
-[[Graphics ▶|Allegro Vivace: Graphics]]
+[[Graphics ▶|Allegro Vivace – Graphics]]
