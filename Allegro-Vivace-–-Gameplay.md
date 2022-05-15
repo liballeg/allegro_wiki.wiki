@@ -1,4 +1,4 @@
-[[◀ Sound|Allegro Vivace: Sound]]
+[[◀ Sound|Allegro Vivace – Sound]]
 
 <!--
 
@@ -2259,4 +2259,4 @@ Seriously!? Okay, well while we imagine you'll have already staggered off to the
 
 And with yet another barrage of information, we draw the a close. We're honoured that you've stuck with us until now. We're not quite done yet though...
 
-[[Epilogue ▶|Allegro Vivace: Epilogue]]
+[[Epilogue ▶|Allegro Vivace – Epilogue]]
