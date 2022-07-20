@@ -37,6 +37,12 @@ sudo apt-get install liballegro-ttf5-dev
 sudo dnf install allegro5*
 ```
 
+#### Arch
+
+```bash
+sudo pacman -S allegro
+```
+
 #### Others
 
 Binary packages may be available for your distro; feel free to add them here if so.
