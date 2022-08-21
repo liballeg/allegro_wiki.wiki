@@ -19,7 +19,7 @@ The latest version 5 binaries may be found [on the official website](https://lib
 * [[Windows, Visual Studio 2008 and Allegro 5|Install Allegro from binaries for Microsoft Visual Studio 2008]].
 * [[Windows, Visual Studio 2010 and Allegro 5|Install Allegro from binaries for Microsoft Visual Studio 2010]].
 * [[Windows, Code::Blocks and Allegro 5| Install Allegro from binaries for MinGW and CodeBlocks]].
-**[[Hiding the console window with Code::Blocks]] has additional information on using CodeBlocks.
+  * [[Hiding the console window with Code::Blocks]] has additional information on using CodeBlocks.
 
 #### Mac OS
 
@@ -43,13 +43,13 @@ These tutorials show how to build Allegro from it's sources, which is necessary 
 * [[Building with msys2]]
 * [[Install_Allegro5_From_Git/Windows | Building from git for XP/Vista/Win7/8 with MinGW]]
 * [[Building Allegro 5.1 (rev 15032) Windows 7]]
-* [https://www.allegro.cc/forums/thread/614997/1009351#target Notes on building with MSVC]
+* [Notes on building with MSVC](https://www.allegro.cc/forums/thread/614997/1009351#target)
 
 #### Mac OS
 * [[Install_Allegro5_From_GIT/OSX]].
 * [[OSX, Xcode 4, Framework|Install Allegro from sources for XCode 4 on OSX]].
 * [[OSX, Xcode 5, dylib]]
-* [http://curtis.schlak.com/2014/05/22/creating-and-using-allegro-5-static-libraries-with-xcode-5.html OSX, Xcode 5, static libraries]
+* [OSX, Xcode 5, static libraries](http://curtis.schlak.com/2014/05/22/creating-and-using-allegro-5-static-libraries-with-xcode-5.html)
 * [[Install Allegro5 From Git]]. These instructions will also work on Linux if you skip the OSX specific parts.
 
 #### Linux
