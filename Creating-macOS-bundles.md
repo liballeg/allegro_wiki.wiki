@@ -111,7 +111,12 @@ At this point you should be able to run your from the finder, but we're not done
 
 # Bundling the dylibs
 
-To bundle the dylibs we will use a 3rd party application [macdylibbundler](https://github.com/auriamg/macdylibbundler). Install it now.
+To bundle the dylibs we will use a 3rd party application [macdylibbundler](https://github.com/auriamg/macdylibbundler). You can install it via `homebrew`:
+
+```
+brew install dylibbundler
+brew link dylibbundler
+```
 
 Now, go back to the directory that contains `App.app` and issue these commands:
 
