@@ -55,13 +55,7 @@ If you try distributing this app to other computers you will most likely discove
 The first step we need to do is adjust where your app will look for its data files (just `mysha.pcx` in this example). Unlike how we have things now, things will not be placed next to your executable in the bundle (see below for the bundle layout). The easiest way to fix this is to adjust the working directory so that things work as if they were however. Conveniently, Allegro provides a function query this path. Simply add this line after `al_init`:
 
 ```c
-chdir(al_path_cstr(al_get_standard_path(ALLEGRO_RESOURCES_PATH), '/'));
-```
-
-and add this header include up top:
-
-```c
-#include <unistd.h>
+al_change_directory(al_path_cstr(al_get_standard_path(ALLEGRO_RESOURCES_PATH), '/'));
 ```
 
 Compile the program again now, it should continue to work (and in fact this change is cross-platform, as `ALLEGRO_RESOURCES_PATH` points to the directory where the executable is). Note that using `chdir` is a bit of hack, if you want to be super-proper, you probably want to use absolute paths that start with `ALLEGRO_RESOURCES_PATH`.
