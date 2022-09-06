@@ -33,7 +33,7 @@ int main()
 }
 ```
 
-Save that to `app.c` and grab a copy of `mysha.pcx` from Allegro's repository (its in `examples/data` directory).
+Save that to `app.c` and grab a copy of `mysha.pcx` from Allegro's repository (its in [`examples/data`](https://github.com/liballeg/allegro5/tree/master/examples/data) directory).
 
 Grab Allegro via homebrew:
 
