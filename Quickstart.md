@@ -43,6 +43,12 @@ sudo dnf install allegro5*
 sudo pacman -S allegro
 ```
 
+#### openSUSE Tumbleweed
+
+```bash
+sudo zypper install liballegro*
+```
+
 #### Others
 
 Binary packages may be available for your distro; feel free to add them here if so.
