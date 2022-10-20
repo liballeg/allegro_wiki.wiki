@@ -379,7 +379,7 @@ void keyboard_update(ALLEGRO_EVENT* event)
 
 A relief for us both, as there's basically nothing new here:
 
-* We've used the 'right way' of doing keyboard input, [[as discussed earlier|Allegro Vivace: Input]].
+* We've used the 'right way' of doing keyboard input, [[as discussed earlier|Allegro Vivace – Input#a-better-method]].
 * We'll be calling `keyboard_update()` once per game logic loop to make sure the keys are updated.
 
 
