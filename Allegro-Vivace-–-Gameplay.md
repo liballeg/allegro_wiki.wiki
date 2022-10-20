@@ -336,7 +336,7 @@ But of course. We've set our `DISP_SCALE` to `3`, meaning our 320x240 `buffer` w
 
 The simple answer is: *you can't draw a bitmap to itself.*
 
-In we *could* do that, we could create an `ALLEGRO_DISPLAY` of any size we liked, draw our playfield in the top-left corner, then scale-up the display's [backbuffer](https://liballeg.org/a5docs/trunk/display.html#al_get_backbuffer) onto itself.
+If we *could* do that, we could create an `ALLEGRO_DISPLAY` of any size we liked, draw our playfield in the top-left corner, then scale-up the display's [backbuffer](https://liballeg.org/a5docs/trunk/display.html#al_get_backbuffer) onto itself.
 
 Unfortunately, this isn't possible, and as a result, you've had to sit through this explanation. Sad!
 
