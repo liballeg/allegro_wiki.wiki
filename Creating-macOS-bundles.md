@@ -145,4 +145,25 @@ App.app
 
 As you can see, `dylibbundler` copied the dylibs your app uses, but more importantly it adjusted their internal search paths to be able to find each other (otherwise we'd just manually copy things over... it's just not that easy on macOS!).
 
+## Removing extended attributes
+
+In some cases, `dylibbundler` will stop with an error when any files contain "extended attributes".  Extended attributes are metadata that could potentially include user info, like when a file was previewed last, etc. These are added by macOS even when viewing the folder in Finder.
+
+Luckily, you can easily clean out any extended attributes with `xattr`.
+
+To just view all the extended attributes that are present in your app package, use the following command:
+```
+xattr -lr App.app
+```
+(Where `App.app` is the name of your app.)
+
+To remove extended attributes from *all* of the files in one swoop, you can use the following command:
+```
+xattr -cr App.app
+```
+
+And that's it! For more info about using `xattr` to remove extended attributes, you can [view the documentation](https://developer.apple.com/library/archive/qa/qa1940/_index.html) here.
+
+# Conclusion
+
 That's it! Now you should be able to send your `App.app` to your friends and it should work.
