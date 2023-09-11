@@ -479,13 +479,13 @@ What's happening here is that when a key is first pressed down (`ALLEGRO_EVENT_K
 When the key is released, an [`ALLEGRO_EVENT_KEY_UP`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_key_up) event is fired. One of the bits is then set to 0:
 
 ```c
-00000001 // released
+00000010 // released
 ```
 
 Additionally, the `for` loop I mentioned above ensures that after every run of the game logic, another one of the bits is set to 0:
 
 ```c
-00000010 // logic has run, key is still pressed
+00000001 // logic has run, key is still pressed
 00000000 // logic has run, key is no longer pressed
 ```
 
