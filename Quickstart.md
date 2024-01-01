@@ -90,13 +90,8 @@ Or, just [[install from within Visual Studio|Allegro in Visual Studio#using-nuge
 
 #### MinGW (via MSYS2)
 
-* [Go to the Allegro releases page](https://github.com/liballeg/allegro5/releases) and find the most recent Allegro 5 version.
-  * There are a few options for MinGW - but for those new to Allegro, we recommend downloading the **x86_64 dynamic** package.
-  * This will be named - e.g. for v5.2.6 - **allegro-x86_64-w64-mingw32-gcc-9.2.0-posix-seh-dynamic-5.2.6.0.zip**.
-* Extract the relevant directories into your MinGW install's include & library paths:
-  * Find out where you installed MinGW (`C:\msys64` is the default).
-  * The .zip contains three directories under `allegro\`: `bin\ include\ lib\`.
-  * Extract the files from each to e.g. `C:\msys64\mingw64\bin`, `C:\msys64\mingw64\include`, `C:\msys64\mingw64\lib` respectively.
+* Find msys Allegro packages and pick a binary package of the newest version: https://packages.msys2.org/search?q=allegro
+  * For example for 5.2.9: pacman -S mingw-w64-clang-x86_64-allegro
 
 </details>
 
