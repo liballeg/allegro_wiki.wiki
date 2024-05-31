@@ -69,7 +69,7 @@ For full-screen, use ALLEGRO_FULLSCREEN_WINDOWED and scale the buffer with a tra
 
 For windowed, use ALLEGRO_WINDOWED.
 
-* [[Achieving Resolution Independence]]
+* Achieving [[Resolution Independence]]
 * [Allegro.cc forum post by Thomas Fjellstrom in "Fullscreen in Linux Mint"](https://www.allegro.cc/forums/thread/614387/1002294#target)
 
 ### How do I open GIF animations?
