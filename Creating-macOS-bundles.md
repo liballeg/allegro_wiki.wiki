@@ -120,8 +120,18 @@ brew link dylibbundler
 
 Now, go back to the directory that contains `App.app` and issue these commands:
 
+On Intel Macs:
 ```bash
 export DYLD_LIBRARY_PATH=/usr/local/opt/allegro/lib
+```
+
+On Apple silicon:
+```bash
+export DYLD_LIBRARY_PATH=/opt/homebrew/lib
+```
+
+And then:
+```bash
 dylibbundler -x App.app/Contents/MacOS/app -b -d App.app/Contents/MacOS -p @executable_path -s $DYLD_LIBRARY_PATH
 ```
 
