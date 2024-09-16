@@ -50,15 +50,9 @@ gcc -o app app.c -lallegro -lallegro_image -lallegro_dialog -lallegro_main
 
 If you try distributing this app to other computers you will most likely discover that it will not work because it depends on Allegro dylibs that are only installed on your computer. Of course you could get people to use homebrew to install them, but we can do better. We will create a macOS bundle which will encompass your binary, its data and all the shared libraries it uses.
 
-# Fixing the working directory
+## A note on the working directory
 
-The first step we need to do is adjust where your app will look for its data files (just `mysha.pcx` in this example). Unlike how we have things now, things will not be placed next to your executable in the bundle (see below for the bundle layout). The easiest way to fix this is to adjust the working directory so that things work as if they were however. Conveniently, Allegro provides a function query this path. Simply add this line after `al_init`:
-
-```c
-al_change_directory(al_path_cstr(al_get_standard_path(ALLEGRO_RESOURCES_PATH), '/'));
-```
-
-Compile the program again now, it should continue to work (and in fact this change is cross-platform, as `ALLEGRO_RESOURCES_PATH` points to the directory where the executable is). Note that using `chdir` is a bit of hack, if you want to be super-proper, you probably want to use absolute paths that start with `ALLEGRO_RESOURCES_PATH`.
+Unlike how we have things now, things will not be placed next to your executable in the bundle (see below for the bundle layout). Allegro will automatically detect that it is running inside a bundle, and change the working directory to the `Resource` directory. There's nothing that needs to be done here, but it is something to keep in mind.
 
 ## Setting up the bundle directory structure and Info.plist.
 
