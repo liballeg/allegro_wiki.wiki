@@ -50,10 +50,6 @@ gcc -o app app.c -lallegro -lallegro_image -lallegro_dialog -lallegro_main
 
 If you try distributing this app to other computers you will most likely discover that it will not work because it depends on Allegro dylibs that are only installed on your computer. Of course you could get people to use homebrew to install them, but we can do better. We will create a macOS bundle which will encompass your binary, its data and all the shared libraries it uses.
 
-## A note on the working directory
-
-Unlike how we have things now, things will not be placed next to your executable in the bundle (see below for the bundle layout). Allegro will automatically detect that it is running inside a bundle, and change the working directory to the `Resource` directory. There's nothing that needs to be done here, but it is something to keep in mind.
-
 ## Setting up the bundle directory structure and Info.plist.
 
 Now, create a directory called `App.app` with the following structure:
@@ -167,6 +163,11 @@ xattr -cr App.app
 ```
 
 And that's it! For more info about using `xattr` to remove extended attributes, you can [view the documentation](https://developer.apple.com/library/archive/qa/qa1940/_index.html) here.
+
+
+## A note on the working directory
+
+As you saw, data is not be placed next to your executable in the bundle, but the bitmap is still loaded. How is this done? Allegro will automatically detect that it is running inside a bundle, and change the working directory to the `Resource` directory. There's nothing that needs to be done here, but it is something to keep in mind.
 
 # Conclusion
 
