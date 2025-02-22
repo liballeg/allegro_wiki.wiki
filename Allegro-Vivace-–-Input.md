@@ -245,7 +245,7 @@ So, add the following before your loop starts:
 
 ```c
 #define KEY_SEEN     1
-#define KEY_RELEASED 2
+#define KEY_DOWN     2
 
 unsigned char key[ALLEGRO_KEY_MAX];
 memset(key, 0, sizeof(key));
@@ -276,10 +276,10 @@ switch(event.type)
         break;
 
     case ALLEGRO_EVENT_KEY_DOWN:
-        key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+        key[event.keyboard.keycode] = KEY_SEEN | KEY_DOWN;
         break;
     case ALLEGRO_EVENT_KEY_UP:
-        key[event.keyboard.keycode] &= ~KEY_RELEASED;
+        key[event.keyboard.keycode] &= ~KEY_DOWN;
         break;
 
     case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -345,7 +345,7 @@ int main()
 
 
     #define KEY_SEEN     1
-    #define KEY_RELEASED 2
+    #define KEY_DOWN     2
 
     unsigned char key[ALLEGRO_KEY_MAX];
     memset(key, 0, sizeof(key));
@@ -378,10 +378,10 @@ int main()
                 break;
 
             case ALLEGRO_EVENT_KEY_DOWN:
-                key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+                key[event.keyboard.keycode] = KEY_SEEN | KEY_DOWN;
                 break;
             case ALLEGRO_EVENT_KEY_UP:
-                key[event.keyboard.keycode] &= ~KEY_RELEASED;
+                key[event.keyboard.keycode] &= ~KEY_DOWN;
                 break;
 
             case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -432,7 +432,7 @@ We've also introduced a couple of `#define`s - more on those in a second:
 
 ```c
 #define KEY_SEEN     1
-#define KEY_RELEASED 2
+#define KEY_DOWN     2
 ```
 
 Thus, onto the game logic. It now looks more like it did when we first tried to handle keys:
@@ -462,10 +462,10 @@ But we'll get to that in a sec. There are a couple of new `case`s to look at fir
 
 ```c
 case ALLEGRO_EVENT_KEY_DOWN:
-    key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+    key[event.keyboard.keycode] = KEY_SEEN | KEY_DOWN;
     break;
 case ALLEGRO_EVENT_KEY_UP:
-    key[event.keyboard.keycode] &= ~KEY_RELEASED;
+    key[event.keyboard.keycode] &= ~KEY_DOWN;
     break;
 ```
 
@@ -476,16 +476,16 @@ What's happening here is that when a key is first pressed down (`ALLEGRO_EVENT_K
 00000011 // pressed
 ```
 
-When the key is released, an [`ALLEGRO_EVENT_KEY_UP`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_key_up) event is fired. One of the bits is then set to 0:
+When the key is released, an [`ALLEGRO_EVENT_KEY_UP`](https://liballeg.org/a5docs/trunk/events.html#allegro_event_key_up) event is fired. The KEY_DOWN bit is then cleared to 0:
 
 ```c
-00000010 // released
+00000001 // released, but not yet handled by game logic
 ```
 
-Additionally, the `for` loop I mentioned above ensures that after every run of the game logic, another one of the bits is set to 0:
+Additionally, the `for` loop I mentioned above ensures that after every run of the game logic, the KEY_SEEN bit is set to 0:
 
 ```c
-00000001 // logic has run, key is still pressed
+00000010 // logic has run, key is still pressed
 00000000 // logic has run, key is no longer pressed
 ```
 
@@ -544,10 +544,10 @@ switch(event.type)
         break;
 
     case ALLEGRO_EVENT_KEY_DOWN:
-        key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+        key[event.keyboard.keycode] = KEY_SEEN | KEY_DOWN;
         break;
     case ALLEGRO_EVENT_KEY_UP:
-        key[event.keyboard.keycode] &= ~KEY_RELEASED;
+        key[event.keyboard.keycode] &= ~KEY_DOWN;
         break;
 
     case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -639,10 +639,10 @@ switch(event.type)
         break;
 
     case ALLEGRO_EVENT_KEY_DOWN:
-        key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+        key[event.keyboard.keycode] = KEY_SEEN | KEY_DOWN;
         break;
     case ALLEGRO_EVENT_KEY_UP:
-        key[event.keyboard.keycode] &= ~KEY_RELEASED;
+        key[event.keyboard.keycode] &= ~KEY_DOWN;
         break;
 
     case ALLEGRO_EVENT_DISPLAY_CLOSE:
