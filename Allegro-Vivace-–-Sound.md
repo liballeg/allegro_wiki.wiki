@@ -161,8 +161,9 @@ So, change the `ALLEGRO_EVENT_KEY_DOWN` case as follows:
 case ALLEGRO_EVENT_KEY_DOWN:
     if(event.keyboard.keycode == ALLEGRO_KEY_E)
         al_play_sample(elephant, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
-    if(event.keyboard.keycode != ALLEGRO_KEY_ESCAPE)
-        break;
+    if(event.keyboard.keycode == ALLEGRO_KEY_ESCAPE)
+        done = true;
+    break;
 
 // keep this case as it is:
 case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -276,8 +277,9 @@ int main()
             case ALLEGRO_EVENT_KEY_DOWN:
                 if(event.keyboard.keycode == ALLEGRO_KEY_E)
                     al_play_sample(elephant, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
-                if(event.keyboard.keycode != ALLEGRO_KEY_ESCAPE)
-                    break;
+                if(event.keyboard.keycode == ALLEGRO_KEY_ESCAPE)
+                    done = true;
+                break;
 
             case ALLEGRO_EVENT_DISPLAY_CLOSE:
                 done = true;
@@ -461,8 +463,9 @@ int main()
             case ALLEGRO_EVENT_KEY_DOWN:
                 if(event.keyboard.keycode == ALLEGRO_KEY_E)
                     al_play_sample(elephant, 1.0, 0.0, 1.0, ALLEGRO_PLAYMODE_ONCE, NULL);
-                if(event.keyboard.keycode != ALLEGRO_KEY_ESCAPE)
-                    break;
+                if(event.keyboard.keycode == ALLEGRO_KEY_ESCAPE)
+                    done = true;
+                break;
 
             case ALLEGRO_EVENT_DISPLAY_CLOSE:
                 done = true;
