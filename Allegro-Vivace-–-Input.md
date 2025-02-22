@@ -270,7 +270,7 @@ switch(event.type)
             done = true;
 
         for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-            key[i] &= KEY_SEEN;
+            key[i] &= ~KEY_SEEN;
 
         redraw = true;
         break;
@@ -279,7 +279,7 @@ switch(event.type)
         key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
         break;
     case ALLEGRO_EVENT_KEY_UP:
-        key[event.keyboard.keycode] &= KEY_RELEASED;
+        key[event.keyboard.keycode] &= ~KEY_RELEASED;
         break;
 
     case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -372,7 +372,7 @@ int main()
                     done = true;
 
                 for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-                    key[i] &= KEY_SEEN;
+                    key[i] &= ~KEY_SEEN;
 
                 redraw = true;
                 break;
@@ -381,7 +381,7 @@ int main()
                 key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
                 break;
             case ALLEGRO_EVENT_KEY_UP:
-                key[event.keyboard.keycode] &= KEY_RELEASED;
+                key[event.keyboard.keycode] &= ~KEY_RELEASED;
                 break;
 
             case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -455,7 +455,7 @@ if(key[ALLEGRO_KEY_ESCAPE])
 
 ```c
 for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-    key[i] &= KEY_SEEN;
+    key[i] &= ~KEY_SEEN;
 ```
 
 But we'll get to that in a sec. There are a couple of new `case`s to look at first:
@@ -465,7 +465,7 @@ case ALLEGRO_EVENT_KEY_DOWN:
     key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
     break;
 case ALLEGRO_EVENT_KEY_UP:
-    key[event.keyboard.keycode] &= KEY_RELEASED;
+    key[event.keyboard.keycode] &= ~KEY_RELEASED;
     break;
 ```
 
@@ -533,7 +533,7 @@ switch(event.type)
             done = true;
 
         for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-            key[i] &= KEY_SEEN;
+            key[i] &= ~KEY_SEEN;
 
         redraw = true;
         break;
@@ -547,7 +547,7 @@ switch(event.type)
         key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
         break;
     case ALLEGRO_EVENT_KEY_UP:
-        key[event.keyboard.keycode] &= KEY_RELEASED;
+        key[event.keyboard.keycode] &= ~KEY_RELEASED;
         break;
 
     case ALLEGRO_EVENT_DISPLAY_CLOSE:
@@ -627,7 +627,7 @@ switch(event.type)
         dy *= 0.9;
 
         for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-            key[i] &= KEY_SEEN;
+            key[i] &= ~KEY_SEEN;
 
         redraw = true;
         break;
@@ -642,7 +642,7 @@ switch(event.type)
         key[event.keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
         break;
     case ALLEGRO_EVENT_KEY_UP:
-        key[event.keyboard.keycode] &= KEY_RELEASED;
+        key[event.keyboard.keycode] &= ~KEY_RELEASED;
         break;
 
     case ALLEGRO_EVENT_DISPLAY_CLOSE:
