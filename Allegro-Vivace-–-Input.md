@@ -493,8 +493,6 @@ This means that any given member of the `key` array has a truthy value (ie. at l
 
 It's worth saying that this will be significantly easier to understand for those who've worked with **bit masks** in C before. If you haven't, it's definitely worth [reading up](https://www.quora.com/What-is-a-bit-flag-in-C-programming).
 
-*(also: note the binary visualisations above are dependant on [endianness](https://en.wikipedia.org/wiki/Endianness) - but let's not get into that now...)*
-
 ## Using the mouse
 
 Generally speaking, there are two ways you can choose to interpret mouse movement:
