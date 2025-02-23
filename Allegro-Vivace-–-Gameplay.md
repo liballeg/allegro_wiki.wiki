@@ -1170,7 +1170,7 @@ To give this some pizzazz, then, we flash it in and out with [`al_draw_tinted_bi
 
 As we cover more and more of the same patterns here, we hope you'll forgive the increased pace; we anticipate that readers' desks are beginning to be flipped at this point. Remember to grab a coffee / beer at some point. <sub>Deodorant is good too.</sub>
 
-Otherwise, let's push on. Next up, we give the protagonist so well-needed attention.
+Otherwise, let's push on. Next up, we give the protagonist some well-needed attention.
 
 ## Ready Player 1
 
