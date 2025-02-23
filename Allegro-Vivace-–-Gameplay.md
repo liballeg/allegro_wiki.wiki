@@ -448,10 +448,10 @@ void sprites_init()
 
     sprites.ship = sprite_grab(0, 0, SHIP_W, SHIP_H);
 
-    sprites.life = sprite_grab(0, 14, LIFE_W, LIFE_H);
-
     sprites.ship_shot[0] = sprite_grab(13, 0, SHIP_SHOT_W, SHIP_SHOT_H);
     sprites.ship_shot[1] = sprite_grab(16, 0, SHIP_SHOT_W, SHIP_SHOT_H);
+
+    sprites.life = sprite_grab(0, 14, LIFE_W, LIFE_H);
 
     sprites.alien[0] = sprite_grab(19, 0, ALIEN_BUG_W, ALIEN_BUG_H);
     sprites.alien[1] = sprite_grab(19, 10, ALIEN_ARROW_W, ALIEN_ARROW_H);
@@ -481,18 +481,22 @@ void sprites_deinit()
     al_destroy_bitmap(sprites.ship_shot[0]);
     al_destroy_bitmap(sprites.ship_shot[1]);
 
+    al_destroy_bitmap(sprites.life);
+
     al_destroy_bitmap(sprites.alien[0]);
     al_destroy_bitmap(sprites.alien[1]);
     al_destroy_bitmap(sprites.alien[2]);
 
-    al_destroy_bitmap(sprites.sparks[0]);
-    al_destroy_bitmap(sprites.sparks[1]);
-    al_destroy_bitmap(sprites.sparks[2]);
+    al_destroy_bitmap(sprites.alien_shot);
 
     al_destroy_bitmap(sprites.explosion[0]);
     al_destroy_bitmap(sprites.explosion[1]);
     al_destroy_bitmap(sprites.explosion[2]);
     al_destroy_bitmap(sprites.explosion[3]);
+
+    al_destroy_bitmap(sprites.sparks[0]);
+    al_destroy_bitmap(sprites.sparks[1]);
+    al_destroy_bitmap(sprites.sparks[2]);
 
     al_destroy_bitmap(sprites.powerup[0]);
     al_destroy_bitmap(sprites.powerup[1]);
