@@ -2247,7 +2247,7 @@ For those who've forgotten the controls amidst the sea of code:
 Seriously!? Okay, well while we imagine you'll have already staggered off to the bar by this point, there's a ton of stuff that can be improved with what we've already done. To name a few:
 
 * First off, everything's black & white! Add some color; edit the spritesheet, [tint](https://liballeg.org/a5docs/trunk/graphics.html#al_draw_tinted_bitmap) what's already there, or make the stars random colors.
-* Add some music. As we mentioned back in the [[sound section|Allegro Vivace: Sound]], [The Mod Archive](https://modarchive.org/) has tons of ol'skool music that Allegro will happily play.
+* Add some music. As we mentioned back in the [[sound section|Allegro Vivace – Sound]], [The Mod Archive](https://modarchive.org/) has tons of ol'skool music that Allegro will happily play.
 * Add *high score* functionality; find a way for the program to remember the best score it's seen after it restarts.
 * At the moment, the player can fly into aliens and nothing happens. Use `collide()` to check for this, and blow up both the player and the alien in question.
 * Make more aliens (and perhaps *stronger* aliens) appear as time goes on, so the game gets progressively harder.
