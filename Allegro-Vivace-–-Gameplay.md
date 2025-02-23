@@ -348,7 +348,7 @@ Unfortunately, this isn't possible, and as a result, you've had to sit through t
 
 ```c
 #define KEY_SEEN     1
-#define KEY_RELEASED 2
+#define KEY_DOWN     2
 unsigned char key[ALLEGRO_KEY_MAX];
 
 void keyboard_init()
@@ -362,14 +362,13 @@ void keyboard_update(ALLEGRO_EVENT* event)
     {
         case ALLEGRO_EVENT_TIMER:
             for(int i = 0; i < ALLEGRO_KEY_MAX; i++)
-                key[i] &= KEY_SEEN;
+                key[i] &= ~KEY_SEEN;
             break;
-
         case ALLEGRO_EVENT_KEY_DOWN:
-            key[event->keyboard.keycode] = KEY_SEEN | KEY_RELEASED;
+            key[event->keyboard.keycode] = KEY_SEEN | KEY_DOWN;
             break;
         case ALLEGRO_EVENT_KEY_UP:
-            key[event->keyboard.keycode] &= KEY_RELEASED;
+            key[event->keyboard.keycode] &= ~KEY_DOWN;
             break;
     }
 }
